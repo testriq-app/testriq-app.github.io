@@ -1,7 +1,7 @@
 /* Hallmark · shape: weightless test day, a centred stage then a ledger of facts per page · genre: playful · theme: custom · job: try · idea: "test day, weightless: the objects of the exam float free around one centrepiece, and every headline's last word is still being marked" · vibe: "exam objects afloat, glossy, chalk paper, bold serif"
  * paper: oklch(96.8% 0.008 266) chalk, oklch(20.9% 0.041 268) navy (the app's #10172b) · accent: oklch(52% 0.21 266), the app's signal blue · display: Gloock · body: Hanken Grotesk · outlier: Newsreader, for the questions on the Questions and SAT pages · hero: centred two-line head over a three.js stage, the last word scrambling through the four IELTS criteria, exam objects orbiting a microphone · nav: wordmark left, the three exams in one pill centred, Menu and a quiet start right; Menu opens a full-screen sheet of page names set large · footer: navy band, the three exams as large links over one row of pages and the legal line · imagery: the product, 5 captures; 3D exam objects built in three.js · signature: exam objects orbiting a centrepiece while the headline's last word scrambles and settles
  * axes: light/high-contrast-serif/cool · posture: full palette (chalk field, navy ink and bands, blue signal, five level colours as the objects' materials) · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V5 · weakest: R, a 3D scene on five pages plus a scramble on every head is a lot; the scene only runs on screen, one switch pauses all of it, and reduced motion gets still frames */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V5 · weakest: R, a 3D scene on five pages plus a scramble on every head is a lot; the scene only runs on screen, and reduced motion gets still frames */
 /* Hallmark · waive 80 · js/stage.js builds the objects as three.js geometry, lit and moving; no drawn image file stands in for a photograph · the user asked for floating 3D exam objects like their reference video */
 /* Hallmark · waive 47c · every picture of the app is a real capture in img/; the 3D objects are props, never a mock of the app · the scene is the animated stage the user asked for */
 @import url("./tokens.css");
@@ -76,8 +76,6 @@ h1, h2, h3 { font-weight: 400; letter-spacing: var(--tracking-display); }
 .js .stage.is-live .stage-poster { display: none; }
 .hero-foot { position: relative; z-index: var(--z-raised); grid-row: 3; display: grid; justify-items: center; gap: var(--space-lg); }
 .lede { max-width: 36ch; font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); }
-.motion { position: absolute; right: var(--gutter); bottom: var(--space-lg); z-index: var(--z-raised); }
-html:not(.js) .motion { display: none; }
 
 /* a hero made of type only (FAQ, About, Contact) */
 .hero--type { min-height: 0; grid-template-rows: auto auto; padding-block: var(--space-3xl) 0; gap: var(--space-lg); }
@@ -291,7 +289,6 @@ html:not(.js) .motion { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .sheet[open] { animation: none; }
   .btn, .exams a, .text-link, .rows a, .opt, .qa summary, .qa summary::after, .sheet-list b, .foot-exams a { transition: none; }
-  .motion { display: none; }
 }
 
 /* ---------- narrower screens ---------- */
@@ -313,7 +310,6 @@ html:not(.js) .motion { display: none; }
   .st { grid-template-columns: minmax(0, 1fr); gap: var(--space-3xs); width: calc(44% + (var(--b) - 5) * 14%); padding: var(--space-sm) var(--space-md); }
   .st b { grid-row: auto; }
   .st span, .st em { grid-column: 1; justify-self: start; white-space: normal; }
-  .motion { right: var(--gutter); bottom: var(--space-sm); }
   .ledger thead { display: none; }
   .ledger, .ledger tbody, .ledger tr, .ledger th, .ledger td { display: block; }
   .ledger tr { padding-block: var(--space-md); border-top: 1px solid var(--color-rule); }

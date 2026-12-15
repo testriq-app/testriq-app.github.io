@@ -1,21 +1,16 @@
-/* Testriq site: motion control, the scrambling words, the menu and the two forms.
+/* Testriq site: the motion settings, the scrambling words, the menu and the two forms.
    Everything here is an extra: with scripting off, every word is already on the page. */
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- one switch for all motion ---------- */
+  /* ---------- motion follows the device setting ---------- */
   const listeners = [];
   const motion = window.testriqMotion = {
-    paused: reduced || sessionStorage.getItem('testriq-motion') === 'paused',
+    paused: reduced,
     reduced,
     on(fn) { listeners.push(fn); },
-    set(p) { this.paused = p; sessionStorage.setItem('testriq-motion', p ? 'paused' : 'on'); listeners.forEach((fn) => fn(p)); },
+    set(p) { this.paused = p; listeners.forEach((fn) => fn(p)); },
   };
-  document.querySelectorAll('[data-motion-toggle]').forEach((btn) => {
-    const label = () => { btn.textContent = motion.paused ? 'Play motion' : 'Pause motion'; btn.setAttribute('aria-pressed', String(motion.paused)); };
-    btn.addEventListener('click', () => motion.set(!motion.paused));
-    motion.on(label); label();
-  });
 
   /* ---------- scrambling words ---------- */
   const GLYPHS = 'abcdefghijklmnopqrstuvwxyz?*#&%';
