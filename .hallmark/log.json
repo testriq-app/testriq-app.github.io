@@ -1,0 +1,30 @@
+[
+ {
+  "shape": "weightless test day: centred stage hero, then a ledger of facts per page",
+  "theme": "custom",
+  "axes": "light/high-contrast-serif/cool",
+  "hero": "centred two-line head over a three.js stage, last word scrambling",
+  "nav": "wordmark left, exams pill centred, Menu sheet and quiet start right",
+  "footer": "navy band, three exams as large links over pages and legal",
+  "imagery": "product captures plus three.js exam objects",
+  "photos": [],
+  "entry": "index.html",
+  "fingerprint": "gloock+hanken, chalk/navy/signal blue, orbiting exam objects",
+  "sections": [
+   "hero stage",
+   "examiner transcript",
+   "live band",
+   "three exams",
+   "mock run",
+   "get it"
+  ],
+  "signature": "exam objects orbiting a centrepiece while the headline last word scrambles and settles",
+  "waived": [
+   "80",
+   "47c"
+  ],
+  "prompt": "Full multi-page animated Testriq site like the reference video: scrambling headline word, floating 3D objects, great fonts and textures",
+  "date": "2026-12-15",
+  "mode": "build"
+ }
+]
