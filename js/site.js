@@ -1,4 +1,4 @@
-/* Testriq site: the motion settings, the scrambling words, the menu and the two forms.
+/* Testriq site: the motion settings, the scrambling words, the menu, the account link and the forms.
    Everything here is an extra: with scripting off, every word is already on the page. */
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -126,6 +126,16 @@
       out.textContent = (right ? 'Right. ' : 'Not this time. ') + form.dataset.explain;
     });
   });
+
+  /* ---------- the header's Log in link names a signed-in visitor's account (js/account.js signs in) ---------- */
+  const accountLabel = (a) => document.querySelectorAll('[data-account-link]').forEach((l) => { l.textContent = a && a.token ? 'Account' : 'Log in'; });
+  try { accountLabel(JSON.parse(localStorage.getItem('testriq-site-account') || 'null')); } catch { /* private mode */ }
+  document.addEventListener('testriq-account', (e) => accountLabel(e.detail));
+
+  /* ---------- test dates start tomorrow ---------- */
+  const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+  const ymd = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, '0')}-${String(tomorrow.getDate()).padStart(2, '0')}`;
+  document.querySelectorAll('input[type="date"]').forEach((i) => { i.min = ymd; });
 
   /* ---------- write to us: hands the message to the visitor's email app ---------- */
   document.querySelectorAll('form[data-mailto]').forEach((form) => {

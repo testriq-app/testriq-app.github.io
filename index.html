@@ -22,6 +22,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <script src="js/site.js" defer></script>
 <script type="module" src="js/stage.js"></script>
+<script src="js/account.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,7 +36,8 @@
     </nav>
     <div class="bar-end">
       <a class="btn btn--quiet menu-btn" href="#sitemap" data-menu-open aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false">Menu</a>
-      <a class="btn btn--quiet" href="https://adibbhuiyann.github.io/testriq/?open=tests">Start a test</a>
+      <a class="btn btn--quiet" href="./#account" data-account-link>Log in</a>
+      <a class="btn btn--quiet" href="#get">Get the app</a>
     </div>
   </div>
 </header>
@@ -50,10 +52,12 @@
       <li><a href="ielts.html"><b>IELTS</b><span>630 tests</span></a></li>
       <li><a href="sat.html"><b>SAT</b><span>90 tests</span></a></li>
       <li><a href="pte.html"><b>PTE</b><span>35 tests</span></a></li>
+      <li><a href="plan.html"><b>Study plan</b><span>Count down to test day</span></a></li>
       <li><a href="features.html"><b>Features</b><span>What the app does</span></a></li>
       <li><a href="faq.html"><b>Questions</b><span>Scores, devices, data</span></a></li>
       <li><a href="about.html"><b>About</b><span>Made by SYMETREE</span></a></li>
       <li><a href="contact.html"><b>Contact</b><span>Write to us</span></a></li>
+      <li><a href="./#account"><b>Log in</b><span>Or sign up</span></a></li>
     </ul>
   </div>
 </dialog>
@@ -65,9 +69,53 @@
   <div data-stage-spot></div>
   <div class="hero-foot">
     <p class="lede">Practise IELTS speaking out loud and see your band after every answer.</p>
-    <a class="btn" href="https://adibbhuiyann.github.io/testriq/?open=ielts/speaking/s1/first">Start a speaking test</a>
+    <a class="btn" href="#get">Get the app</a>
   </div>
 </section>
+
+<section class="sec sec--well" id="account" aria-labelledby="acc-h">
+  <div class="container acc">
+    <div class="acc-copy">
+      <h2 id="acc-h">One account for the app and this site.</h2>
+      <p class="intro">Sign up here, then log in on your phone with the same email and password.</p>
+    </div>
+    <div class="acc-panel" data-account>
+      <div class="seg" role="group" aria-label="Log in or sign up" data-auth-tabs>
+        <button type="button" aria-pressed="true" data-auth-tab="login">Log in</button>
+        <button type="button" aria-pressed="false" data-auth-tab="signup">Sign up</button>
+      </div>
+      <form class="acc-form" data-auth="login" novalidate>
+        <div class="field"><label for="li-email">Email</label><input id="li-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="li-pass">Password</label><input id="li-pass" name="password" type="password" autocomplete="current-password" required minlength="6"></div>
+        <div class="acc-actions"><button class="btn" type="submit">Log in</button><button class="text-link" type="button" data-auth-tab="reset">Forgot your password?</button></div>
+      </form>
+      <form class="acc-form" data-auth="signup" hidden novalidate>
+        <div class="field"><label for="su-name">Your name</label><input id="su-name" name="name" type="text" autocomplete="name" required maxlength="60"></div>
+        <div class="field"><label for="su-email">Email</label><input id="su-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="su-pass">Password</label><input id="su-pass" name="password" type="password" autocomplete="new-password" required minlength="6" aria-describedby="su-pass-help"><p class="help" id="su-pass-help">At least 6 characters.</p></div>
+        <div class="acc-actions"><button class="btn" type="submit">Create my account</button></div>
+      </form>
+      <form class="acc-form" data-auth="reset" hidden novalidate>
+        <p class="acc-note">We email you a 6-digit code, then you choose a new password.</p>
+        <div class="field"><label for="rs-email">Email</label><input id="rs-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="acc-step" data-reset-step hidden>
+          <div class="field"><label for="rs-code">Code from the email</label><input id="rs-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+          <div class="field"><label for="rs-pass">New password</label><input id="rs-pass" name="password" type="password" autocomplete="new-password" minlength="6"></div>
+        </div>
+        <div class="acc-actions"><button class="btn" type="submit" data-reset-submit>Send me a code</button><button class="text-link" type="button" data-auth-tab="login">Back to log in</button></div>
+      </form>
+      <div class="acc-me" data-auth="me" hidden>
+        <h3 data-me-name>Welcome back.</h3>
+        <dl class="me-stats" data-me-stats></dl>
+        <p class="acc-note" data-me-note></p>
+        <div class="acc-actions"><a class="btn" href="#get">Get the app</a><a class="text-link" href="plan.html" data-me-plan>Make a study plan</a><button class="text-link" type="button" data-auth-logout>Log out</button></div>
+      </div>
+      <p class="help acc-msg" data-auth-msg role="status" aria-live="polite"></p>
+      <noscript><p class="help">Logging in needs JavaScript switched on.</p></noscript>
+    </div>
+  </div>
+</section>
+
 
 <section class="sec" aria-labelledby="ex-h">
   <div class="container ex-grid">
@@ -106,6 +154,20 @@
   </div>
 </section>
 
+<section class="sec" aria-labelledby="count-h">
+  <div class="container count">
+    <div class="count-copy">
+      <h2 id="count-h">How many days until your test?</h2>
+      <p class="intro">Pick the exam and the date. Get a plan for every week.</p>
+    </div>
+    <form class="count-form" action="plan.html#plan" method="get">
+      <div class="field"><label for="c-exam">Exam</label><select id="c-exam" name="exam"><option value="ielts">IELTS Academic</option><option value="sat">Digital SAT</option><option value="pte">PTE Academic</option></select></div>
+      <div class="field"><label for="c-date">Test date</label><input id="c-date" name="date" type="date" required></div>
+      <button class="btn" type="submit">Count down</button>
+    </form>
+  </div>
+</section>
+
 <section class="sec" aria-labelledby="lib-h">
   <div class="container">
     <div class="head">
@@ -136,14 +198,14 @@
   </div>
 </section>
 
-<section class="sec sec--signal" aria-labelledby="get-h">
+<section class="sec sec--signal" id="get" aria-labelledby="get-h">
   <div class="container">
     <h2 id="get-h">Speak your first answer today.</h2>
     <ul class="platforms">
-      <li><b>Browser</b><span>Works now on phones and computers.</span><a class="btn btn--chalk" href="https://adibbhuiyann.github.io/testriq/?open=ielts/speaking/s1/first">Start a speaking test</a></li>
-      <li><b>Android</b><span>Coming to Google Play.</span></li>
-      <li><b>Windows</b><span>Desktop app. <span class="fill" data-fill="windows-link">Download link to come</span></span></li>
+      <li><b>Android</b><span>The whole app for your Android phone, about 1 MB.</span><a class="btn btn--chalk" href="https://github.com/adibbhuiyann/testriq/releases/latest/download/Testriq.apk">Download for Android</a></li>
+      <li><b>Google Play</b><span>Coming soon.</span></li>
     </ul>
+    <p class="get-note">On a computer? Open this page on your phone. Android asks once to allow the install.</p>
   </div>
 </section>
 </main>
@@ -158,10 +220,12 @@
     <div class="foot-grid">
       <ul class="foot-pages">
         <li><a href="./">Home</a></li>
+        <li><a href="plan.html">Study plan</a></li>
         <li><a href="features.html">Features</a></li>
         <li><a href="faq.html">Questions</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
+        <li><a href="./#account">Log in</a></li>
       </ul>
       <ul class="foot-legal">
         <li><a href="https://adibbhuiyann.github.io/testriq/privacy.html">Privacy policy</a></li>

@@ -1,5 +1,5 @@
-/* Hallmark · shape: weightless test day, a centred stage then a ledger of facts per page · genre: playful · theme: custom · job: try · idea: "test day, weightless: the objects of the exam float free around one centrepiece, and every headline's last word is still being marked" · vibe: "exam objects afloat, glossy, chalk paper, bold serif"
- * paper: oklch(96.8% 0.008 266) chalk, oklch(20.9% 0.041 268) navy (the app's #10172b) · accent: oklch(52% 0.21 266), the app's signal blue · display: Gloock · body: Hanken Grotesk · outlier: Newsreader, for the questions on the Questions and SAT pages · hero: centred two-line head over a three.js stage, the last word scrambling through the four IELTS criteria, exam objects orbiting a microphone · nav: wordmark left, the three exams in one pill centred, Menu and a quiet start right; Menu opens a full-screen sheet of page names set large · footer: navy band, the three exams as large links over one row of pages and the legal line · imagery: the product, 5 captures; 3D exam objects built in three.js · signature: exam objects orbiting a centrepiece while the headline's last word scrambles and settles
+/* Hallmark · shape: weightless test day, a centred stage then a ledger of facts per page · genre: playful · theme: custom · job: download the Android app · idea: "test day, weightless: the objects of the exam float free around one centrepiece, and every headline's last word is still being marked" · vibe: "exam objects afloat, glossy, chalk paper, bold serif"
+ * paper: oklch(96.8% 0.008 266) chalk, oklch(20.9% 0.041 268) navy (the app's #10172b) · accent: oklch(52% 0.21 266), the app's signal blue · display: Gloock · body: Hanken Grotesk · outlier: Newsreader, for the questions on the Questions and SAT pages · hero: centred two-line head over a three.js stage, the last word scrambling through the four IELTS criteria, exam objects orbiting a microphone · nav: wordmark left, the three exams in one pill centred, Menu, Log in and Get the app right; Menu opens a full-screen sheet of page names set large · footer: navy band, the three exams as large links over one row of pages and the legal line · imagery: the product, 5 captures; 3D exam objects built in three.js · signature: exam objects orbiting a centrepiece while the headline's last word scrambles and settles
  * axes: light/high-contrast-serif/cool · posture: full palette (chalk field, navy ink and bands, blue signal, five level colours as the objects' materials) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V5 · weakest: R, a 3D scene on five pages plus a scramble on every head is a lot; the scene only runs on screen, and reduced motion gets still frames */
 /* Hallmark · waive 80 · js/stage.js builds the objects as three.js geometry, lit and moving; no drawn image file stands in for a photograph · the user asked for floating 3D exam objects like their reference video */
@@ -285,10 +285,66 @@ h1, h2, h3 { font-weight: 400; letter-spacing: var(--tracking-display); }
 .foot-by { grid-column: 9 / 13; justify-self: end; display: flex; align-items: center; gap: var(--space-sm); font-family: var(--font-display); font-size: var(--text-xl); }
 .foot-by img { width: 36px; height: 36px; border-radius: 10px; }
 
+/* get it: the line under the download band */
+.get-note { margin-top: var(--space-lg); max-width: 60ch; font-size: var(--text-sm); line-height: 1.5; text-wrap: pretty; }
+
+/* ---------- one account: log in and sign up (home page, js/account.js) ---------- */
+.acc { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); align-items: start; }
+.acc-copy { grid-column: 1 / 6; }
+.acc-copy .intro { margin-top: var(--space-md); }
+.acc-panel { grid-column: 7 / 13; display: grid; gap: var(--space-lg); padding: var(--space-xl); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); }
+.acc-form, .acc-step, .acc-me { display: grid; gap: var(--space-lg); }
+.acc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); }
+.acc-actions .text-link { white-space: nowrap; }
+.acc-note { max-width: 46ch; color: var(--color-ink-2); text-wrap: pretty; }
+.acc-msg:empty { display: none; }
+.acc-msg.is-bad { color: var(--color-error); }
+.acc-me h3 { font-size: var(--text-title); line-height: 1.1; text-wrap: balance; }
+.seg { display: inline-flex; justify-self: start; gap: var(--space-3xs); padding: var(--space-2xs); border-radius: var(--radius-pill); background: var(--color-paper-2); }
+.seg[hidden] { display: none; }
+.seg button { min-height: 44px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-ink); font: 600 var(--text-sm)/1 var(--font-body); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.seg button:hover { background: var(--color-paper-3); }
+.seg button:active { background: var(--color-rule); }
+.seg button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+button.text-link { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.me-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-lg); margin: 0; }
+.me-stats:empty { display: none; }
+.me-stats div { display: grid; gap: var(--space-3xs); padding-block: var(--space-sm); border-top: 1px solid var(--color-rule); }
+.me-stats dt { font-size: var(--text-sm); color: var(--color-muted); }
+.me-stats dd { margin: 0; font-family: var(--font-display); font-size: var(--text-xl); font-variant-numeric: tabular-nums; }
+
+/* ---------- the countdown (home) and the study plan (plan.html, js/plan.js) ---------- */
+.count { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); align-items: end; }
+.count-copy { grid-column: 1 / 7; }
+.count-copy .intro { margin-top: var(--space-md); }
+.count-form { grid-column: 7 / 13; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--space-md); align-items: end; }
+.plan { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); align-items: start; }
+.plan-form { grid-column: 1 / 6; display: grid; gap: var(--space-lg); }
+.plan-form .btn { justify-self: start; }
+.plan-out { grid-column: 7 / 13; }
+.pick { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: 0; padding: 0; border: 0; }
+.pick legend { margin-bottom: var(--space-xs); padding: 0; font-size: var(--text-sm); font-weight: 600; }
+.pick label { position: relative; }
+.pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pick span { display: inline-flex; align-items: center; min-height: 52px; padding: 0 var(--space-xl); border: 1px solid var(--color-muted); border-radius: var(--radius-pill); font-weight: 600; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.pick span:hover { background: var(--color-paper-2); }
+.pick input:checked + span { border-color: var(--color-ink); background: var(--color-ink); color: var(--color-paper); }
+.pick input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.plan-out .figure { font-family: var(--font-display); font-size: var(--text-figure); line-height: 0.88; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.plan-empty .figure { color: var(--color-rule); }
+.plan-sum { margin-top: var(--space-md); max-width: 46ch; font-size: var(--text-lg); line-height: 1.5; color: var(--color-ink-2); text-wrap: pretty; }
+.weeks { margin: var(--space-xl) 0; padding: 0; list-style: none; }
+.weeks > li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--space-3xs) var(--space-lg); padding-block: var(--space-md); border-top: 1px solid var(--color-rule); }
+.weeks .wk { grid-row: span 3; padding-top: var(--space-3xs); font-size: var(--text-sm); font-weight: 600; font-variant-numeric: tabular-nums; }
+.weeks b { grid-column: 2; font-family: var(--font-display); font-weight: 400; font-size: var(--text-xl); line-height: 1.15; }
+.weeks p, .weeks .skills { grid-column: 2; max-width: 52ch; color: var(--color-ink-2); text-wrap: pretty; }
+.weeks .skills { display: grid; gap: var(--space-xs); margin: var(--space-xs) 0 0; padding: 0; list-style: none; }
+.weeks .skills strong { color: var(--color-ink); }
+
 /* ---------- motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
   .sheet[open] { animation: none; }
-  .btn, .exams a, .text-link, .rows a, .opt, .qa summary, .qa summary::after, .sheet-list b, .foot-exams a { transition: none; }
+  .btn, .exams a, .text-link, .rows a, .opt, .qa summary, .qa summary::after, .sheet-list b, .foot-exams a, .seg button, .pick span { transition: none; }
 }
 
 /* ---------- narrower screens ---------- */
@@ -321,7 +377,7 @@ h1, h2, h3 { font-weight: 400; letter-spacing: var(--tracking-display); }
   .criteria--wide div:nth-last-child(2) { border-bottom: 0; }
 }
 @media (max-width: 40rem) {
-  .bar-end .btn--quiet:not(.menu-btn) { display: none; }
+  .bar-end .btn--quiet:not(.menu-btn):not([data-account-link]) { display: none; }
   .talk li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
   .criteria div { padding-block: var(--space-md); }
   .scale li { padding-left: var(--space-xs); }
@@ -338,4 +394,21 @@ h1, h2, h3 { font-weight: 400; letter-spacing: var(--tracking-display); }
   .qa .a { padding: 0 0 var(--space-lg) calc(var(--qa-num) + var(--space-sm)); }
   .qa .a p, .opt, .try-out { font-size: var(--text-md); }
   .duo { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* the account, the countdown and the plan on narrower screens */
+@media (max-width: 60rem) {
+  .acc-copy, .acc-panel, .count-copy, .count-form, .plan-form, .plan-out { grid-column: 1 / -1; }
+}
+@media (max-width: 40rem) {
+  .acc-panel { padding: var(--space-lg); }
+  .count-form { grid-template-columns: minmax(0, 1fr); }
+  .count-form .btn { justify-self: start; }
+  .weeks > li { grid-template-columns: minmax(0, 1fr); }
+  .weeks .wk { grid-row: auto; }
+  .weeks b, .weeks p, .weeks .skills { grid-column: 1; }
+}
+/* the smallest phones keep the wordmark and the menu; Log in is in the menu */
+@media (max-width: 24rem) {
+  .bar-end [data-account-link] { display: none; }
 }
