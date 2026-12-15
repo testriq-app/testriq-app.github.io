@@ -17,11 +17,12 @@
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=Hanken+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=Hanken+Grotesk:wght@400;600&amp;family=Newsreader:opsz,wght@6..72,500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add('js');</script>
 <script src="js/site.js" defer></script>
 <script type="module" src="js/stage.js"></script>
+<script src="js/cue.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -64,10 +65,10 @@
 <main id="main">
 <section class="hero" data-hero aria-labelledby="hero-h">
   <div class="stage" data-stage="ielts" aria-hidden="true"><img class="stage-poster" src="img/stage-ielts.webp" width="1440" height="828" alt="" fetchpriority="high"></div>
-  <h1 id="hero-h"><span class="visually-hidden">IELTS Academic practice for Listening, Reading, Writing and Speaking.</span><span aria-hidden="true"><span class="line">IELTS Academic practice for</span> <span class="line"><span class="cycle" data-cycle="Listening.|Reading.|Writing.|Speaking.">Listening.</span></span></span></h1>
+  <h1 id="hero-h"><span class="visually-hidden">Walk in ready for Listening, Reading, Writing and Speaking.</span><span aria-hidden="true"><span class="line">Walk in ready for</span> <span class="line"><span class="cycle" data-cycle="Listening.|Reading.|Writing.|Speaking.">Listening.</span></span></span></h1>
   <div data-stage-spot></div>
   <div class="hero-foot">
-    <p class="lede">630 tests, from one Listening part to the full exam.</p>
+    <p class="lede">630 IELTS Academic tests, from a three-minute part to the full exam.</p>
     <a class="btn" href="#get">Get the app</a>
   </div>
 </section>
@@ -90,7 +91,7 @@
 <section class="sec sec--well" aria-labelledby="speak-h">
   <div class="container moment">
     <div class="copy">
-      <h2 id="speak-h">The examiner keeps track.</h2>
+      <h2 id="speak-h">Mention your sister. She may come back.</h2>
       <p class="intro">In Parts 1 and 3, the follow-ups come from what you actually said.</p>
       <dl class="facts">
         <div><dt>Links back</dt><dd>Later questions connect to things you said earlier.</dd></div>
@@ -103,11 +104,42 @@
   </div>
 </section>
 
-<section class="sec" aria-labelledby="write-h">
+<section class="sec" id="cue" aria-labelledby="cue-h">
+  <div class="container cue">
+    <div class="cue-copy">
+      <h2 id="cue-h">One minute to think. Two to talk.</h2>
+      <p class="intro">A Part 2 card from the app. Prepare, then speak until the clock runs out.</p>
+      <p class="cue-rec" data-cue-rec-row hidden><label><input type="checkbox" data-cue-rec> Record me, so I can listen back. The recording stays in this browser.</label></p>
+    </div>
+    <div class="cue-card" data-cue data-cards="[[&quot;Describe a journey you remember well.&quot;, [&quot;where you were going&quot;, &quot;how you travelled&quot;, &quot;who you were with&quot;], &quot;why you remember this journey&quot;, &quot;Do you enjoy long journeys?&quot;], [&quot;Describe a person who has inspired you.&quot;, [&quot;who this person is&quot;, &quot;how you know them&quot;, &quot;what they have done&quot;], &quot;why they inspire you&quot;, &quot;Do you think you will ever meet this person again?&quot;], [&quot;Describe a skill that took you a long time to learn.&quot;, [&quot;what the skill is&quot;, &quot;when you started learning it&quot;, &quot;how you learned it&quot;], &quot;why it took so long to learn&quot;, &quot;Do you still use this skill today?&quot;], [&quot;Describe an important decision you made.&quot;, [&quot;what the decision was&quot;, &quot;when you made it&quot;, &quot;who helped you decide&quot;], &quot;how you felt after making it&quot;, &quot;Do you usually make decisions quickly?&quot;], [&quot;Describe a piece of technology you find useful.&quot;, [&quot;what it is&quot;, &quot;when you started using it&quot;, &quot;how often you use it&quot;], &quot;why you find it so useful&quot;, &quot;Was it difficult to learn how to use?&quot;], [&quot;Describe a time you received good news.&quot;, [&quot;what the news was&quot;, &quot;when you received it&quot;, &quot;who gave you the news&quot;], &quot;how you reacted to it&quot;, &quot;Do you prefer to share good news in person or by message?&quot;], [&quot;Describe a building you like.&quot;, [&quot;where it is&quot;, &quot;what it looks like&quot;, &quot;what it is used for&quot;], &quot;why you like it&quot;, &quot;Would you like to live or work in a building like this?&quot;], [&quot;Describe a goal you would like to achieve in the future.&quot;, [&quot;what the goal is&quot;, &quot;when you hope to achieve it&quot;, &quot;what you need to do&quot;], &quot;why this goal is important to you&quot;, &quot;Have you told other people about this goal?&quot;]]">
+      <div class="cue-face" data-cue-face>
+        <p class="cue-q" data-cue-q>Describe a journey you remember well.</p>
+        <p class="cue-say">You should say:</p>
+        <ul class="cue-b" data-cue-b><li>where you were going</li><li>how you travelled</li><li>who you were with</li></ul>
+        <p class="cue-e">and explain <span data-cue-e>why you remember this journey</span>.</p>
+      </div>
+      <div class="cue-clock" data-cue-clock hidden>
+        <p class="cue-time" data-cue-time>1:00</p>
+        <p class="cue-phase" data-cue-phase>Preparation</p>
+        <div class="cue-bar" aria-hidden="true"><i data-cue-bar></i></div>
+      </div>
+      <div class="acc-actions" data-cue-controls hidden><button class="btn" type="button" data-cue-start>Start the minute</button><button class="text-link" type="button" data-cue-next>Another card</button></div>
+      <p class="help cue-msg" data-cue-msg role="status" aria-live="polite"></p>
+      <div class="cue-done" data-cue-done hidden>
+        <p>The examiner would round off with: <q data-cue-r></q></p>
+        <audio controls data-cue-audio hidden></audio>
+        <a class="text-link" href="#get">Get the app to have your answer marked</a>
+      </div>
+      <noscript><p class="help">The two clocks need JavaScript switched on.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--well" aria-labelledby="write-h">
   <div class="container">
     <div class="head">
-      <h2 id="write-h">Writing, marked on four criteria.</h2>
-      <p class="intro">A band for each criterion, and one overall.</p>
+      <h2 id="write-h">Your essay, marked on all four criteria.</h2>
+      <p class="intro">A band for each criterion and one overall, so you know what to fix first.</p>
     </div>
     <dl class="criteria criteria--wide">
       <div><dt>Task achievement or task response</dt><dd>Task 1, a report of 150 words or more in 20 minutes; Task 2 in 40.</dd></div>
@@ -121,8 +153,8 @@
 <section class="sec sec--night" aria-labelledby="levels-h">
   <div class="container">
     <div class="head">
-      <h2 id="levels-h">100 grammar tests, five levels.</h2>
-      <p class="intro">Ten questions a test, with an explanation after every answer.</p>
+      <h2 id="levels-h">From band 5 grammar to band 9.</h2>
+      <p class="intro">100 tests in five levels: ten questions each, with an explanation after every answer.</p>
     </div>
     <ol class="stairs" aria-label="Grammar and vocabulary levels, from Easy at about band 5 to Expert at about band 9">
       <li class="st" style="--b:5; --color-lv: var(--color-easy)"><b>Easy</b><span>Tests 1 to 20</span><em>about band 5, 30 s a question</em></li>
@@ -150,10 +182,12 @@
 <section class="sec sec--signal" id="get" aria-labelledby="go-h">
   <div class="container">
     <h2 id="go-h">Start with one Listening part.</h2>
-    <ul class="platforms">
-      <li><b>Android</b><span>A Listening part takes about three minutes.</span><a class="btn btn--chalk" href="https://play.google.com/store/apps/details?id=com.symetree.testriq">Get it on Google Play</a></li>
+    <p class="intro">It takes about three minutes.</p>
+    <ul class="platforms" data-platforms>
+      <li data-os="android"><b>Android</b><span>On your phone, from Google Play.</span><a class="btn btn--chalk" href="https://play.google.com/store/apps/details?id=com.symetree.testriq">Get it on Google Play</a></li>
+      <li data-os="windows"><b>Windows</b><span>On your PC, with the speaking examiner on your microphone.</span><a class="btn btn--chalk" href="https://github.com/adibbhuiyann/testriq/releases/download/windows/Testriq-Setup.exe">Download for Windows</a></li>
     </ul>
-    <p class="get-note">On a computer? Google Play can install it on your Android phone.</p>
+    <p class="get-note">The Windows app runs on Windows 10 and 11, 64-bit, and updates itself. If SmartScreen stops it, choose More info, then Run anyway.</p>
   </div>
 </section>
 </main>

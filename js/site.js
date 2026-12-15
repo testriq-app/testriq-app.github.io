@@ -63,18 +63,21 @@
     scramble(el, Array.from(to, () => GLYPHS[(Math.random() * 26) | 0]).join(''), to, 1100);
   });
 
-  /* every section head: its last word settles once, the first time it comes into view */
-  if (!reduced) {
+  /* every section head: its last word settles once, the first time it comes into view,
+     then a hand-inked stroke draws under it (with reduced motion the stroke is simply there) */
+  {
     const heads = [...document.querySelectorAll('main h2')];
+    const ink = (word) => word.classList.add('is-inked');
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
       if (!e.isIntersecting) return;
       io.unobserve(e.target);
       const h = e.target, word = h.querySelector('.settle');
-      if (!word || motion.paused) return;
+      if (!word) return;
+      if (reduced || motion.paused) return ink(word);
       const to = word.textContent;
       const from = Array.from(to, () => GLYPHS[(Math.random() * 26) | 0]).join('');
       h.setAttribute('aria-label', h.textContent);
-      scramble(word, from, to, 700, () => h.removeAttribute('aria-label'));
+      scramble(word, from, to, 700, () => { h.removeAttribute('aria-label'); ink(word); });
     }), { rootMargin: '0px 0px -15% 0px' });
     heads.forEach((h) => {
       const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
@@ -91,6 +94,59 @@
       io.observe(h);
     });
   }
+
+  /* the exam counts in the library rows count up once, the first time they come into view */
+  if (!reduced) {
+    const nums = [...document.querySelectorAll('.rows .n')].map((el) => {
+      const t = el.firstChild;
+      const to = t && t.nodeType === 3 ? parseInt(t.nodeValue, 10) : NaN;
+      return Number.isFinite(to) ? { el, t, to } : null;
+    }).filter(Boolean);
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const n = nums.find((x) => x.el === e.target);
+      if (!n || motion.paused) return;
+      const t0 = performance.now(), dur = 1100;
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / dur), eased = 1 - Math.pow(1 - k, 4);
+        n.t.nodeValue = String(Math.round(n.to * eased));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      n.t.nodeValue = '0';
+      requestAnimationFrame(step);
+    }), { rootMargin: '0px 0px -10% 0px' });
+    nums.forEach((n) => io.observe(n.el));
+  }
+
+  /* ---------- product shots lean toward a fine pointer, with a soft light where it points ---------- */
+  if (!reduced && matchMedia('(hover: hover) and (pointer: fine)').matches) document.querySelectorAll('.shot').forEach((el) => {
+    let raf = 0, x = 0, y = 0;
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      x = (e.clientX - r.left) / r.width; y = (e.clientY - r.top) / r.height;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        el.style.setProperty('--tilt-x', `${((0.5 - y) * 7).toFixed(2)}deg`);
+        el.style.setProperty('--tilt-y', `${((x - 0.5) * 9).toFixed(2)}deg`);
+        el.style.setProperty('--glow-x', `${(x * 100).toFixed(1)}%`);
+        el.style.setProperty('--glow-y', `${(y * 100).toFixed(1)}%`);
+        el.classList.add('is-tilting');
+      });
+    });
+    el.addEventListener('pointerleave', () => {
+      el.classList.remove('is-tilting');
+      el.style.setProperty('--tilt-x', '0deg');
+      el.style.setProperty('--tilt-y', '0deg');
+    });
+  });
+
+  /* ---------- the download band: a Windows visitor sees Windows first ---------- */
+  if (/Windows NT/.test(navigator.userAgent)) document.querySelectorAll('[data-platforms]').forEach((ul) => {
+    const win = ul.querySelector('[data-os="windows"]');
+    if (win) ul.prepend(win);
+  });
 
   /* ---------- the menu ---------- */
   const sheet = document.getElementById('site-menu');

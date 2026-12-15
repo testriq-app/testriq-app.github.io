@@ -23,6 +23,7 @@
 <script src="js/site.js" defer></script>
 <script type="module" src="js/stage.js"></script>
 <script src="js/account.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Testriq", "applicationCategory": "EducationalApplication", "operatingSystem": "Android, Windows 10, Windows 11", "description": "Practise IELTS speaking out loud with an AI examiner and see your band after every answer. 755 tests for IELTS, SAT and PTE.", "url": "https://testriq-app.github.io/", "image": "https://testriq-app.github.io/img/og.jpg", "installUrl": "https://play.google.com/store/apps/details?id=com.symetree.testriq", "downloadUrl": ["https://play.google.com/store/apps/details?id=com.symetree.testriq", "https://github.com/adibbhuiyann/testriq/releases/download/windows/Testriq-Setup.exe"], "publisher": {"@type": "Organization", "name": "SYMETREE", "email": "symetree4@gmail.com"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -65,10 +66,10 @@
 <main id="main">
 <section class="hero" data-hero aria-labelledby="hero-h">
   <div class="stage" data-stage="home" aria-hidden="true"><img class="stage-poster" src="img/stage-home.webp" width="1440" height="828" alt="" fetchpriority="high"></div>
-  <h1 id="hero-h"><span class="visually-hidden">An examiner who listens for fluency, vocabulary, grammar and pronunciation.</span><span aria-hidden="true"><span class="line">An examiner who listens for</span> <span class="line"><span class="cycle" data-cycle="fluency.|vocabulary.|grammar.|pronunciation.">fluency.</span></span></span></h1>
+  <h1 id="hero-h"><span class="visually-hidden">Freeze here, not on test day.</span><span aria-hidden="true"><span class="line">Freeze here,</span> <span class="line"><span class="cycle" data-cycle="not on test day.|not in Part 2.|not in the exam room.">not on test day.</span></span></span></h1>
   <div data-stage-spot></div>
   <div class="hero-foot">
-    <p class="lede">Practise IELTS speaking out loud and see your band after every answer.</p>
+    <p class="lede">An AI examiner listens, follows up and bands every answer.</p>
     <a class="btn" href="#get">Get the app</a>
   </div>
 </section>
@@ -120,8 +121,8 @@
 <section class="sec" aria-labelledby="ex-h">
   <div class="container ex-grid">
     <div class="ex-copy">
-      <h2 id="ex-h">It remembers what you said.</h2>
-      <p class="intro">In Parts 1 and 3, follow-up questions come from your own answers.</p>
+      <h2 id="ex-h">Say one thing, then another. Sajid notices.</h2>
+      <p class="intro">In Parts 1 and 3, every follow-up comes from your own answers.</p>
       <ol class="talk" aria-label="A sample exchange">
         <li><span class="who">You, Part 1</span><p>I cook for my family every weekend.</p></li>
         <li><span class="who">You, later</span><p>Honestly, I hardly ever cook.</p></li>
@@ -136,8 +137,8 @@
 <section class="sec sec--well" aria-labelledby="band-h">
   <div class="container">
     <div class="head">
-      <h2 id="band-h">A band after every answer.</h2>
-      <p class="intro">The live judge scores each answer on the four IELTS speaking criteria.</p>
+      <h2 id="band-h">Your band, seconds after you answer.</h2>
+      <p class="intro">No waiting for results day. Every answer is scored on the four IELTS speaking criteria.</p>
     </div>
     <div class="band-grid">
       <figure class="shot" data-slot="live-band" data-kind="product" data-alt="The live band at 7.5 during a speaking test, with fluency, vocabulary, grammar and pronunciation bars"><img src="img/live-band.webp" width="600" height="750" alt="The live band at 7.5 during a speaking test, with fluency, vocabulary, grammar and pronunciation bars" loading="lazy"></figure>
@@ -172,7 +173,7 @@
   <div class="container">
     <div class="head">
       <h2 id="lib-h">755 tests. Three exams.</h2>
-      <p class="intro">One practice library for the exam you are taking.</p>
+      <p class="intro">Whichever exam stands between you and your plans.</p>
     </div>
     <ul class="rows">
       <li><a href="ielts.html"><b>IELTS Academic</b><span class="n">630<small>tests</small></span><span class="d">Listening, Reading, Writing and Speaking, with band estimates out of 9.</span></a></li>
@@ -185,7 +186,7 @@
 <section class="sec sec--night" aria-labelledby="mock-h">
   <div class="container">
     <div class="mock-head">
-      <h2 id="mock-h">Test day, at your desk.</h2>
+      <h2 id="mock-h">Rehearse the whole of test day.</h2>
       <p class="intro">All four papers back to back, a one-minute break between them, then one overall band.</p>
       <p class="figure">2&nbsp;h&nbsp;45<small>min</small></p>
     </div>
@@ -201,10 +202,11 @@
 <section class="sec sec--signal" id="get" aria-labelledby="get-h">
   <div class="container">
     <h2 id="get-h">Speak your first answer today.</h2>
-    <ul class="platforms">
-      <li><b>Android</b><span>The whole app for your Android phone.</span><a class="btn btn--chalk" href="https://play.google.com/store/apps/details?id=com.symetree.testriq">Get it on Google Play</a></li>
+    <ul class="platforms" data-platforms>
+      <li data-os="android"><b>Android</b><span>On your phone, from Google Play.</span><a class="btn btn--chalk" href="https://play.google.com/store/apps/details?id=com.symetree.testriq">Get it on Google Play</a></li>
+      <li data-os="windows"><b>Windows</b><span>On your PC, with the speaking examiner on your microphone.</span><a class="btn btn--chalk" href="https://github.com/adibbhuiyann/testriq/releases/download/windows/Testriq-Setup.exe">Download for Windows</a></li>
     </ul>
-    <p class="get-note">On a computer? Google Play can install it on your Android phone.</p>
+    <p class="get-note">The Windows app runs on Windows 10 and 11, 64-bit, and updates itself. If SmartScreen stops it, choose More info, then Run anyway.</p>
   </div>
 </section>
 </main>

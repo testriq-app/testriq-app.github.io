@@ -1,9 +1,10 @@
-/* Hallmark · shape: weightless test day, a centred stage then a ledger of facts per page · genre: playful · theme: custom · job: download the Android app · idea: "test day, weightless: the objects of the exam float free around one centrepiece, and every headline's last word is still being marked" · vibe: "exam objects afloat, glossy, chalk paper, bold serif"
+/* Hallmark · shape: weightless test day, a centred stage then a ledger of facts per page · genre: playful · theme: custom · job: download the app, Android or Windows · idea: "test day, weightless: the objects of the exam float free around one centrepiece, and every headline's last word is still being marked" · vibe: "exam objects afloat, glossy, chalk paper, bold serif"
  * paper: oklch(96.8% 0.008 266) chalk, oklch(20.9% 0.041 268) navy (the app's #10172b) · accent: oklch(52% 0.21 266), the app's signal blue · display: Gloock · body: Hanken Grotesk · outlier: Newsreader, for the questions on the Questions and SAT pages · hero: centred two-line head over a three.js stage, the last word scrambling through the four IELTS criteria, exam objects orbiting a microphone · nav: wordmark left, the three exams in one pill centred, Menu, Log in and Get the app right; Menu opens a full-screen sheet of page names set large · footer: navy band, the three exams as large links over one row of pages and the legal line · imagery: the product, 5 captures; 3D exam objects built in three.js · signature: exam objects orbiting a centrepiece while the headline's last word scrambles and settles
  * axes: light/high-contrast-serif/cool · posture: full palette (chalk field, navy ink and bands, blue signal, five level colours as the objects' materials) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V5 · weakest: R, a 3D scene on five pages plus a scramble on every head is a lot; the scene only runs on screen, and reduced motion gets still frames */
 /* Hallmark · waive 80 · js/stage.js builds the objects as three.js geometry, lit and moving; no drawn image file stands in for a photograph · the user asked for floating 3D exam objects like their reference video */
 /* Hallmark · waive 47c · every picture of the app is a real capture in img/; the 3D objects are props, never a mock of the app · the scene is the animated stage the user asked for */
+/* Hallmark · waive 38iii · the settled last word keeps the head's colour; only a hand-inked stroke draws under it, once, as the end of the scramble every head already runs · the user asked for hand-drawn touches and richer motion */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -411,4 +412,86 @@ button.text-link { padding: 0; border: 0; background: none; color: inherit; font
 /* the smallest phones keep the wordmark and the menu; Log in is in the menu */
 @media (max-width: 24rem) {
   .bar-end [data-account-link] { display: none; }
+}
+
+/* ---------- a Part 2 cue card with its two clocks (IELTS page, js/cue.js) ---------- */
+.cue { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); align-items: start; }
+.cue-copy { grid-column: 1 / 6; }
+.cue-copy .intro { margin-top: var(--space-md); }
+.cue-rec { margin-top: var(--space-lg); max-width: 40ch; font-size: var(--text-sm); color: var(--color-ink-2); }
+.cue-rec label { display: flex; align-items: flex-start; gap: var(--space-sm); min-height: 44px; cursor: pointer; }
+.cue-rec input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0.1rem 0 0; accent-color: var(--color-accent); }
+.cue-rec input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.cue-card { grid-column: 7 / 13; display: grid; gap: var(--space-lg); padding: var(--space-xl); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); box-shadow: 0 1px 0 color-mix(in oklab, var(--color-ink) 6%, transparent), 0 18px 40px -24px color-mix(in oklab, var(--color-ink) 35%, transparent); }
+.cue-q { margin: 0; font-family: var(--font-outlier); font-weight: 500; font-size: var(--text-question); line-height: 1.3; letter-spacing: -0.01em; font-optical-sizing: auto; text-wrap: balance; }
+.cue-say { margin: var(--space-md) 0 0; color: var(--color-ink-2); }
+.cue-b { display: grid; gap: var(--space-2xs); margin: var(--space-xs) 0 0; padding-left: 1.25rem; font-size: var(--text-lg); text-wrap: pretty; }
+.cue-e { margin: var(--space-xs) 0 0; font-size: var(--text-lg); text-wrap: pretty; }
+.cue-face.is-dealt { animation: cue-deal var(--dur-long) var(--ease-out); }
+@keyframes cue-deal { from { opacity: 0; transform: translateY(10px); } }
+.cue-clock { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: var(--space-xs) var(--space-md); }
+.cue-time { margin: 0; font-family: var(--font-display); font-size: var(--text-3xl); line-height: 1; font-variant-numeric: tabular-nums; }
+.cue-phase { margin: 0; font-weight: 600; }
+.cue-card[data-phase="talk"] .cue-phase { color: var(--color-accent); }
+.cue-bar { grid-column: 1 / -1; height: 6px; border-radius: var(--radius-pill); background: var(--color-paper-2); overflow: hidden; }
+.cue-bar i { display: block; height: 100%; border-radius: inherit; background: var(--color-accent); transform-origin: left center; }
+.cue-card[data-phase="prep"] .cue-bar i { background: var(--color-ink-2); }
+.cue-msg:empty { display: none; }
+.cue-done { display: grid; justify-items: start; gap: var(--space-sm); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); }
+.cue-done p { margin: 0; text-wrap: pretty; }
+.cue-done q { font-family: var(--font-outlier); font-weight: 500; }
+.cue-done audio { width: 100%; }
+@media (max-width: 60rem) { .cue-copy, .cue-card { grid-column: 1 / -1; } }
+@media (max-width: 40rem) { .cue-card { padding: var(--space-lg); } }
+
+/* ---------- motion, second pass ---------- */
+/* a section head's last word: once it settles, a hand-inked stroke draws under it (js/site.js adds .is-inked) */
+main h2 .settle { position: relative; white-space: nowrap; }
+main h2 .settle::after {
+  content: ""; position: absolute; left: -0.06em; right: -0.06em; bottom: -0.17em; height: 0.24em; pointer-events: none;
+  background: var(--ink-line, var(--color-accent));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' preserveAspectRatio='none'%3E%3Cpath d='M2 13C54 6.5 132 3 238 3.5L237 11C152 9.5 82 13.5 6 21.5C0.5 22 -0.5 14 2 13Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' preserveAspectRatio='none'%3E%3Cpath d='M2 13C54 6.5 132 3 238 3.5L237 11C152 9.5 82 13.5 6 21.5C0.5 22 -0.5 14 2 13Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 700ms var(--ease-out);
+}
+main h2 .settle.is-inked::after { clip-path: inset(0 0 0 0); }
+.sec--night { --ink-line: var(--color-accent-hi); }
+.sec--signal { --ink-line: var(--color-accent-ink); }
+
+/* the hero's two lines rise in once, then the lede and the action */
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 .line { animation: line-in 900ms var(--ease-out) both; }
+  .hero h1 .line + .line { animation-delay: 110ms; }
+  .hero-foot { animation: line-in 900ms var(--ease-out) 260ms both; }
+}
+@keyframes line-in { from { opacity: 0; translate: 0 0.45em; } }
+
+/* blocks rise into place as they scroll into view, where the browser ties animation to scrolling */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .shot, .art, .rows li, .criteria > div, .facts > div, .run li, .talk li, .platforms li, .stairs li, .duo > div, .qa li, .tasks li, .cue-card, .acc-panel, .count-form, .weeks > li {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    :is(.rows, .criteria, .facts, .run, .talk, .platforms, .stairs, .duo, .tasks) > :nth-child(2) { animation-range: entry 6% entry 76%; }
+    :is(.rows, .criteria, .facts, .run, .talk, .platforms, .stairs, .duo, .tasks) > :nth-child(3) { animation-range: entry 12% entry 82%; }
+    :is(.rows, .criteria, .facts, .run, .talk, .platforms, .stairs, .duo, .tasks) > :nth-child(n+4) { animation-range: entry 18% entry 88%; }
+  }
+}
+@keyframes rise { from { opacity: 0; translate: 0 2.25rem; } }
+
+/* product shots lean toward a fine pointer, with a soft light where it points (js/site.js) */
+.shot { transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform 700ms var(--ease-out); }
+.shot.is-tilting { transition-duration: 160ms; }
+.shot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; background: radial-gradient(circle at var(--glow-x, 50%) var(--glow-y, 50%), color-mix(in oklab, var(--color-paper) 32%, transparent), transparent 55%); transition: opacity var(--dur-long) var(--ease-out); }
+.shot.is-tilting::after { opacity: 1; }
+
+/* on phones the hero's changing words may wrap rather than run off the edge */
+@media (max-width: 40rem) { .hero .cycle { white-space: normal; } }
+
+@media (prefers-reduced-motion: reduce) {
+  main h2 .settle::after, .shot, .shot::after { transition: none; }
+  .cue-face.is-dealt { animation: none; }
 }
