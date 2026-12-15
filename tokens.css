@@ -9,8 +9,8 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(48% 0.12 158);
   --container: 1360px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
   /* paper: ash, a cool grey-white page, a deeper ash for wells, a third step for rules and fills */
-  /* paper: warm exam-paper cream (hue 85), a sand step for wells, a deeper sand for rules and fills */
   --color-paper: oklch(97% 0.004 255); --color-paper-2: oklch(91.8% 0.008 255); --color-paper-3: oklch(86% 0.012 255);
   /* ink: the app's navy, #10172b */
   --color-ink: oklch(20.9% 0.041 268); --color-ink-2: oklch(33% 0.045 268); --color-muted: oklch(45% 0.035 268);
@@ -22,9 +22,9 @@
   /* sky: the light partner to navy and blue, for accents on night, glows and hard shadows; marker: the highlighter */
   --color-sky: oklch(84% 0.095 232); --color-sky-deep: oklch(60% 0.14 236); --color-marker: oklch(85.5% 0.095 232);
   /* the five Grammar & Vocabulary levels, Easy to Expert: one family of soft brights, navy type on every one */
-  /* materials for the 3D objects: pale ash wood and steel */
+  --color-easy: oklch(83% 0.1 165); --color-medium: oklch(80% 0.085 225); --color-hard: oklch(83% 0.075 290);
   --color-advanced: oklch(74% 0.07 255); --color-expert: oklch(74% 0.12 355);
-  /* materials for the 3D objects: pencil wood and steel */
+  /* materials for the 3D objects: pale ash wood and steel */
   --color-wood: oklch(85% 0.025 90); --color-steel: oklch(86% 0.012 266);
 
   --font-display: "Gloock", ui-serif, Georgia, serif;

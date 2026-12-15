@@ -128,12 +128,38 @@
       el.style.setProperty('--rv-d', `${Math.min(sibs.indexOf(el), 6) * 140}ms`);
       el.classList.add('rv');
     });
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      io.unobserve(e.target);
-      e.target.classList.add('is-in');
-    }), { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    /* Sturdy on phones: everything the reader has scrolled to or past is shown, even after a fast fling
+       that skips a block; and once a block has risen in, its reveal styles are taken off entirely, with a
+       timer as a backstop, so a frozen transition can never leave it faint. */
+    const pending = new Set(els);
+    const settle = (el) => { el.classList.remove('rv', 'is-in'); el.style.removeProperty('--rv-d'); };
+    const show = (el) => {
+      if (!pending.delete(el)) return;
+      io.unobserve(el);
+      el.classList.add('is-in');
+      let timer = 0;
+      const end = (e) => {
+        if (e && (e.target !== el || e.propertyName !== 'translate')) return;
+        el.removeEventListener('transitionend', end); clearTimeout(timer); settle(el);
+      };
+      el.addEventListener('transitionend', end);
+      timer = setTimeout(end, (parseFloat(el.style.getPropertyValue('--rv-d')) || 0) + 1500);
+    };
+    const sweep = () => {
+      const line = innerHeight * 0.92;
+      pending.forEach((el) => { if (el.getBoundingClientRect().top < line) show(el); });
+    };
+    const io = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) sweep(); },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
     els.forEach((el) => io.observe(el));
+    let ticking = false;
+    addEventListener('scroll', () => {
+      if (ticking || !pending.size) return;
+      ticking = true;
+      requestAnimationFrame(() => { ticking = false; sweep(); });
+    }, { passive: true });
+    addEventListener('pageshow', sweep);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) sweep(); });
   }
 
   /* ---------- the highlighter sweeps across each marked phrase as it comes into view ---------- */
