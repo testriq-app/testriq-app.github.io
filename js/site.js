@@ -119,6 +119,53 @@
     nums.forEach((n) => io.observe(n.el));
   }
 
+  /* ---------- reveals: blocks rise in over most of a second as they come into view, one after another ---------- */
+  const REVEAL = '.sec h2, .sec .intro, .rows li, .criteria > div, .facts > div, .run li, .platforms li, .stairs li, .duo > div, .qa li, .tasks li, .shot, .art, .cue-card, .acc-panel, .count-form, .weeks > li, .calc-panel, .flips li, .try, .spaced, .scale, .ledger, .direct li, .mail form';
+  if (!reduced) {
+    const els = [...document.querySelectorAll(REVEAL)];
+    els.forEach((el) => {
+      const sibs = [...el.parentElement.children].filter((c) => c.matches(REVEAL));
+      el.style.setProperty('--rv-d', `${Math.min(sibs.indexOf(el), 6) * 140}ms`);
+      el.classList.add('rv');
+    });
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      e.target.classList.add('is-in');
+    }), { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    els.forEach((el) => io.observe(el));
+  }
+
+  /* ---------- the highlighter sweeps across each marked phrase as it comes into view ---------- */
+  const marks = [...document.querySelectorAll('mark.hl')].filter((m) => !m.closest('[data-talk]'));
+  const sweep = (m, delay = 0) => setTimeout(() => { m.classList.add('is-swept'); m.classList.remove('is-pending'); }, delay);
+  if (!reduced) {
+    marks.forEach((m) => m.classList.add('is-pending'));
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      sweep(e.target, 350);
+    }), { rootMargin: '0px 0px -18% 0px' });
+    marks.forEach((m) => io.observe(m));
+  }
+
+  /* ---------- the sample exchange plays out: you, you again, Sajid typing, then his reply ---------- */
+  document.querySelectorAll('[data-talk]').forEach((talk) => {
+    if (reduced) return;
+    const ms = [...talk.querySelectorAll('mark.hl')];
+    ms.forEach((m) => m.classList.add('is-pending'));
+    talk.classList.add('is-staged');
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      talk.classList.add('is-playing');
+      /* each phrase is marked once its bubble has landed */
+      const at = [650, 1550, 3500, 3900];
+      ms.forEach((m, i) => sweep(m, at[i] ?? 3900));
+    }, { rootMargin: '0px 0px -20% 0px' });
+    io.observe(talk);
+  });
+
   /* ---------- product shots lean toward a fine pointer, with a soft light where it points ---------- */
   if (!reduced && matchMedia('(hover: hover) and (pointer: fine)').matches) document.querySelectorAll('.shot').forEach((el) => {
     let raf = 0, x = 0, y = 0;

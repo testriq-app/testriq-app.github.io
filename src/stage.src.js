@@ -223,7 +223,7 @@ function notebook() {
 }
 
 function tile(text, colour) {
-  const ink = colour === 'medium' || colour === 'expert' ? '--color-paper' : '--color-ink';
+  const ink = '--color-ink';
   const side = plastic(C[colour]);
   const tex = glyphTex(text, `--color-${colour}`, ink, { scale: 0.66 });
   const face = plastic(new Color(1, 1, 1), { map: tex });
@@ -420,13 +420,16 @@ async function start(stage) {
     flat = Math.max(0.2, (band * 0.5) / scale - 0.45);
   }
 
+  /* play: drag across the hero to spin the ring, scrolling swirls it, and the scene leans toward a fine pointer */
+  let spinA = 0, spinV = 0, tiltX = 0, tiltY = 0, aimX = 0, aimY = 0;
   function pose(t) {
-    centre.rotation.set(0.05 * Math.sin((t * Math.PI * 2) / 9), -0.35 + 0.5 * Math.sin((t * Math.PI * 2) / 16), preset.tilt + 0.05 * Math.sin((t * Math.PI * 2) / 11));
+    world.rotation.set(tiltX, tiltY, 0);
+    centre.rotation.set(0.05 * Math.sin((t * Math.PI * 2) / 9), -0.35 + 0.5 * Math.sin((t * Math.PI * 2) / 16) + spinA * 0.5, preset.tilt + 0.05 * Math.sin((t * Math.PI * 2) / 11));
     centre.position.y = 0.1 * Math.sin((t * Math.PI * 2) / 7);
     const sw = (o) => o.userData.hand && (o.userData.hand.rotation.z = -((t % 60) / 60) * Math.PI * 2);
     sw(piece);
     for (const it of ring) {
-      const a = it.phase + (t * Math.PI * 2) / 56;
+      const a = it.phase + (t * Math.PI * 2) / 56 + spinA;
       const x = Math.cos(a) * rx / scale;
       const z = Math.sin(a) * rz;
       /* out at the sides the objects rise and fall freely; crossing the middle they stay in the band */
@@ -448,11 +451,49 @@ async function start(stage) {
   function frame(now) {
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
     last = now; t += dt;
+    spinA += spinV * dt;
+    spinV *= Math.pow(0.12, dt);
+    const k = Math.min(1, dt * 3.5);
+    tiltX += (aimX - tiltX) * k; tiltY += (aimY - tiltY) * k;
     draw();
     raf = running() ? requestAnimationFrame(frame) : 0;
   }
   function sync() {
     if (running() && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+  }
+  const hero = stage.closest('[data-hero]');
+  if (hero && !reduced) {
+    hero.classList.add('is-spinnable');
+    let down = null, lastX = 0, lastT = 0;
+    hero.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || e.target.closest('a, button, input, select, textarea')) return;
+      down = e.pointerId; lastX = e.clientX; lastT = performance.now();
+      hero.classList.add('is-grabbing');
+    });
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      if (e.pointerType === 'mouse') {
+        aimY = ((e.clientX - r.left) / r.width - 0.5) * 0.35;
+        aimX = ((e.clientY - r.top) / r.height - 0.5) * 0.16;
+      }
+      if (down !== e.pointerId) return;
+      const now = performance.now(), dx = e.clientX - lastX, dts = Math.max(0.008, (now - lastT) / 1000);
+      spinA += (dx / r.width) * 3.2;
+      spinV = Math.max(-9, Math.min(9, ((dx / r.width) * 3.2) / dts));
+      lastX = e.clientX; lastT = now;
+      sync();
+    });
+    const up = (e) => { if (down === e.pointerId) { down = null; hero.classList.remove('is-grabbing'); } };
+    hero.addEventListener('pointerup', up);
+    hero.addEventListener('pointercancel', up);
+    hero.addEventListener('pointerleave', (e) => { up(e); if (e.pointerType === 'mouse') { aimX = 0; aimY = 0; } });
+    let sy = scrollY;
+    addEventListener('scroll', () => {
+      const dy = scrollY - sy; sy = scrollY;
+      if (!visible) return;
+      spinV = Math.max(-6, Math.min(6, spinV + dy * 0.012));
+      sync();
+    }, { passive: true });
   }
   layout(); draw();
   new ResizeObserver(() => { layout(); draw(); }).observe(stage);

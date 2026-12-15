@@ -22,6 +22,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <script src="js/site.js" defer></script>
 <script type="module" src="js/stage.js"></script>
+<script src="js/tools.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -104,7 +105,7 @@
   <div class="container">
     <div class="head">
       <h2 id="note-h">Every mistake comes back.</h2>
-      <p class="intro">Corrections, missed questions and better words for plain ones go into a notebook.</p>
+      <p class="intro">Corrections, missed questions and <mark class="hl">better words for plain ones</mark> go into a notebook.</p>
     </div>
     <figure class="spaced">
       <ol aria-label="Days after a mistake that it comes back for review">
@@ -113,6 +114,18 @@
       </ol>
       <figcaption>Days after a mistake that it comes back for a short daily review.</figcaption>
     </figure>
+  </div>
+</section>
+
+<section class="sec sec--well" aria-labelledby="flip-h">
+  <div class="container">
+    <div class="head">
+      <h2 id="flip-h">Swap a plain word.</h2>
+      <p class="intro">Tap a card to turn it. The back has <mark class="hl">less common words</mark>, used in a sentence.</p>
+    </div>
+    <ul class="flips">
+      <li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-front"><small>Plain word. Tap to swap.</small><b>good</b></span><span class="flip-back"><small>Try instead</small><b>beneficial, worthwhile</b><span>Volunteering abroad was a <b>worthwhile</b> experience.</span></span></span></button></li><li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-front"><small>Plain word. Tap to swap.</small><b>bad</b></span><span class="flip-back"><small>Try instead</small><b>harmful, detrimental</b><span>Late nights can be <b>detrimental</b> to your memory.</span></span></span></button></li><li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-front"><small>Plain word. Tap to swap.</small><b>big</b></span><span class="flip-back"><small>Try instead</small><b>substantial, considerable</b><span>Prices saw a <b>considerable</b> rise in 2020.</span></span></span></button></li><li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-front"><small>Plain word. Tap to swap.</small><b>show</b></span><span class="flip-back"><small>Try instead</small><b>illustrate, reveal</b><span>The chart <b>illustrates</b> how car use changed.</span></span></span></button></li><li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-front"><small>Plain word. Tap to swap.</small><b>a lot of</b></span><span class="flip-back"><small>Try instead</small><b>numerous, a great deal of</b><span><b>Numerous</b> studies support this view.</span></span></span></button></li><li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-front"><small>Plain word. Tap to swap.</small><b>think</b></span><span class="flip-back"><small>Try instead</small><b>maintain, contend</b><span>Some people <b>maintain</b> that homework is unnecessary.</span></span></span></button></li>
+    </ul>
   </div>
 </section>
 

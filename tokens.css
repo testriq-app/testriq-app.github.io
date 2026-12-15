@@ -9,21 +9,23 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(48% 0.12 158);
   --container: 1360px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-
-  /* chalk: the exam paper, a cool white leaning to the brand navy (hue 266) */
-  --color-paper: oklch(96.8% 0.008 266); --color-paper-2: oklch(93.2% 0.014 266); --color-paper-3: oklch(88.6% 0.02 266);
+  /* paper: ash, a cool grey-white page, a deeper ash for wells, a third step for rules and fills */
+  /* paper: warm exam-paper cream (hue 85), a sand step for wells, a deeper sand for rules and fills */
+  --color-paper: oklch(97% 0.004 255); --color-paper-2: oklch(91.8% 0.008 255); --color-paper-3: oklch(86% 0.012 255);
   /* ink: the app's navy, #10172b */
-  --color-ink: oklch(20.9% 0.041 268); --color-ink-2: oklch(34% 0.045 268); --color-muted: oklch(47% 0.04 268);
-  --color-rule: oklch(84% 0.022 266);
-  /* night: the same navy as a field, for the bands and the footer */
-  --color-night: oklch(20.9% 0.041 268); --color-night-2: oklch(26.6% 0.061 265); --color-on-night: oklch(95.5% 0.012 266); --color-on-night-2: oklch(80% 0.035 266); --color-rule-night: oklch(36% 0.05 266);
-  /* signal: the app's own blue, #3968f5, a step darker so white text clears 4.5:1 */
-  --color-accent: oklch(52% 0.21 266); --color-accent-ink: oklch(98.5% 0.006 266); --color-focus: oklch(52% 0.21 266); --color-accent-hi: oklch(78% 0.11 266);
-  /* the five Grammar & Vocabulary levels, Easy to Expert: the colours the floating objects are made of */
-  --color-easy: oklch(78% 0.15 158); --color-medium: oklch(52% 0.21 266); --color-hard: oklch(87% 0.16 92);
-  --color-advanced: oklch(76% 0.15 58); --color-expert: oklch(57% 0.2 25);
+  --color-ink: oklch(20.9% 0.041 268); --color-ink-2: oklch(33% 0.045 268); --color-muted: oklch(45% 0.035 268);
+  --color-rule: oklch(82.5% 0.014 258);
+  /* night: the navy as a field, its type in ash white and its accents in sky */
+  --color-night: oklch(21% 0.055 268); --color-night-2: oklch(27% 0.07 266); --color-on-night: oklch(96.5% 0.005 255); --color-on-night-2: oklch(82% 0.022 258); --color-rule-night: oklch(36% 0.055 266);
+  /* signal: the app's own blue, #3968f5, a step darker so cream type clears 4.5:1 */
+  --color-accent: oklch(52% 0.21 266); --color-accent-ink: oklch(98.5% 0.004 255); --color-focus: oklch(52% 0.21 266); --color-accent-hi: oklch(80% 0.1 262);
+  /* sky: the light partner to navy and blue, for accents on night, glows and hard shadows; marker: the highlighter */
+  --color-sky: oklch(84% 0.095 232); --color-sky-deep: oklch(60% 0.14 236); --color-marker: oklch(85.5% 0.095 232);
+  /* the five Grammar & Vocabulary levels, Easy to Expert: one family of soft brights, navy type on every one */
+  /* materials for the 3D objects: pale ash wood and steel */
+  --color-advanced: oklch(74% 0.07 255); --color-expert: oklch(74% 0.12 355);
   /* materials for the 3D objects: pencil wood and steel */
-  --color-wood: oklch(82% 0.07 72); --color-steel: oklch(86% 0.012 266);
+  --color-wood: oklch(85% 0.025 90); --color-steel: oklch(86% 0.012 266);
 
   --font-display: "Gloock", ui-serif, Georgia, serif;
   --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; --font-outlier: "Newsreader", ui-serif, Georgia, serif;
