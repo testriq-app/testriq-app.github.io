@@ -174,31 +174,59 @@
 <section class="sec sec--night" id="band" aria-labelledby="calc-h">
   <div class="container calc">
     <div class="calc-copy">
-      <h2 id="calc-h">Four bands in. One band out.</h2>
-      <p class="intro">IELTS averages your four bands and rounds to the nearest half. <mark class="hl">Slide in yours</mark>, or work out what you still need.</p>
+      <h2 id="calc-h">IELTS band calculator.</h2>
+      <p class="intro">Finished a practice test? Put in your scores and see <mark class="hl">where you stand</mark>.</p>
+      <ul class="calc-uses">
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your band for each paper, from correct answers out of 40</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your overall band, rounded the way IELTS rounds it</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>The next band to aim for, and how many answers it takes</li>
+      </ul>
       <div class="seg calc-mode" role="group" aria-label="What to work out" data-calc-modes hidden>
-        <button type="button" aria-pressed="true" data-calc-mode="overall">My overall band</button>
-        <button type="button" aria-pressed="false" data-calc-mode="need">What I still need</button>
+        <button type="button" aria-pressed="true" data-calc-mode="overall">My band now</button>
+        <button type="button" aria-pressed="false" data-calc-mode="need">The band I need</button>
       </div>
     </div>
     <form class="calc-panel" data-calc novalidate>
       <div class="calc-need" data-calc-need hidden>
-        <div class="field"><label for="c-gap">The section I haven’t sat yet</label><select id="c-gap" data-calc-gap><option value="l">Listening</option><option value="r">Reading</option><option value="w" selected>Writing</option><option value="s">Speaking</option></select></div>
-        <div class="field"><label for="c-goal">The overall band I need</label><select id="c-goal" data-calc-goal><option value="5.0">5.0</option><option value="5.5">5.5</option><option value="6.0">6.0</option><option value="6.5">6.5</option><option value="7.0" selected>7.0</option><option value="7.5">7.5</option><option value="8.0">8.0</option><option value="8.5">8.5</option><option value="9.0">9.0</option></select></div>
+        <div class="field"><label for="c-goal">Overall band I need</label><select id="c-goal" data-calc-goal><option value="5.0">5.0</option><option value="5.5">5.5</option><option value="6.0">6.0</option><option value="6.5">6.5</option><option value="7.0" selected>7.0</option><option value="7.5">7.5</option><option value="8.0">8.0</option><option value="8.5">8.5</option><option value="9.0">9.0</option></select></div>
+        <div class="field"><label for="c-gap">Paper still to sit</label><select id="c-gap" data-calc-gap><option value="l">Listening</option><option value="r">Reading</option><option value="w" selected>Writing</option><option value="s">Speaking</option></select></div>
       </div>
-      <div class="calc-sliders">
-        <div class="slide" data-skill="l"><label for="c-l">Listening</label><output for="c-l" data-calc-out="l">7.0</output><input id="c-l" type="range" min="1" max="9" step="0.5" value="7.0" data-calc-in="l"></div><div class="slide" data-skill="r"><label for="c-r">Reading</label><output for="c-r" data-calc-out="r">6.5</output><input id="c-r" type="range" min="1" max="9" step="0.5" value="6.5" data-calc-in="r"></div><div class="slide" data-skill="w"><label for="c-w">Writing</label><output for="c-w" data-calc-out="w">6.0</output><input id="c-w" type="range" min="1" max="9" step="0.5" value="6.0" data-calc-in="w"></div><div class="slide" data-skill="s"><label for="c-s">Speaking</label><output for="c-s" data-calc-out="s">6.5</output><input id="c-s" type="range" min="1" max="9" step="0.5" value="6.5" data-calc-in="s"></div>
+      <div class="calc-rows">
+        <div class="crow" data-skill="l">
+          <label for="c-l">Listening</label>
+          <output for="c-l" data-calc-out="l">Band 7.0</output>
+          <span class="step"><button type="button" data-step="-1" aria-label="One fewer correct answer in Listening">&minus;</button><input id="c-l" type="number" inputmode="decimal" min="0" max="40" step="1" value="30" data-calc-in="l" data-kind="raw" aria-describedby="c-l-u"><button type="button" data-step="1" aria-label="One more correct answer in Listening">+</button></span>
+          <small id="c-l-u">of 40 correct</small>
+        </div><div class="crow" data-skill="r">
+          <label for="c-r">Reading</label>
+          <output for="c-r" data-calc-out="r">Band 6.5</output>
+          <span class="step"><button type="button" data-step="-1" aria-label="One fewer correct answer in Reading">&minus;</button><input id="c-r" type="number" inputmode="decimal" min="0" max="40" step="1" value="27" data-calc-in="r" data-kind="raw" aria-describedby="c-r-u"><button type="button" data-step="1" aria-label="One more correct answer in Reading">+</button></span>
+          <small id="c-r-u">of 40 correct</small>
+        </div><div class="crow" data-skill="w">
+          <label for="c-w">Writing</label>
+          <output for="c-w" data-calc-out="w">Band 6.0</output>
+          <span class="step"><button type="button" data-step="-1" aria-label="Lower Writing band">&minus;</button><input id="c-w" type="number" inputmode="decimal" min="1" max="9" step="0.5" value="6.0" data-calc-in="w" data-kind="band" aria-describedby="c-w-u"><button type="button" data-step="1" aria-label="Higher Writing band">+</button></span>
+          <small id="c-w-u">your band</small>
+        </div><div class="crow" data-skill="s">
+          <label for="c-s">Speaking</label>
+          <output for="c-s" data-calc-out="s">Band 6.5</output>
+          <span class="step"><button type="button" data-step="-1" aria-label="Lower Speaking band">&minus;</button><input id="c-s" type="number" inputmode="decimal" min="1" max="9" step="0.5" value="6.5" data-calc-in="s" data-kind="band" aria-describedby="c-s-u"><button type="button" data-step="1" aria-label="Higher Speaking band">+</button></span>
+          <small id="c-s-u">your band</small>
+        </div>
       </div>
       <div class="calc-result">
         <div class="die-stage" aria-hidden="true"><div class="die-hop" data-die-hop><div class="die" data-die>
-          <span class="f f1"><b data-die-face>6.5</b><small data-die-sub>band</small></span><span class="f f2"><b>8.5</b></span><span class="f f3"><b>6.0</b></span><span class="f f4"><b>7.5</b></span><span class="f f5"><b>5.5</b></span><span class="f f6"><b>9.0</b></span>
+          <span class="f f1"><b data-die-face>6.5</b><small data-die-sub>overall</small></span><span class="f f2"><b>8.5</b></span><span class="f f3"><b>6.0</b></span><span class="f f4"><b>7.5</b></span><span class="f f5"><b>5.5</b></span><span class="f f6"><b>9.0</b></span>
         </div></div><i class="die-shadow"></i></div>
         <div class="calc-read">
           <p class="calc-say" data-calc-say role="status" aria-live="polite">Overall band 6.5</p>
           <p class="calc-sum" data-calc-sum>Average 6.5, rounded to the nearest half band.</p>
+          <p class="calc-tip" data-calc-tip>Next step: 7.0 in Writing lifts your overall to 7.0.</p>
+          <a class="text-link calc-go" href="#get" data-calc-go>Practise Writing in the app</a>
         </div>
       </div>
-      <noscript><p class="help">The sliders need JavaScript switched on.</p></noscript>
+      <p class="calc-note">Practice estimates from the same tables the app uses, not official results.</p>
+      <noscript><p class="help">The calculator needs JavaScript switched on.</p></noscript>
     </form>
   </div>
 </section>

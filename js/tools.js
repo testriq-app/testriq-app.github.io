@@ -1,4 +1,4 @@
-/* The things to play with: the IELTS band calculator and its die (home page), the SAT score on number wheels (SAT page)
+/* The tools: the IELTS band calculator and its die (home page), the SAT score on number wheels (SAT page)
    and the word cards (features page).
    IELTS averages the four section bands and rounds to the nearest half band: an average ending in .25 goes up
    to the next half band, one ending in .75 up to the next whole band. These are practice sums, not official results. */
@@ -12,7 +12,15 @@
     return r < 0.25 ? f : r < 0.75 ? f + 0.5 : f + 1;
   };
 
-  /* ---------- the band calculator ---------- */
+  /* ---------- the IELTS band calculator ----------
+     Listening and Reading come in as correct answers out of 40 and become bands through the tables the app uses
+     (Academic Reading); Writing and Speaking come in as bands. */
+  const L_TABLE = [[39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6], [18, 5.5], [16, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5], [0, 2]];
+  const R_TABLE = [[39, 9], [37, 8.5], [35, 8], [33, 7.5], [30, 7], [27, 6.5], [23, 6], [19, 5.5], [15, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5], [0, 2]];
+  const tableOf = (k) => (k === 'l' ? L_TABLE : R_TABLE);
+  const rawBand = (k, raw) => tableOf(k).find(([m]) => raw >= m)[1];
+  /* the fewest correct answers that reach a band */
+  const rawFor = (k, band) => { const row = [...tableOf(k)].reverse().find(([, b]) => b >= band); return row ? row[0] : null; };
   const form = document.querySelector('[data-calc]');
   if (form) {
     const modes = document.querySelector('[data-calc-modes]');
@@ -21,21 +29,43 @@
     const goal = form.querySelector('[data-calc-goal]');
     const say = form.querySelector('[data-calc-say]');
     const sum = form.querySelector('[data-calc-sum]');
+    const tip = form.querySelector('[data-calc-tip]');
+    const go = form.querySelector('[data-calc-go]');
     const face = form.querySelector('[data-die-face]');
     const sub = form.querySelector('[data-die-sub]');
     const die = form.querySelector('[data-die]');
     const hop = form.querySelector('[data-die-hop]');
     const others = [...form.querySelectorAll('.die .f:not(.f1) b')];
     const inputs = [...form.querySelectorAll('[data-calc-in]')];
-    const val = (k) => parseFloat(form.querySelector(`[data-calc-in="${k}"]`).value);
+    const KEYS = ['l', 'r', 'w', 's'];
+    const field = (k) => form.querySelector(`[data-calc-in="${k}"]`);
+    const isRaw = (k) => field(k).dataset.kind === 'raw';
     let mode = 'overall', rx = 0, ry = 0, timer = 0, shown = '';
     modes.hidden = false;
     form.addEventListener('submit', (e) => e.preventDefault());
 
-    const paint = (input) => {
-      input.style.setProperty('--fill', `${((parseFloat(input.value) - 1) / 8) * 100}%`);
-      form.querySelector(`[data-calc-out="${input.dataset.calcIn}"]`).textContent = fmt(parseFloat(input.value));
+    /* a typed value, kept inside its range and on its step; null while the field is empty or half typed */
+    const read = (input) => {
+      const v = parseFloat(String(input.value).replace(',', '.'));
+      if (Number.isNaN(v)) return null;
+      const lo = +input.min, hi = +input.max, st = +input.step;
+      return Math.min(hi, Math.max(lo, Math.round(v / st) * st));
     };
+    const tidy = (input) => {
+      const v = read(input);
+      if (v === null) return;
+      input.value = input.dataset.kind === 'raw' ? String(v) : fmt(v);
+    };
+    const bandOf = (k) => {
+      const v = read(field(k));
+      if (v === null) return null;
+      return isRaw(k) ? rawBand(k, v) : v;
+    };
+    const label = (k) => {
+      const out = form.querySelector(`[data-calc-out="${k}"]`), b = bandOf(k);
+      out.textContent = b === null ? 'Band ?' : `Band ${fmt(b)}`;
+    };
+    const practise = (k) => { go.textContent = `Practise ${NAMES[k]} in the app`; };
 
     function roll(text, small) {
       if (text === shown) return;
@@ -54,33 +84,67 @@
       hop.classList.add('is-rolling');
     }
 
+    /* how a band in one paper reads: for Listening and Reading, with the correct answers it takes */
+    const reach = (k, band) => (isRaw(k) ? `${fmt(band)} in ${NAMES[k]}, about ${rawFor(k, band)} of 40 correct,` : `${fmt(band)} in ${NAMES[k]}`);
+
     function work(rollNow) {
       let text, small;
+      KEYS.forEach(label);
       if (mode === 'overall') {
-        const bands = ['l', 'r', 'w', 's'].map(val);
-        const avg = bands.reduce((a, b) => a + b, 0) / 4;
+        const b = Object.fromEntries(KEYS.map((k) => [k, bandOf(k)]));
+        if (KEYS.some((k) => b[k] === null)) return;
+        const bands = KEYS.map((k) => b[k]);
+        const avg = bands.reduce((x, y) => x + y, 0) / 4;
         const band = overall(bands);
-        text = fmt(band); small = 'band';
+        text = fmt(band); small = 'overall';
         say.textContent = `Overall band ${fmt(band)}`;
         sum.textContent = `Average ${avg.toFixed(3).replace(/0+$/, '').replace(/\.$/, '')}, rounded to the nearest half band.`;
+        /* the next step: the smallest rise, lowest paper first, that lifts the overall */
+        const order = [...KEYS].sort((x, y) => b[x] - b[y]);
+        let next = null;
+        for (const st of [0.5, 1, 1.5]) {
+          for (const k of order) {
+            if (b[k] + st > 9) continue;
+            const nb = KEYS.map((x) => (x === k ? b[x] + st : b[x]));
+            if (overall(nb) > band) { next = { k, to: b[k] + st, ov: overall(nb) }; break; }
+          }
+          if (next) break;
+        }
+        if (next) {
+          tip.textContent = `Next step: ${reach(next.k, next.to)} lifts your overall to ${fmt(next.ov)}.`;
+          practise(next.k);
+        } else {
+          tip.textContent = 'That is the top band. Keep it there with a full mock test.';
+          go.textContent = 'Get the app';
+        }
       } else {
         const k = gap.value, target = parseFloat(goal.value);
-        const known = ['l', 'r', 'w', 's'].filter((x) => x !== k).map(val);
+        const known = KEYS.filter((x) => x !== k).map(bandOf);
+        if (known.some((x) => x === null)) return;
+        const lowest = isRaw(k) ? 2 : 1;
         let needed = null;
-        for (let b = 1; b <= 9; b += 0.5) if (overall([...known, b]) >= target) { needed = b; break; }
+        for (let band = lowest; band <= 9; band += 0.5) if (overall([...known, band]) >= target) { needed = band; break; }
         const name = NAMES[k];
+        practise(k);
         if (needed === null) {
           text = '9+'; small = 'not enough';
           say.textContent = `Even a 9 in ${name} won't reach ${fmt(target)}`;
-          sum.textContent = `With these three bands the best overall is ${fmt(overall([...known, 9]))}. Raise another section first.`;
-        } else if (needed === 1) {
+          sum.textContent = `With these three bands the best overall is ${fmt(overall([...known, 9]))}.`;
+          const order = KEYS.filter((x) => x !== k).sort((x, y) => bandOf(x) - bandOf(y));
+          tip.textContent = `Raise ${NAMES[order[0]]} first: it is your lowest band.`;
+          practise(order[0]);
+        } else if (needed === lowest) {
           text = 'Any'; small = 'band';
-          say.textContent = `Any band in ${name} reaches ${fmt(target)}`;
+          say.textContent = `Any score in ${name} reaches ${fmt(target)}`;
           sum.textContent = 'Your other three bands already carry you there.';
+          tip.textContent = `Still, aim high: ${reach(k, Math.min(9, target))} keeps you safe.`;
         } else {
           text = fmt(needed); small = 'needed';
           say.textContent = `You need ${fmt(needed)} in ${name}`;
-          sum.textContent = `${fmt(needed)} in ${name} gives an overall ${fmt(overall([...known, needed]))}. Anything lower gives ${fmt(overall([...known, needed - 0.5]))}.`;
+          sum.textContent = `${fmt(needed)} gives an overall ${fmt(overall([...known, needed]))}; ${fmt(needed - 0.5)} would give ${fmt(overall([...known, needed - 0.5]))}.`;
+          tip.textContent = isRaw(k)
+            ? `That is about ${rawFor(k, needed)} of 40 correct. Aim for it in every practice test.`
+            : `Practise until your ${name} band reaches ${fmt(needed)} every time.`;
         }
       }
       clearTimeout(timer);
@@ -92,24 +156,32 @@
       mode = m;
       modes.querySelectorAll('[data-calc-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.calcMode === m)));
       need.hidden = m !== 'need';
-      form.querySelectorAll('.slide').forEach((s) => { s.hidden = m === 'need' && s.dataset.skill === gap.value; });
+      form.querySelectorAll('.crow').forEach((r) => { r.hidden = m === 'need' && r.dataset.skill === gap.value; });
       work(true);
     }
 
     inputs.forEach((i) => {
-      paint(i);
-      i.addEventListener('input', () => { paint(i); work(false); });
+      i.addEventListener('input', () => work(false));
+      i.addEventListener('change', () => { tidy(i); work(false); });
     });
+    form.querySelectorAll('[data-step]').forEach((btn) => btn.addEventListener('click', () => {
+      const i = btn.parentElement.querySelector('input');
+      const v = read(i) ?? (+i.min);
+      i.value = v + (+btn.dataset.step) * (+i.step);
+      tidy(i);
+      work(false);
+    }));
     modes.querySelectorAll('[data-calc-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.calcMode)));
     gap.addEventListener('change', () => setMode('need'));
     goal.addEventListener('change', () => work(true));
     shown = face.textContent;
+    work(true);
     /* the die rolls in the first time the calculator comes into view */
     if (!reduced) {
       const io = new IntersectionObserver(([e]) => {
         if (!e.isIntersecting) return;
         io.disconnect();
-        const t = face.textContent; shown = ''; setTimeout(() => roll(t, sub.textContent), 500);
+        setTimeout(() => { const t = face.textContent; shown = ''; roll(t, sub.textContent); }, 500);
       }, { rootMargin: '0px 0px -25% 0px' });
       io.observe(form);
     }
