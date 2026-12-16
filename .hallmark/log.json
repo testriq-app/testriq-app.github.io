@@ -1,5 +1,38 @@
 [
  {
+  "shape": "product site set like a printed exam guide (redesign full)",
+  "theme": "custom (brand kept)",
+  "axes": "light/high-contrast-serif/cool",
+  "hero": "Stage: head, downloads and counts on six columns, the app on a phone among three.js exam objects on six; Banner on inner pages",
+  "nav": "edge-aligned bar, six links, Log in, Get the app",
+  "footer": "colophon on the navy close: wordmark, four labelled rows of links, legal line",
+  "imagery": "product captures, 10; three.js props",
+  "photos": 0,
+  "entry": "one hero entrance; quiet reveals",
+  "fingerprint": "ash field, hairline-ruled sections, navy desk for the tool and the close",
+  "sections": [
+   "hero",
+   "index (exams)",
+   "script (examiner)",
+   "split (live band)",
+   "rows beside head (features)",
+   "band: tool on navy (calculator)",
+   "figures + rows (mock and countdown)",
+   "form (account)",
+   "band: close (downloads + colophon)"
+  ],
+  "signature": "the real app on a phone among floating exam objects",
+  "waived": [
+   "80",
+   "47c",
+   "77",
+   "39b"
+  ],
+  "prompt": "redesign: the block-block interface looks AI-generated; make it mature",
+  "date": "2026-12-16",
+  "mode": "build"
+ },
+ {
   "shape": "weightless test day: centred stage hero, then a ledger of facts per page",
   "theme": "custom",
   "axes": "light/high-contrast-serif/cool",

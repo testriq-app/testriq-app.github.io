@@ -63,38 +63,6 @@
     scramble(el, Array.from(to, () => GLYPHS[(Math.random() * 26) | 0]).join(''), to, 1100);
   });
 
-  /* every section head: its last word settles once, the first time it comes into view,
-     then a hand-inked stroke draws under it (with reduced motion the stroke is simply there) */
-  {
-    const heads = [...document.querySelectorAll('main h2')];
-    const ink = (word) => word.classList.add('is-inked');
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      io.unobserve(e.target);
-      const h = e.target, word = h.querySelector('.settle');
-      if (!word) return;
-      if (reduced || motion.paused) return ink(word);
-      const to = word.textContent;
-      const from = Array.from(to, () => GLYPHS[(Math.random() * 26) | 0]).join('');
-      h.setAttribute('aria-label', h.textContent);
-      scramble(word, from, to, 700, () => { h.removeAttribute('aria-label'); ink(word); });
-    }), { rootMargin: '0px 0px -15% 0px' });
-    heads.forEach((h) => {
-      const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
-      let last = null;
-      while (walker.nextNode()) if (walker.currentNode.nodeValue.trim()) last = walker.currentNode;
-      if (!last) return;
-      const m = last.nodeValue.match(/^(.*?)(\S+)(\s*)$/s);
-      if (!m) return;
-      const span = document.createElement('span');
-      span.className = 'settle'; span.textContent = m[2];
-      last.nodeValue = m[1];
-      last.parentNode.insertBefore(span, last.nextSibling);
-      if (m[3]) span.after(document.createTextNode(m[3]));
-      io.observe(h);
-    });
-  }
-
   /* the exam counts in the library rows count up once, the first time they come into view */
   if (!reduced) {
     const nums = [...document.querySelectorAll('.rows .n')].map((el) => {
@@ -119,13 +87,13 @@
     nums.forEach((n) => io.observe(n.el));
   }
 
-  /* ---------- reveals: blocks rise in over most of a second as they come into view, one after another ---------- */
+  /* ---------- reveals: blocks rise a little as they come into view, neighbours a beat apart ---------- */
   const REVEAL = '.sec h2, .sec .intro, .ra-card, .rows li, .criteria > div, .facts > div, .run li, .platforms li, .stairs li, .duo > div, .qa li, .tasks li, .shot, .art, .cue-card, .acc-panel, .count-form, .weeks > li, .calc-panel, .flips li, .try, .spaced, .scale, .ledger, .direct li, .mail form';
   if (!reduced) {
     const els = [...document.querySelectorAll(REVEAL)];
     els.forEach((el) => {
       const sibs = [...el.parentElement.children].filter((c) => c.matches(REVEAL));
-      el.style.setProperty('--rv-d', `${Math.min(sibs.indexOf(el), 6) * 140}ms`);
+      el.style.setProperty('--rv-d', `${Math.min(sibs.indexOf(el), 4) * 80}ms`);
       el.classList.add('rv');
     });
     /* Sturdy on phones: everything the reader has scrolled to or past is shown, even after a fast fling
@@ -162,23 +130,13 @@
     document.addEventListener('visibilitychange', () => { if (!document.hidden) sweep(); });
   }
 
-  /* ---------- the highlighter sweeps across each marked phrase as it comes into view ---------- */
-  const marks = [...document.querySelectorAll('mark.hl')].filter((m) => !m.closest('[data-talk]'));
+  /* ---------- a marked phrase: the marker sweeps across it ---------- */
   const sweep = (m, delay = 0) => setTimeout(() => { m.classList.add('is-swept'); m.classList.remove('is-pending'); }, delay);
-  if (!reduced) {
-    marks.forEach((m) => m.classList.add('is-pending'));
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      io.unobserve(e.target);
-      sweep(e.target, 350);
-    }), { rootMargin: '0px 0px -18% 0px' });
-    marks.forEach((m) => io.observe(m));
-  }
 
-  /* ---------- the sample exchange plays out: you, you again, Sajid typing, then his reply ---------- */
+  /* ---------- the sample exchange plays out: you, you again, then Sajid; the words he heard are marked ---------- */
   document.querySelectorAll('[data-talk]').forEach((talk) => {
     if (reduced) return;
-    const ms = [...talk.querySelectorAll('mark.hl')];
+    const ms = [...talk.querySelectorAll('mark')];
     ms.forEach((m) => m.classList.add('is-pending'));
     talk.classList.add('is-staged');
     const io = new IntersectionObserver(([e]) => {
@@ -192,28 +150,6 @@
     io.observe(talk);
   });
 
-  /* ---------- product shots lean toward a fine pointer, with a soft light where it points ---------- */
-  if (!reduced && matchMedia('(hover: hover) and (pointer: fine)').matches) document.querySelectorAll('.shot').forEach((el) => {
-    let raf = 0, x = 0, y = 0;
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      x = (e.clientX - r.left) / r.width; y = (e.clientY - r.top) / r.height;
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        el.style.setProperty('--tilt-x', `${((0.5 - y) * 7).toFixed(2)}deg`);
-        el.style.setProperty('--tilt-y', `${((x - 0.5) * 9).toFixed(2)}deg`);
-        el.style.setProperty('--glow-x', `${(x * 100).toFixed(1)}%`);
-        el.style.setProperty('--glow-y', `${(y * 100).toFixed(1)}%`);
-        el.classList.add('is-tilting');
-      });
-    });
-    el.addEventListener('pointerleave', () => {
-      el.classList.remove('is-tilting');
-      el.style.setProperty('--tilt-x', '0deg');
-      el.style.setProperty('--tilt-y', '0deg');
-    });
-  });
 
   /* ---------- the download band: a Windows visitor sees Windows first ---------- */
   if (/Windows NT/.test(navigator.userAgent)) document.querySelectorAll('[data-platforms]').forEach((ul) => {
