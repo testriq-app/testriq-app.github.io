@@ -29,15 +29,18 @@
 <header class="bar">
   <div class="container bar-in">
     <a class="mark" href="./" aria-label="Testriq home"><img src="img/icon-96.png" width="36" height="36" alt="">Testriq</a>
-    <nav class="exams" aria-label="Exams">
+    <nav class="nav" aria-label="Main">
       <a href="ielts.html" aria-current="page">IELTS</a>
       <a href="sat.html">SAT</a>
       <a href="pte.html">PTE</a>
+      <a href="features.html">Features</a>
+      <a href="plan.html">Study plan</a>
+      <a href="faq.html">Questions</a>
     </nav>
     <div class="bar-end">
-      <a class="btn btn--quiet menu-btn" href="#sitemap" data-menu-open aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false">Menu</a>
-      <a class="btn btn--quiet" href="./#account" data-account-link>Log in</a>
-      <a class="btn btn--quiet" href="#get">Get the app</a>
+      <a class="nav-login" href="./#account" data-account-link>Log in</a>
+      <a class="btn btn--sm" href="#get">Get the app</a>
+      <a class="menu-btn" href="#sitemap" data-menu-open aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
     </div>
   </div>
 </header>
@@ -73,13 +76,21 @@
 </dialog>
 
 <main id="main">
-<section class="hero" data-hero aria-labelledby="hero-h">
-  <div class="stage" data-stage="ielts" aria-hidden="true"><img class="stage-poster" src="img/stage-ielts.webp" width="1440" height="828" alt="" fetchpriority="high"></div>
-  <h1 id="hero-h"><span class="visually-hidden">Walk in ready for Listening, Reading, Writing and Speaking.</span><span aria-hidden="true"><span class="line">Walk in ready for</span> <span class="line"><span class="cycle" data-cycle="Listening.|Reading.|Writing.|Speaking.">Listening.</span></span></span></h1>
-  <div data-stage-spot></div>
-  <div class="hero-foot">
-    <p class="lede">630 IELTS Academic tests, from a three-minute part to the full exam.</p>
-    <a class="btn" href="#get">Get the app</a>
+<section class="hero hero--app" data-hero aria-labelledby="hero-h">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-h"><span class="visually-hidden">Walk in ready for IELTS Listening, Reading, Writing and Speaking.</span><span aria-hidden="true"><span class="line">Walk in ready for IELTS</span> <span class="line"><span class="cycle" data-cycle="Listening.|Reading.|Writing.|Speaking.">Listening.</span></span></span></h1>
+      <p class="lede">630 IELTS Academic tests, and an AI examiner who bands every answer out of 9.</p>
+      <div class="hero-cta">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.symetree.testriq"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2" width="9" height="16" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.6 15h2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Get it on Google Play</a>
+        <a class="btn btn--line" href="https://github.com/adibbhuiyann/testriq/releases/download/windows/Testriq-Setup.exe"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 17h6M10 13.5V17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Download for Windows</a>
+      </div>
+      <ul class="hero-facts"><li><b>630</b><span class="ft">IELTS Academic tests</span></li><li><b>30</b><span class="ft">full mock tests</span></li><li><b>Free</b><span class="ft">on Android and Windows</span></li></ul>
+    </div>
+    <div class="hero-visual">
+      <div class="stage" data-stage="ielts" aria-hidden="true"><img class="stage-poster" src="img/stage-ielts.webp" width="720" height="800" alt=""></div>
+      <figure class="phone" data-stage-spot><img src="img/phone-ielts.webp" width="600" height="1298" alt="An IELTS Speaking test in Testriq: Sajid Shahriar, the IELTS speaking examiner, with a choice of Sajid or Zara Ahmed" fetchpriority="high"></figure>
+    </div>
   </div>
 </section>
 
@@ -204,29 +215,25 @@
 
 <footer class="foot" id="sitemap">
   <div class="container">
-    <ul class="foot-exams">
-      <li><a href="ielts.html"><b>IELTS Academic</b><span>630 tests</span></a></li>
-      <li><a href="sat.html"><b>Digital SAT</b><span>90 tests</span></a></li>
-      <li><a href="pte.html"><b>PTE Academic</b><span>35 tests</span></a></li>
-    </ul>
-    <div class="foot-grid">
-      <ul class="foot-pages">
-        <li><a href="./">Home</a></li>
-        <li><a href="plan.html">Study plan</a></li>
-        <li><a href="features.html">Features</a></li>
-        <li><a href="faq.html">Questions</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="./#account">Log in</a></li>
-      </ul>
-      <ul class="foot-legal">
-        <li><a href="https://adibbhuiyann.github.io/testriq/privacy.html">Privacy policy</a></li>
-        <li><a href="https://adibbhuiyann.github.io/testriq/privacy.html#delete-account">Delete your account</a></li>
-        <li><a href="mailto:symetree4@gmail.com">symetree4@gmail.com</a></li>
-      </ul>
-      <p class="foot-note">Original practice content, not official IELTS, British Council, IDP, Cambridge, College Board or Pearson material. Scores are practice estimates, not official results.</p>
-      <p class="foot-by"><img src="img/icon-96.png" width="36" height="36" alt="">An app by SYMETREE</p>
-      <p class="foot-note">&copy; 2026 SYMETREE. Testriq, its tests, examiners and designs are ours: all rights reserved.</p>
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="mark" href="./" aria-label="Testriq home"><img src="img/icon-96.png" width="36" height="36" alt="">Testriq</a>
+        <p>IELTS, SAT and PTE practice with an AI examiner who listens. Free on Android and Windows.</p>
+        <div class="foot-get">
+          <a class="btn btn--sm btn--chalk" href="https://play.google.com/store/apps/details?id=com.symetree.testriq">Get it on Google Play</a>
+          <a class="btn btn--sm btn--line" href="https://github.com/adibbhuiyann/testriq/releases/download/windows/Testriq-Setup.exe">Download for Windows</a>
+        </div>
+      </div>
+      <nav class="foot-cols" aria-label="All pages">
+        <div><p class="foot-h">Exams</p><ul><li><a href="ielts.html">IELTS Academic</a></li><li><a href="sat.html">Digital SAT</a></li><li><a href="pte.html">PTE Academic</a></li></ul></div>
+        <div><p class="foot-h">Product</p><ul><li><a href="features.html">Features</a></li><li><a href="plan.html">Study plan</a></li><li><a href="./#account">Log in</a></li></ul></div>
+        <div><p class="foot-h">Company</p><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="faq.html">Questions</a></li></ul></div>
+        <div><p class="foot-h">Legal</p><ul><li><a href="https://adibbhuiyann.github.io/testriq/privacy.html">Privacy policy</a></li><li><a href="https://adibbhuiyann.github.io/testriq/privacy.html#delete-account">Delete your account</a></li><li><a href="mailto:symetree4@gmail.com">Email us</a></li></ul></div>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <p>&copy; 2026 SYMETREE. Testriq, its tests, examiners and designs are ours: all rights reserved.</p>
+      <p>Original practice content, not official IELTS, British Council, IDP, Cambridge, College Board or Pearson material. Scores are practice estimates, not official results.</p>
     </div>
   </div>
 </footer>

@@ -311,13 +311,14 @@ function make(spec) {
   return MAKE[kind]();
 }
 
-/* each page names its centrepiece and the ring around it */
+/* each page names the ring of objects; with no centrepiece, the app on a phone ([data-stage-spot]) is the centre
+   and the ring circles it, passing behind it, never across it */
 const PRESETS = {
-  home: { centre: 'mic', tilt: -0.3, ring: ['headphones', 'tile:A:easy', 'pencil', 'die', 'tile:B:expert', 'book', 'tile:C:hard', 'watch', 'tile:D:advanced'] },
-  ielts: { centre: 'die', tilt: 0, ring: ['headphones', 'book', 'tile:A:easy', 'pencil', 'mic', 'tile:B:advanced', 'watch', 'tile:C:hard'] },
-  sat: { centre: 'stopwatch', tilt: 0.12, ring: ['tile:A:easy', 'triangle', 'tile:B:hard', 'pencil', 'tile:C:advanced', 'tile:π:medium:paper', 'tile:D:expert', 'tile:√:hard'] },
-  pte: { centre: 'headset', tilt: 0.1, ring: ['key:Q', 'mic', 'key:W', 'watch', 'tile:A:easy', 'key:E', 'pencil', 'key:R'] },
-  features: { centre: 'notebook', tilt: 0.08, ring: ['bell', 'die', 'tile:A:easy', 'pencil', 'watch', 'mic', 'tile:B:advanced', 'headphones'] },
+  home: { centre: null, tilt: 0, ring: ['mic', 'tile:A:easy', 'headphones', 'die', 'pencil', 'tile:B:expert', 'watch'] },
+  ielts: { centre: null, tilt: 0, ring: ['mic', 'tile:A:easy', 'headphones', 'die', 'book', 'pencil', 'tile:B:advanced'] },
+  sat: { centre: null, tilt: 0, ring: ['stopwatch', 'tile:π:medium:paper', 'triangle', 'tile:A:easy', 'pencil', 'tile:√:hard', 'tile:B:advanced'] },
+  pte: { centre: null, tilt: 0, ring: ['headset', 'key:Q', 'mic', 'key:W', 'watch', 'key:E', 'pencil'] },
+  features: { centre: null, tilt: 0, ring: ['notebook', 'bell', 'tile:A:easy', 'mic', 'die', 'headphones', 'pencil'] },
 };
 
 /* a small seeded random, so the layout is the same on every visit */
@@ -359,18 +360,23 @@ async function start(stage) {
 
   const world = new Group();
   scene.add(world);
-  /* the centrepiece turns about the middle of its own shape, so a boom or a strap never hangs into the text */
-  const piece = make(preset.centre);
-  piece.position.sub(new Box3().setFromObject(piece).getCenter(new Vector3()));
+  /* halo: the centre is the phone in the page, not an object in the scene */
+  const halo = !preset.centre;
   const centre = new Group();
-  centre.add(piece);
-  world.add(centre);
-  /* its height in the resting tilt, so it can be fitted between the headline and the lede */
-  centre.rotation.set(0, -0.35, preset.tilt);
-  centre.updateMatrixWorld(true);
-  const centreH = new Box3().setFromObject(centre).getSize(new Vector3()).y || 1;
+  let piece = null, centreH = 1;
+  if (!halo) {
+    /* the centrepiece turns about the middle of its own shape, so a boom or a strap never hangs into the text */
+    piece = make(preset.centre);
+    piece.position.sub(new Box3().setFromObject(piece).getCenter(new Vector3()));
+    centre.add(piece);
+    world.add(centre);
+    /* its height in the resting tilt, so it can be fitted between the headline and the lede */
+    centre.rotation.set(0, -0.35, preset.tilt);
+    centre.updateMatrixWorld(true);
+    centreH = new Box3().setFromObject(centre).getSize(new Vector3()).y || 1;
+  }
 
-  const rnd = seeded(preset.ring.length * 977 + preset.centre.length);
+  const rnd = seeded(preset.ring.length * 977 + (preset.centre || 'phone').length);
   const ring = preset.ring.map((spec, i, all) => {
     const obj = make(spec);
     const n = all.length;
@@ -391,6 +397,8 @@ async function start(stage) {
   });
 
   let rx = 4.4, rz = 1.9, scale = 1, w = 1, h = 1, fit = 1, flat = 0.6;
+  /* halo: the phone's half width and half height, and the objects' size, in world units */
+  let hw = 1, hh = 2, hs = 1;
   function layout() {
     const r = stage.getBoundingClientRect();
     w = Math.max(1, r.width); h = Math.max(1, r.height);
@@ -400,6 +408,29 @@ async function start(stage) {
     const dist = camera.position.length();
     const visH = 2 * Math.tan((camera.fov * Math.PI) / 360) * dist;
     const visW = visH * camera.aspect;
+    if (halo) {
+      const u = visH / h;
+      let cx = 0, cy = 0;
+      if (spot) {
+        /* offsets, not the on-screen box, so the phone's rise-in and float never move the ring */
+        const same = spot.offsetParent && spot.offsetParent === stage.offsetParent;
+        const b = spot.getBoundingClientRect();
+        const sx = same ? spot.offsetLeft - stage.offsetLeft + spot.offsetWidth / 2 : b.left + b.width / 2 - r.left;
+        const sy = same ? spot.offsetTop - stage.offsetTop + spot.offsetHeight / 2 : b.top + b.height / 2 - r.top;
+        cx = (sx - w / 2) * u;
+        cy = -(sy - h / 2) * u;
+        hw = ((same ? spot.offsetWidth : b.width) / 2) * u;
+        hh = ((same ? spot.offsetHeight : b.height) / 2) * u;
+      }
+      /* the free width beside the phone, on its narrower side; the objects are sized to it and orbit through its middle */
+      const room = Math.max(0.5, Math.min(cx + visW / 2, visW / 2 - cx) - hw);
+      hs = Math.max(0.4, Math.min(0.9, room / 2.2));
+      rx = hw + room * 0.46;
+      rz = Math.min(1.6, rx * 0.5);
+      world.position.set(cx, cy, 0);
+      world.scale.setScalar(1);
+      return;
+    }
     const narrow = camera.aspect < 0.9;
     scale = narrow ? Math.max(0.62, Math.min(0.85, visW / 7.5)) : Math.min(1.05, Math.max(0.78, visH / 7.6));
     rx = Math.min(5.6, Math.max(2.2, visW * (narrow ? 0.36 : 0.33)));
@@ -427,6 +458,21 @@ async function start(stage) {
     centre.rotation.set(0.05 * Math.sin((t * Math.PI * 2) / 9), -0.35 + 0.5 * Math.sin((t * Math.PI * 2) / 16) + spinA * 0.5, preset.tilt + 0.05 * Math.sin((t * Math.PI * 2) / 11));
     centre.position.y = 0.1 * Math.sin((t * Math.PI * 2) / 7);
     const sw = (o) => o.userData.hand && (o.userData.hand.rotation.z = -((t % 60) / 60) * Math.PI * 2);
+    if (halo) {
+      for (const it of ring) {
+        const a = it.phase + (t * Math.PI * 2) / 48 + spinA;
+        const x = Math.cos(a) * rx;
+        const z = Math.sin(a) * rz;
+        /* heights spread over the phone's height; crossing the middle, the phone hides them */
+        const y = (it.lift / 1.65) * hh * 0.78 + it.bob * hs * Math.sin((t * Math.PI * 2) / it.bobT + it.bobP);
+        it.obj.position.set(x, y, z);
+        it.obj.rotation.set(it.rot0.x + it.spin.x * t, it.rot0.y + it.spin.y * t, it.rot0.z + it.spin.z * t);
+        const depth = 0.84 + 0.16 * ((z / rz) + 1) / 2;
+        it.obj.scale.setScalar(it.size * hs * 1.2 * depth);
+        sw(it.obj);
+      }
+      return;
+    }
     sw(piece);
     for (const it of ring) {
       const a = it.phase + (t * Math.PI * 2) / 56 + spinA;
@@ -467,6 +513,8 @@ async function start(stage) {
     let down = null, lastX = 0, lastT = 0;
     hero.addEventListener('pointerdown', (e) => {
       if (e.button !== 0 || e.target.closest('a, button, input, select, textarea')) return;
+      /* beside the phone, the drag belongs to the picture; the text keeps its own selection */
+      if (halo && !e.target.closest('.hero-visual')) return;
       down = e.pointerId; lastX = e.clientX; lastT = performance.now();
       hero.classList.add('is-grabbing');
     });

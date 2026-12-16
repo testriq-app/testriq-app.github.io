@@ -1,7 +1,7 @@
-/* Hallmark · shape: weightless test day, a centred stage then a ledger of facts per page · genre: playful · theme: custom · job: download the app, Android or Windows · idea: "test day, weightless: the objects of the exam float free around one centrepiece, and every headline's last word is still being marked" · vibe: "exam objects afloat, glossy, ash paper, bold serif"
- * paper: oklch(97% 0.004 255) ash, oklch(20.9% 0.041 268) navy (the app's #10172b) · accent: oklch(52% 0.21 266), the app's signal blue · display: Gloock · body: Hanken Grotesk · outlier: Newsreader, for the questions on the Questions and SAT pages · hero: centred two-line head over a three.js stage, the last word scrambling through the four IELTS criteria, exam objects orbiting a microphone · nav: wordmark left, the three exams in one pill centred, Menu, Log in and Get the app right; Menu opens a full-screen sheet of page names set large · footer: navy band, the three exams as large links over one row of pages and the legal line · imagery: the product, 5 captures; 3D exam objects built in three.js · signature: exam objects orbiting a centrepiece while the headline's last word scrambles and settles
+/* Hallmark · shape: a product site, each exam page opening on its name beside the app on a phone, then a ledger of facts and tools · genre: playful · theme: custom · job: download the app, Android or Windows · idea: "test day, weightless: the objects of the exam float around the app itself, and every headline's last word is still being marked" · vibe: "the real app, exam objects afloat, ash paper, bold serif"
+ * paper: oklch(97% 0.004 255) ash, oklch(20.9% 0.041 268) navy (the app's #10172b) · accent: oklch(52% 0.21 266), the app's signal blue · display: Gloock · body: Hanken Grotesk · outlier: Newsreader, for the questions on the Questions and SAT pages · hero: split, the head naming the exam, one sentence, both downloads and three true facts on the left, a capture of the app on a phone on the right with three.js exam objects circling behind it · nav: wordmark left, six page links, Log in and Get the app right; a menu icon under 72rem opens a side panel · footer: navy band, the wordmark and both downloads, four short link columns, then the legal line · imagery: the product, 10 captures; 3D exam objects built in three.js · signature: the real app on a phone, exam objects orbiting behind it while the headline's last word scrambles and settles
  * axes: light/high-contrast-serif/cool · posture: full palette (ash field, navy ink and bands, blue signal, five level colours as the objects' materials) · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V5 · weakest: R, a 3D scene on five pages plus a scramble on every head is a lot; the scene only runs on screen, and reduced motion gets still frames */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: E, the hero carries three facts under its actions; each is a real count from the app, and the phone shows the exam named in the head */
 /* Hallmark · waive 80 · js/stage.js builds the objects as three.js geometry, lit and moving; no drawn image file stands in for a photograph · the user asked for floating 3D exam objects like their reference video */
 /* Hallmark · waive 47c · every picture of the app is a real capture in img/; the 3D objects are props, never a mock of the app · the scene is the animated stage the user asked for */
 /* Hallmark · waive 38iii · the settled last word keeps the head's colour; only a hand-inked stroke draws under it, once, as the end of the scramble every head already runs · the user asked for hand-drawn touches and richer motion */
@@ -706,3 +706,173 @@ mark.hl.is-swept { transition: background-size 900ms var(--ease-out); }
 @media (prefers-reduced-motion: reduce) {
   .drum-in, .ra-text .w { transition: none; }
 }
+
+/* ======================================================================================
+   A product site, fourth pass: a full navigation bar, heroes that name the exam beside the real
+   app on a phone, soft cards in place of hard offset shadows, exam cards, a feature grid and a
+   footer in columns.
+   ====================================================================================== */
+
+/* ---------- the bar: every main page on wide screens, a menu icon on narrow ones ---------- */
+.bar-in { display: flex; align-items: center; gap: var(--space-lg); }
+.nav { display: flex; align-items: center; gap: var(--space-3xs); margin-left: var(--space-md); }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-sm); border-radius: var(--radius-pill); font-size: var(--text-sm); font-weight: 600; color: var(--color-ink-2); text-decoration: none; white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.nav a:hover { background: var(--color-paper-2); color: var(--color-ink); }
+.nav a:active { background: var(--color-paper-3); }
+.nav a[aria-current="page"] { background: var(--color-paper-2); color: var(--color-ink); }
+.nav a:focus-visible, .nav-login:focus-visible, .menu-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.bar-end { margin-left: auto; display: flex; align-items: center; gap: var(--space-xs); }
+.nav-login { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); border-radius: var(--radius-pill); font-size: var(--text-sm); font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out); }
+.nav-login:hover { background: var(--color-paper-2); }
+.nav-login:active { background: var(--color-paper-3); }
+.btn--sm { min-height: 44px; padding: 0 var(--space-lg); font-size: var(--text-sm); }
+.menu-btn { display: none; place-items: center; width: 44px; height: 44px; border: 1px solid var(--color-rule); border-radius: 50%; background: var(--color-paper); color: var(--color-ink); transition: background-color var(--dur-short) var(--ease-out), scale var(--dur-micro) var(--ease-out); }
+.menu-btn svg { width: 20px; height: 20px; }
+.menu-btn:hover { background: var(--color-paper-2); }
+.menu-btn:active { scale: 0.94; }
+@media (max-width: 72rem) {
+  .nav, .nav-login { display: none; }
+  .menu-btn { display: grid; }
+}
+@media (max-width: 22.5rem) { .bar .btn--sm { padding: 0 var(--space-md); } }
+
+/* ---------- buttons: an icon before the label, and a line button beside the filled one ---------- */
+.btn svg { flex: none; width: 20px; height: 20px; margin-right: var(--space-xs); }
+.btn--line { background: transparent; color: var(--color-ink); border-color: color-mix(in oklab, var(--color-ink) 28%, transparent); }
+.btn--line:hover { background: var(--color-paper); border-color: var(--color-ink); }
+.foot .btn--line { color: var(--color-on-night); border-color: color-mix(in oklab, var(--color-on-night) 40%, transparent); }
+.foot .btn--line:hover { background: var(--color-night-2); border-color: var(--color-on-night); }
+
+/* ---------- the product hero: the exam in the head, both downloads, three facts, the app on a phone ---------- */
+.hero--app { display: block; min-height: 0; padding: var(--space-2xl) 0 var(--space-3xl); text-align: start; overflow: clip;
+  background:
+    radial-gradient(ellipse 34% 48% at 76% 52%, color-mix(in oklab, var(--color-sky) 42%, transparent), transparent 72%),
+    linear-gradient(180deg, var(--color-paper) 0%, var(--color-paper) 40%, var(--color-paper-2) 100%); }
+.hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); align-items: center; }
+.hero-copy { grid-column: 1 / 7; position: relative; z-index: var(--z-raised); }
+.hero--app h1 { max-width: none; font-size: var(--text-hero); line-height: 1.02; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+.hero-copy .lede { max-width: 36ch; margin-top: var(--space-lg); }
+.hero-cta { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
+.hero-cta .btn { padding-inline: var(--space-lg); }
+.hero-facts { display: flex; flex-wrap: wrap; gap: var(--space-md) var(--space-xl); margin: var(--space-xl) 0 0; padding: var(--space-lg) 0 0; list-style: none; border-top: 1px solid var(--color-rule); }
+.hero-facts li { display: grid; gap: var(--space-2xs); }
+.hero-facts b { font-family: var(--font-display); font-weight: 400; font-size: var(--text-2xl); line-height: 1; font-variant-numeric: tabular-nums; }
+.hero-facts .ft { font-size: var(--text-sm); color: var(--color-muted); }
+.hero-visual { --phone-w: min(clamp(14rem, 19vw, 18rem), calc((100svh - var(--bar-h) - 11rem) * 0.462)); grid-column: 7 / 13; position: relative; display: grid; place-items: center; min-height: calc(var(--phone-w) * 2.163 + var(--space-2xl)); }
+.hero-visual .stage { inset: 0 calc(-1 * var(--gutter)) 0 calc(-1 * var(--space-lg)); }
+.hero-visual .stage-poster { object-fit: contain; }
+.phone { position: relative; z-index: var(--z-raised); width: var(--phone-w); margin: 0; padding: var(--space-xs); border-radius: 46px; background: var(--color-night); box-shadow: var(--shadow-phone); }
+.phone img { display: block; width: 100%; height: auto; border-radius: 38px; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > :not(h1) { animation: line-in 900ms var(--ease-out) 260ms backwards; }
+  .phone { animation: phone-in 1100ms var(--ease-out) 160ms backwards, phone-float 9s var(--ease-in-out) 1300ms infinite; }
+}
+@keyframes phone-in { from { opacity: 0; translate: 0 48px; } }
+@keyframes phone-float { 50% { transform: translateY(-10px); } }
+
+/* ---------- cards sit on the page: a hairline and a soft shadow, never a hard offset ---------- */
+.acc-panel, .cue-card, .calc-panel, .criteria > div, .count-form, .try { border: 1px solid var(--color-rule); box-shadow: var(--shadow-card); }
+.criteria > div, .criteria > div:last-child, .criteria--wide > div:nth-last-child(2) { border-bottom: 1px solid var(--color-rule); }
+.sec--night .cue-card, .sec--night .calc-panel, .ra-card { border: 1px solid transparent; box-shadow: var(--shadow-night); }
+.talk p { border: 1px solid var(--color-rule); box-shadow: var(--shadow-card); }
+.talk .ex p { border-color: var(--color-night); box-shadow: var(--shadow-lift); }
+.flip-front { border: 1px solid var(--color-rule); box-shadow: var(--shadow-card); }
+.flip-back { border: 1px solid var(--color-night); box-shadow: var(--shadow-card); }
+.drum { border: 1px solid var(--color-night); box-shadow: var(--shadow-card); }
+.calc-result { border-top: 1px solid var(--color-rule); }
+.slide input::-webkit-slider-thumb { border-color: var(--color-paper); box-shadow: 0 0 0 1px var(--color-ink), var(--shadow-card); }
+.slide input::-moz-range-thumb { border-color: var(--color-paper); box-shadow: 0 0 0 1px var(--color-ink), var(--shadow-card); }
+.shot > img { box-shadow: var(--shadow-lift); }
+
+/* ---------- three exams as cards, the app peeking out of each ---------- */
+.exam-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
+.exam-card { display: grid; grid-template-rows: auto 1fr; height: 100%; border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); overflow: hidden; text-decoration: none; box-shadow: var(--shadow-card); transition: transform var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out); }
+.exam-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+.exam-card:active { transform: translateY(-1px); }
+.exam-card:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.peek { display: flex; justify-content: center; height: 15rem; padding-top: var(--space-xl); overflow: hidden; background: color-mix(in oklab, var(--tint) 50%, var(--color-paper)); }
+.peek img { align-self: flex-start; width: 62%; height: auto; border: 6px solid var(--color-night); border-bottom: 0; border-radius: 26px 26px 0 0; box-shadow: var(--shadow-lift); transition: translate var(--dur-long) var(--ease-out); }
+.exam-card:hover .peek img { translate: 0 -8px; }
+.exam-body { display: grid; align-content: start; gap: var(--space-xs); padding: var(--space-lg) var(--space-lg) var(--space-xl); }
+.exam-body b { font-family: var(--font-display); font-weight: 400; font-size: var(--text-2xl); line-height: 1.05; letter-spacing: var(--tracking-display); }
+.exam-n { font-weight: 600; color: var(--color-accent); font-variant-numeric: tabular-nums; }
+.exam-body .d { color: var(--color-ink-2); text-wrap: pretty; }
+.exam-go { margin-top: var(--space-sm); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+.exam-card:hover .exam-go { text-decoration-thickness: 2px; }
+
+/* ---------- everything in the app, as a grid of six ---------- */
+.feats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
+.feats li { display: grid; align-content: start; gap: var(--space-xs); padding: var(--space-xl) var(--space-lg); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); box-shadow: var(--shadow-card); }
+.ico { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: var(--space-sm); border-radius: 14px; background: color-mix(in oklab, var(--color-sky) 45%, var(--color-paper)); color: var(--color-accent); }
+.ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.feats h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg); line-height: 1.25; letter-spacing: 0; }
+.feats p { color: var(--color-ink-2); text-wrap: pretty; }
+.more { margin-top: var(--space-xl); }
+
+/* ---------- the footer: the brand and both downloads, four short columns, the legal line ---------- */
+.foot { padding-block: var(--space-3xl) var(--space-xl); }
+.foot-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); padding-bottom: var(--space-2xl); border-bottom: 1px solid var(--color-rule-night); }
+.foot-brand { grid-column: 1 / 5; display: grid; align-content: start; justify-items: start; gap: var(--space-md); }
+.foot-brand p { max-width: 34ch; color: var(--color-on-night-2); text-wrap: pretty; }
+.foot-get { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-xs); }
+.foot .foot-get a.btn { text-decoration: none; }
+.foot-cols { grid-column: 6 / 13; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); }
+.foot-h { margin: 0 0 var(--space-xs); font-size: var(--text-sm); color: var(--color-on-night-2); }
+.foot-cols ul { display: grid; margin: 0; padding: 0; list-style: none; }
+.foot .foot-cols li a { min-height: 40px; color: var(--color-on-night); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.22em; transition: text-decoration-color var(--dur-short) var(--ease-out); }
+.foot .foot-cols li a:hover { text-decoration-color: var(--color-on-night); }
+.foot-base { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-sm) var(--gap-columns); padding-top: var(--space-lg); font-size: var(--text-sm); line-height: 1.5; color: var(--color-on-night-2); }
+.foot-base p { max-width: 60ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav a, .nav-login, .menu-btn, .exam-card, .peek img, .foot .foot-cols li a { transition: none; }
+  .exam-card:hover { transform: none; }
+  .exam-card:hover .peek img { translate: none; }
+}
+
+/* ---------- the product site on narrower screens ---------- */
+@media (max-width: 60rem) {
+  .hero--app { padding-top: var(--space-xl); }
+  .hero-copy, .hero-visual { grid-column: 1 / -1; }
+  .hero-copy { display: grid; justify-items: center; text-align: center; }
+  .hero-copy .lede { margin-inline: auto; }
+  .hero-cta, .hero-facts { justify-content: center; }
+  .hero-facts li { justify-items: center; }
+  .hero-visual { --phone-w: min(62vw, 15rem); }
+  .hero-visual .stage { inset: 0 calc(-1 * var(--gutter)); }
+  .hero--app { background: radial-gradient(ellipse 60% 34% at 50% 72%, color-mix(in oklab, var(--color-sky) 42%, transparent), transparent 72%), linear-gradient(180deg, var(--color-paper) 0%, var(--color-paper) 40%, var(--color-paper-2) 100%); }
+  .exam-cards, .feats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .exam-cards > :last-child { grid-column: 1 / -1; }
+  .foot-brand, .foot-cols { grid-column: 1 / -1; }
+  .foot-base { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 40rem) {
+  .hero-cta { display: grid; width: 100%; }
+  .hero-cta .btn { width: 100%; }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); width: 100%; }
+  .hero-facts b { font-size: var(--text-xl); }
+  .hero-facts .ft { font-size: var(--text-xs); text-wrap: balance; }
+  .exam-cards, .feats { grid-template-columns: minmax(0, 1fr); }
+  .exam-cards > :last-child { grid-column: auto; }
+  .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--space-lg); }
+}
+
+/* the countdown's three fields get the room for the exam's full name */
+@media (min-width: 60.01rem) {
+  .count-copy { grid-column: 1 / 6; }
+  .count-form { grid-column: 6 / 13; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto; }
+}
+
+/* ---------- inner pages open with a page header: left-aligned, on its own band ---------- */
+.hero--type { display: block; min-height: 0; padding: var(--space-3xl) 0 var(--space-2xl); text-align: start; border-bottom: 1px solid var(--color-rule);
+  background: radial-gradient(ellipse 46% 120% at 88% 0%, color-mix(in oklab, var(--color-sky) 32%, transparent), transparent 70%), linear-gradient(180deg, var(--color-paper) 0%, var(--color-paper-2) 100%); }
+.hero-type-in { display: grid; justify-items: start; gap: var(--space-lg); }
+.hero--type h1 { max-width: 18ch; font-size: var(--text-hero); line-height: 1.02; overflow-wrap: break-word; min-width: 0; }
+.hero--type .lede { max-width: 40ch; }
+@media (prefers-reduced-motion: no-preference) { .hero-type-in > :not(h1) { animation: line-in 900ms var(--ease-out) 260ms backwards; } }
+@media (max-width: 40rem) { .hero--type { padding: var(--space-2xl) 0 var(--space-xl); } }
+@media (max-width: 72rem) and (min-width: 60.01rem) { .hero-facts { gap: var(--space-md) var(--space-lg); } .hero-facts .ft { font-size: var(--text-xs); } }
+/* in the product hero only the picture spins; the text keeps the ordinary cursor */
+.hero--app[data-hero].is-spinnable, .hero--app[data-hero].is-grabbing { cursor: auto; }
+.hero--app.is-spinnable .hero-visual { cursor: grab; }
+.hero--app.is-grabbing .hero-visual { cursor: grabbing; }
