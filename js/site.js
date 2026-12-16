@@ -1,4 +1,4 @@
-/* Testriq site: the motion settings, the scrambling words, the menu, the account link and the forms.
+/* Testriq site: the motion settings, the reveals, the menu, the account link, the forms and the ballpoint ring.
    Everything here is an extra: with scripting off, every word is already on the page. */
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11,81 +11,6 @@
     on(fn) { listeners.push(fn); },
     set(p) { this.paused = p; listeners.forEach((fn) => fn(p)); },
   };
-
-  /* ---------- scrambling words ---------- */
-  const GLYPHS = 'abcdefghijklmnopqrstuvwxyz?*#&%';
-  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  function scramble(el, from, to, dur, done) {
-    const len = Math.max(from.length, to.length);
-    const settle = Array.from({ length: len }, (_, i) => (i / len) * dur * 0.6 + Math.random() * dur * 0.4);
-    const t0 = performance.now();
-    let swap = 0, pick = [];
-    const step = (now) => {
-      const e = now - t0;
-      if (now - swap > 60) { pick = Array.from({ length: len }, () => GLYPHS[(Math.random() * GLYPHS.length) | 0]); swap = now; }
-      let html = '';
-      for (let i = 0; i < len; i++) {
-        if (e >= settle[i]) html += esc(to[i] || '');
-        else if (e < settle[i] * 0.2 && from[i]) html += esc(from[i]);
-        else if (i < Math.max(to.length, from.length * (1 - e / dur))) html += `<i class="g">${pick[i]}</i>`;
-      }
-      el.innerHTML = html;
-      if (e < dur) requestAnimationFrame(step);
-      else { el.textContent = to; if (done) done(); }
-    };
-    requestAnimationFrame(step);
-  }
-  window.testriqScramble = scramble;
-
-  /* the hero's last word: cycles through its words while on screen and not paused */
-  document.querySelectorAll('[data-cycle]').forEach((el) => {
-    const words = el.dataset.cycle.split('|');
-    let i = Math.max(0, words.indexOf(el.textContent.trim())), seen = false, timer = 0, busy = false;
-    const hold = 2600;
-    const tick = () => {
-      timer = 0;
-      if (!seen || motion.paused || document.hidden) return;
-      busy = true;
-      const from = words[i]; i = (i + 1) % words.length;
-      scramble(el, from, words[i], 900, () => { busy = false; schedule(); });
-    };
-    const schedule = () => { if (!timer && !busy && seen && !motion.paused) timer = setTimeout(tick, hold); };
-    const stop = () => { clearTimeout(timer); timer = 0; };
-    if (reduced) return;
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen ? schedule() : stop(); }).observe(el);
-    motion.on((p) => (p ? stop() : schedule()));
-    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : schedule()));
-  });
-
-  /* a single last word in a type hero settles once on load */
-  if (!reduced && !motion.paused) document.querySelectorAll('[data-settle-once]').forEach((el) => {
-    const to = el.textContent;
-    scramble(el, Array.from(to, () => GLYPHS[(Math.random() * 26) | 0]).join(''), to, 1100);
-  });
-
-  /* the exam counts in the library rows count up once, the first time they come into view */
-  if (!reduced) {
-    const nums = [...document.querySelectorAll('.rows .n')].map((el) => {
-      const t = el.firstChild;
-      const to = t && t.nodeType === 3 ? parseInt(t.nodeValue, 10) : NaN;
-      return Number.isFinite(to) ? { el, t, to } : null;
-    }).filter(Boolean);
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      io.unobserve(e.target);
-      const n = nums.find((x) => x.el === e.target);
-      if (!n || motion.paused) return;
-      const t0 = performance.now(), dur = 1100;
-      const step = (now) => {
-        const k = Math.min(1, (now - t0) / dur), eased = 1 - Math.pow(1 - k, 4);
-        n.t.nodeValue = String(Math.round(n.to * eased));
-        if (k < 1) requestAnimationFrame(step);
-      };
-      n.t.nodeValue = '0';
-      requestAnimationFrame(step);
-    }), { rootMargin: '0px 0px -10% 0px' });
-    nums.forEach((n) => io.observe(n.el));
-  }
 
   /* ---------- reveals: blocks rise a little as they come into view, neighbours a beat apart ---------- */
   const REVEAL = '.sec h2, .sec .intro, .ra-card, .rows li, .criteria > div, .facts > div, .run li, .platforms li, .stairs li, .duo > div, .qa li, .tasks li, .shot, .art, .cue-card, .acc-panel, .count-form, .weeks > li, .calc-panel, .flips li, .try, .spaced, .scale, .ledger, .direct li, .mail form';
@@ -212,5 +137,44 @@
       location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent('Testriq: ' + topic)}&body=${encodeURIComponent(body)}`;
       out.textContent = 'Your email app should open with this message. Nothing is sent until you press send there.';
     });
+  });
+
+  /* ---------- the pen: one figure a page ringed in blue ballpoint, inked when it comes into view ---------- */
+  const NS = 'http://www.w3.org/2000/svg';
+  document.querySelectorAll('[data-biro]').forEach((el, n) => {
+    const svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
+    svg.setAttribute('class', 'biro-ink'); svg.setAttribute('aria-hidden', 'true');
+    svg.append(path); el.append(svg);
+    /* a ring by hand: starts low on the left, goes round once and a little more, and never quite meets itself */
+    let seed = 7 + n * 131;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const p1 = rnd() * 6.28, tilt = (rnd() - 0.5) * 0.12, start = 2.6 + rnd() * 0.5;
+    function ring() {
+      const w = el.offsetWidth, h = el.offsetHeight, padX = Math.max(12, h * 0.36), padY = Math.max(6, h * 0.18);
+      const W = w + padX * 2, H = h + padY * 2;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.style.width = `${W}px`; svg.style.height = `${H}px`;
+      svg.style.left = `${-padX}px`; svg.style.top = `${-padY}px`;
+      const cx = W / 2, cy = H / 2, pts = [];
+      for (let i = 0; i <= 56; i++) {
+        const t = i / 48, a = start + t * Math.PI * 2;
+        const k = 1 + 0.035 * Math.sin(a * 2 + p1) - t * 0.05;
+        const x = Math.cos(a) * (W / 2 - 2) * k, y = Math.sin(a) * (H / 2 - 2) * k;
+        pts.push([cx + x * Math.cos(tilt) - y * Math.sin(tilt), cy + x * Math.sin(tilt) + y * Math.cos(tilt)]);
+      }
+      path.setAttribute('d', 'M' + pts.map((q) => q.map((v) => v.toFixed(1)).join(' ')).join(' L'));
+      return path.getTotalLength();
+    }
+    let len = ring();
+    new ResizeObserver(() => { len = ring(); if (el.classList.contains('is-inked')) path.style.strokeDasharray = 'none'; }).observe(el);
+    if (reduced) { el.classList.add('is-inked'); return; }
+    path.style.strokeDasharray = `${len} ${len}`; path.style.strokeDashoffset = `${len}`;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      requestAnimationFrame(() => { el.classList.add('is-inked'); path.style.strokeDashoffset = '0'; });
+      setTimeout(() => { path.style.strokeDasharray = 'none'; }, 1400);
+    }, { rootMargin: '0px 0px -30% 0px' });
+    io.observe(el);
   });
 })();

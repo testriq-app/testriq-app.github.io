@@ -86,7 +86,7 @@
   function render(d) {
     const a = load() || {};
     const name = String(d.name || a.name || '').trim();
-    root.querySelector('[data-me-name]').textContent = name ? `Hello, ${name.split(/\s+/)[0]}.` : 'Welcome back.';
+    root.querySelector('[data-me-name]').textContent = name ? `Logged in as ${name.split(/\s+/)[0]}` : 'You\u2019re logged in';
     let data = null;
     try { data = d.data ? (typeof d.data === 'string' ? JSON.parse(d.data) : d.data) : null; } catch { data = null; }
     const results = Array.isArray(data && data.results) ? data.results : [];

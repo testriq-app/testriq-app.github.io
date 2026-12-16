@@ -21,7 +21,6 @@
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add('js');</script>
 <script src="js/site.js" defer></script>
-<script type="module" src="js/stage.js"></script>
 <script src="js/tools.js" defer></script>
 </head>
 <body>
@@ -79,17 +78,16 @@
 <section class="hero hero--app" data-hero aria-labelledby="hero-h">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <h1 id="hero-h"><span class="visually-hidden">An exam app that listens, remembers, marks and reminds.</span><span aria-hidden="true"><span class="line">An exam app that</span> <span class="line"><span class="cycle" data-cycle="listens.|remembers.|marks.|reminds.">listens.</span></span></span></h1>
-      <p class="lede">What Testriq does between your first answer and test day.</p>
+      <h1 id="hero-h">From your first answer to test day</h1>
+      <p class="lede">A live band, pronunciation marking, a mistake notebook, word cards, daily goals and the test library.</p>
       <div class="hero-cta">
         <a class="btn" href="https://play.google.com/store/apps/details?id=com.symetree.testriq"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2" width="9" height="16" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.6 15h2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Get it on Google Play</a>
         <a class="btn btn--line" href="https://github.com/adibbhuiyann/testriq/releases/download/windows/Testriq-Setup.exe"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 17h6M10 13.5V17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Download for Windows</a>
       </div>
-      <ul class="hero-facts"><li><b>755</b><span class="ft">tests</span></li><li><b>2</b><span class="ft">AI examiners</span></li><li><b>Free</b><span class="ft">on Android and Windows</span></li></ul>
+      <p class="hero-note">Free on Android phones and Windows PCs.</p>
     </div>
     <div class="hero-visual">
-      <div class="stage" data-stage="features" aria-hidden="true"><img class="stage-poster" src="img/stage-features.webp" width="720" height="800" alt=""></div>
-      <figure class="phone" data-stage-spot><img src="img/phone-library.webp" width="600" height="1298" alt="The practice library in Testriq: 755 tests, filtered by exam and skill" fetchpriority="high"></figure>
+      <figure class="phone"><img src="img/phone-library.webp" width="600" height="1298" alt="The practice library in Testriq: 755 tests, filtered by exam and skill" fetchpriority="high"></figure>
     </div>
   </div>
 </section>
@@ -97,8 +95,8 @@
 <section class="sec" aria-labelledby="live-h">
   <div class="container moment">
     <div class="copy">
-      <h2 id="live-h">Watch your band move as you speak.</h2>
-      <p class="intro">In IELTS speaking tests the band meter updates after every answer, with a quick tip.</p>
+      <h2 id="live-h">The live band meter</h2>
+      <p class="intro">In IELTS speaking tests the band meter updates after every answer, with a short tip.</p>
       <dl class="facts">
         <div><dt>What you said</dt><dd>Answer development, linking, vocabulary range, idioms, grammar range and slips.</dd></div>
         <div><dt>How you said it</dt><dd>Speaking rate, pauses, response delay and how clearly you were heard.</dd></div>
@@ -111,7 +109,7 @@
 <section class="sec" aria-labelledby="voice-h">
   <div class="container moment moment--flip">
     <div class="copy">
-      <h2 id="voice-h">Pronunciation, from your own voice.</h2>
+      <h2 id="voice-h">Pronunciation marking</h2>
       <p class="intro">Up to two minutes of your answers go to the AI examiner with the transcript.</p>
       <dl class="facts">
         <div><dt>Where</dt><dd>Android 13 and newer, the website on a computer, and the Windows app.</dd></div>
@@ -125,13 +123,13 @@
 <section class="sec" aria-labelledby="note-h">
   <div class="container">
     <div class="head">
-      <h2 id="note-h">Every mistake comes back.</h2>
+      <h2 id="note-h">The mistake notebook</h2>
       <p class="intro">Corrections, missed questions and better words for plain ones go into a notebook.</p>
     </div>
     <figure class="spaced">
       <ol aria-label="Days after a mistake that it comes back for review">
         <li style="--d:1; --color-lv: var(--color-easy)"><span>1</span></li><li style="--d:2; --color-lv: var(--color-medium)"><span>2</span></li><li style="--d:4; --color-lv: var(--color-hard)"><span>4</span></li>
-        <li style="--d:8; --color-lv: var(--color-advanced)"><span>8</span></li><li style="--d:16; --color-lv: var(--color-expert)"><span>16</span></li><li style="--d:32; --color-lv: var(--color-ink)"><span>32</span></li>
+        <li style="--d:8; --color-lv: var(--color-advanced)"><span>8</span></li><li style="--d:16; --color-lv: var(--color-expert)"><span>16</span></li><li style="--d:32; --color-lv: var(--color-ink)"><span class="biro" data-biro>32</span></li>
       </ol>
       <figcaption>Days after a mistake that it comes back for a short daily review.</figcaption>
     </figure>
@@ -141,11 +139,11 @@
 <section class="sec" aria-labelledby="flip-h">
   <div class="container">
     <div class="head">
-      <h2 id="flip-h">Swap a plain word.</h2>
-      <p class="intro">Tap a card to turn it. The back has less common words, used in a sentence.</p>
+      <h2 id="flip-h">Better words for plain ones</h2>
+      <p class="intro">Tap a card to turn it over. The back has two less common words, and one of them in a sentence.</p>
     </div>
     <ul class="flips">
-      <li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-front"><small>Plain word. Tap to swap.</small><b>good</b></span><span class="flip-back"><small>Try instead</small><b>beneficial, worthwhile</b><span>Volunteering abroad was a <b>worthwhile</b> experience.</span></span></span></button></li><li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-front"><small>Plain word. Tap to swap.</small><b>bad</b></span><span class="flip-back"><small>Try instead</small><b>harmful, detrimental</b><span>Late nights can be <b>detrimental</b> to your memory.</span></span></span></button></li><li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-front"><small>Plain word. Tap to swap.</small><b>big</b></span><span class="flip-back"><small>Try instead</small><b>substantial, considerable</b><span>Prices saw a <b>considerable</b> rise in 2020.</span></span></span></button></li><li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-front"><small>Plain word. Tap to swap.</small><b>show</b></span><span class="flip-back"><small>Try instead</small><b>illustrate, reveal</b><span>The chart <b>illustrates</b> how car use changed.</span></span></span></button></li><li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-front"><small>Plain word. Tap to swap.</small><b>a lot of</b></span><span class="flip-back"><small>Try instead</small><b>numerous, a great deal of</b><span><b>Numerous</b> studies support this view.</span></span></span></button></li><li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-front"><small>Plain word. Tap to swap.</small><b>think</b></span><span class="flip-back"><small>Try instead</small><b>maintain, contend</b><span>Some people <b>maintain</b> that homework is unnecessary.</span></span></span></button></li>
+      <li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-front"><small>Tap to turn over</small><b>good</b></span><span class="flip-back"><small>Try instead</small><b>beneficial, worthwhile</b><span>Volunteering abroad was a <b>worthwhile</b> experience.</span></span></span></button></li><li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-front"><small>Tap to turn over</small><b>bad</b></span><span class="flip-back"><small>Try instead</small><b>harmful, detrimental</b><span>Late nights can be <b>detrimental</b> to your memory.</span></span></span></button></li><li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-front"><small>Tap to turn over</small><b>big</b></span><span class="flip-back"><small>Try instead</small><b>substantial, considerable</b><span>Prices saw a <b>considerable</b> rise in 2020.</span></span></span></button></li><li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-front"><small>Tap to turn over</small><b>show</b></span><span class="flip-back"><small>Try instead</small><b>illustrate, reveal</b><span>The chart <b>illustrates</b> how car use changed.</span></span></span></button></li><li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-front"><small>Tap to turn over</small><b>a lot of</b></span><span class="flip-back"><small>Try instead</small><b>numerous, a great deal of</b><span><b>Numerous</b> studies support this view.</span></span></span></button></li><li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-front"><small>Tap to turn over</small><b>think</b></span><span class="flip-back"><small>Try instead</small><b>maintain, contend</b><span>Some people <b>maintain</b> that homework is unnecessary.</span></span></span></button></li>
     </ul>
   </div>
 </section>
@@ -153,7 +151,7 @@
 <section class="sec" aria-labelledby="goal-h">
   <div class="container">
     <div class="head">
-      <h2 id="goal-h">A target band, broken into days.</h2>
+      <h2 id="goal-h">Daily goals for a target band</h2>
       <p class="intro">Pick a target and Testriq plans the day, then sends a weekly band report.</p>
     </div>
     <ol class="run" aria-label="IELTS goal plans by target band">
@@ -167,7 +165,7 @@
 <section class="sec" aria-labelledby="lib-h">
   <div class="container moment">
     <div class="copy">
-      <h2 id="lib-h">Every test in one library.</h2>
+      <h2 id="lib-h">The test library</h2>
       <p class="intro">Filter by exam and skill. Finished tests keep their tick.</p>
       <dl class="facts">
         <div><dt>Resume</dt><dd>A test you left part-way asks to resume or start over.</dd></div>
@@ -181,7 +179,7 @@
 
 <section class="sec sec--close" id="get" aria-labelledby="go-h">
   <div class="container get">
-    <h2 id="go-h">See it work on one answer.</h2>
+    <h2 id="go-h">Get the app</h2>
     <ul class="platforms" data-platforms>
       <li data-os="android"><b>Android</b><span>Free on your phone.</span><a class="btn" href="https://play.google.com/store/apps/details?id=com.symetree.testriq">Get it on Google Play</a></li>
       <li data-os="windows"><b>Windows</b><span>Free for Windows 10 and 11, 64-bit. It updates itself.</span><a class="btn" href="https://github.com/adibbhuiyann/testriq/releases/download/windows/Testriq-Setup.exe">Download for Windows</a></li>
@@ -203,7 +201,7 @@
       </nav>
     </div>
     <div class="foot-base">
-      <p>&copy; 2026 SYMETREE. All rights reserved.</p>
+      <p>&copy; 2026 SYMETREE</p>
       <p>Original practice content, not official IELTS, British Council, IDP, Cambridge, College Board or Pearson material. Scores are practice estimates.</p>
     </div>
   </div>

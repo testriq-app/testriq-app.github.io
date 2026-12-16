@@ -1,5 +1,38 @@
 [
  {
+  "shape": "product site set like a printed exam guide (de-templated, the pen added)",
+  "theme": "custom (brand kept)",
+  "axes": "light/high-contrast-serif/cool",
+  "hero": "Split: a head naming the exam with its one fact, one sentence, both downloads and a note on six columns, the real app on a phone on six; Banner on inner pages",
+  "nav": "edge-aligned bar, six links, Log in, Get the app",
+  "footer": "colophon on the navy close: wordmark, four labelled rows of links, legal line",
+  "imagery": "product captures, 9; four ballpoint drawings made in code; one ballpoint ring per page",
+  "photos": 0,
+  "entry": "one hero entrance; quiet reveals; the drawings ink themselves in",
+  "fingerprint": "ash field, hairline-ruled sections, navy desk for the tools and the close, one blue ballpoint",
+  "sections": [
+   "hero",
+   "index (exams)",
+   "four steps under ballpoint drawings you cut open, with the countdown",
+   "split (examiner exchange beside the live band)",
+   "rows beside head (what else is in the app)",
+   "band: tool on navy (calculator, two columns)",
+   "figures + rows (mock)",
+   "form (account)",
+   "band: close (downloads + colophon)"
+  ],
+  "signature": "four ballpoint drawings of exam things, cut open with a swipe to show the steps from today to test day",
+  "waived": [
+   "80",
+   "79",
+   "77",
+   "39b"
+  ],
+  "prompt": "the calculator is not clear; add a cut-to-reveal steps part in a hand-drawn style; make the site look human-made and avoid AI writing and design tells",
+  "date": "2026-12-16",
+  "mode": "build"
+ },
+ {
   "shape": "product site set like a printed exam guide (redesign full)",
   "theme": "custom (brand kept)",
   "axes": "light/high-contrast-serif/cool",

@@ -24,8 +24,8 @@
   /* the five Grammar & Vocabulary levels, Easy to Expert: one family of soft brights, navy type on every one */
   --color-easy: oklch(83% 0.1 165); --color-medium: oklch(80% 0.085 225); --color-hard: oklch(83% 0.075 290);
   --color-advanced: oklch(74% 0.07 255); --color-expert: oklch(74% 0.12 355);
-  /* materials for the 3D objects: pale ash wood and steel */
-  --color-wood: oklch(85% 0.025 90); --color-steel: oklch(86% 0.012 266);
+  /* one blue ballpoint, #23379f, for the drawings in js/steps.js: the pen a student sits the exam with */
+  --color-biro: oklch(37.5% 0.16 268);
 
   --font-display: "Gloock", ui-serif, Georgia, serif;
   --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; --font-outlier: "Newsreader", ui-serif, Georgia, serif;
@@ -36,8 +36,9 @@
   --shadow-card: 0 1px 2px color-mix(in oklab, var(--color-ink) 7%, transparent), 0 14px 34px -16px color-mix(in oklab, var(--color-ink) 24%, transparent);
   --shadow-lift: 0 2px 4px color-mix(in oklab, var(--color-ink) 8%, transparent), 0 26px 50px -20px color-mix(in oklab, var(--color-ink) 32%, transparent);
   --shadow-night: 0 30px 70px -30px color-mix(in oklab, var(--color-ink) 90%, transparent);
-  --shadow-phone: 0 2px 6px color-mix(in oklab, var(--color-ink) 14%, transparent), 0 34px 70px -24px color-mix(in oklab, var(--color-ink) 42%, transparent), 0 70px 120px -50px color-mix(in oklab, var(--color-sky-deep) 50%, transparent);
-  --text-hero: clamp(2.5rem, 4vw + 1.25rem, 5.5rem);
+  --shadow-phone: 0 2px 6px color-mix(in oklab, var(--color-ink) 14%, transparent), 0 34px 70px -28px color-mix(in oklab, var(--color-ink) 40%, transparent);
+  --text-hero: clamp(2.5rem, 4vw + 1.25rem, 4.875rem);
+  --text-h2: clamp(2rem, 1.7vw + 1.4rem, 3.25rem);
   /* the space each section stands in: one step, parted by a hairline */
   --sec-pad: clamp(4.5rem, 8vw, 8rem);
   --tracking-display: -0.022em;

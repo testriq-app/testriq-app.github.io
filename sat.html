@@ -21,7 +21,6 @@
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add('js');</script>
 <script src="js/site.js" defer></script>
-<script type="module" src="js/stage.js"></script>
 <script src="js/tools.js" defer></script>
 </head>
 <body>
@@ -79,24 +78,23 @@
 <section class="hero hero--app" data-hero aria-labelledby="hero-h">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <h1 id="hero-h"><span class="visually-hidden">Beat the clock on SAT algebra, geometry, transitions and central ideas.</span><span aria-hidden="true"><span class="line">Beat the clock on SAT</span> <span class="line"><span class="cycle" data-cycle="algebra.|geometry.|transitions.|central ideas.">algebra.</span></span></span></h1>
-      <p class="lede">90 Digital SAT tests in Math and Reading &amp; Writing, timed at real exam pace.</p>
+      <h1 id="hero-h">Digital SAT practice at exam pace</h1>
+      <p class="lede">90 timed tests in Math and in Reading and Writing.</p>
       <div class="hero-cta">
         <a class="btn" href="https://play.google.com/store/apps/details?id=com.symetree.testriq"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2" width="9" height="16" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.6 15h2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Get it on Google Play</a>
         <a class="btn btn--line" href="https://github.com/adibbhuiyann/testriq/releases/download/windows/Testriq-Setup.exe"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 17h6M10 13.5V17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Download for Windows</a>
       </div>
-      <ul class="hero-facts"><li><b>30</b><span class="ft">Math tests</span></li><li><b>30</b><span class="ft">Reading &amp; Writing tests</span></li><li><b>30</b><span class="ft">practice tests</span></li></ul>
+      <p class="hero-note">Free on Android phones and Windows PCs.</p>
     </div>
     <div class="hero-visual">
-      <div class="stage" data-stage="sat" aria-hidden="true"><img class="stage-poster" src="img/stage-sat.webp" width="720" height="800" alt=""></div>
-      <figure class="phone" data-stage-spot><img src="img/phone-sat.webp" width="600" height="1298" alt="A Digital SAT Math question in Testriq, with four answer choices and the clock running" fetchpriority="high"></figure>
+      <figure class="phone"><img src="img/phone-sat.webp" width="600" height="1298" alt="A Digital SAT Math question in Testriq, with four answer choices and the clock running" fetchpriority="high"></figure>
     </div>
   </div>
 </section>
 
 <section class="sec" aria-labelledby="ways-h">
   <div class="container">
-    <div class="head"><h2 id="ways-h">Three ways to practise.</h2></div>
+    <div class="head"><h2 id="ways-h">Thirty tests in each course</h2></div>
     <table class="ledger">
       <thead><tr><th scope="col">Course</th><th scope="col">What is in it</th><th scope="col">A test</th><th scope="col" class="n">Tests</th></tr></thead>
       <tbody>
@@ -109,10 +107,12 @@
 </section>
 
 <section class="sec" aria-labelledby="try-h">
-  <div class="container moment">
-    <div class="copy">
-      <h2 id="try-h">You have 95 seconds. Go.</h2>
-      <p class="intro">Question 1 of SAT Math, Test 1, from the app.</p>
+  <div class="container lay-side">
+    <div class="side">
+      <h2 id="try-h">Try a SAT Math question</h2>
+      <p class="intro">This is question 1 of SAT Math, Test 1. In the app you would have 95 seconds for it.</p>
+    </div>
+    <div class="try-main">
       <form class="try" data-try data-answer="b" data-explain="The two equal angles share 180&deg;&nbsp;&minus;&nbsp;20&deg;&nbsp;=&nbsp;160&deg;, so each one is 80&deg;.">
         <fieldset>
           <legend>In an isosceles triangle, the angle between the two equal sides measures 20&deg;. What is the measure of each of the other two angles?</legend>
@@ -124,34 +124,41 @@
         <div class="try-row"><button class="btn btn--quiet" type="submit">Check answer</button><p class="try-out" data-try-out aria-live="polite"></p></div>
       </form>
     </div>
-    <figure class="shot" data-slot="sat-question" data-kind="product" data-alt="The same question in the Testriq app, with a 95 second clock"><img src="img/sat-question.webp" width="600" height="750" alt="The same question in the Testriq app, with a 95 second clock" loading="lazy"></figure>
   </div>
 </section>
 
 <section class="sec sec--night" id="score" aria-labelledby="score-h">
   <div class="container calc">
     <div class="calc-copy">
-      <h2 id="score-h">Two sections in. One score out.</h2>
-      <p class="intro">Each section is scored 200 to 800. Your total is the two added up, out of 1600.</p>
-      <div class="seg calc-mode" role="group" aria-label="What to work out" data-sat-modes hidden>
-        <button type="button" aria-pressed="true" data-sat-mode="total">My total</button>
-        <button type="button" aria-pressed="false" data-sat-mode="need">What I still need</button>
-      </div>
+      <h2 id="score-h">SAT score calculator</h2>
+      <p class="intro">Move the sliders to your practice test scores to get your total out of 1600.</p>
+      <p class="calc-note">These are practice estimates, not official scores.</p>
     </div>
     <form class="calc-panel" data-sat novalidate>
-      <div class="calc-need" data-sat-need hidden>
-        <div class="field"><label for="s-gap">The section I haven’t sat yet</label><select id="s-gap" data-sat-gap><option value="rw">Reading &amp; Writing</option><option value="m" selected>Math</option></select></div>
+      <div class="calc-inputs">
+      <fieldset class="calc-mode" data-sat-modes hidden>
+        <legend>What do you want to work out?</legend>
+        <div class="seg">
+          <button type="button" aria-pressed="true" data-sat-mode="total">My total score</button>
+          <button type="button" aria-pressed="false" data-sat-mode="need">The score I still need</button>
+        </div>
+      </fieldset>
+      <div class="calc-need calc-need--one" data-sat-need hidden>
+        <div class="field"><label for="s-gap">Section you haven&rsquo;t taken yet</label><select id="s-gap" data-sat-gap><option value="rw">Reading &amp; Writing</option><option value="m" selected>Math</option></select></div>
       </div>
-      <div class="calc-sliders">
-        <div class="slide" data-sec="rw"><label for="s-rw">Reading &amp; Writing</label><output for="s-rw" data-sat-out="rw">620</output><input id="s-rw" type="range" min="200" max="800" step="10" value="620" data-sat-in="rw"></div><div class="slide" data-sec="m"><label for="s-m">Math</label><output for="s-m" data-sat-out="m">650</output><input id="s-m" type="range" min="200" max="800" step="10" value="650" data-sat-in="m"></div>
-        <div class="slide slide--goal" data-sat-goalbox hidden><label for="s-goal">The total I want</label><output for="s-goal" data-sat-out="goal">1400</output><input id="s-goal" type="range" min="400" max="1600" step="10" value="1400" data-sat-goal></div>
+      <div class="calc-group">
+        <p class="calc-g"><span class="calc-n">1</span><span><b data-sat-gname>Your section scores</b><small data-sat-ask>Each section is from 200 to 800, in steps of 10.</small></span></p>
+        <div class="calc-sliders">
+          <div class="slide" data-sec="rw"><label for="s-rw">Reading &amp; Writing</label><output for="s-rw" data-sat-out="rw">620</output><input id="s-rw" type="range" min="200" max="800" step="10" value="620" data-sat-in="rw"></div><div class="slide" data-sec="m"><label for="s-m">Math</label><output for="s-m" data-sat-out="m">650</output><input id="s-m" type="range" min="200" max="800" step="10" value="650" data-sat-in="m"></div>
+          <div class="slide slide--goal" data-sat-goalbox hidden><label for="s-goal">Total you want</label><output for="s-goal" data-sat-out="goal">1400</output><input id="s-goal" type="range" min="400" max="1600" step="10" value="1400" data-sat-goal></div>
+        </div>
+      </div>
       </div>
       <div class="calc-result">
-        <div class="drums" aria-hidden="true" data-drums><span class="drum"><span class="drum-in" data-drum style="--d:1"><i style="--i:0"></i><i style="--i:1">1</i><i style="--i:2">2</i><i style="--i:3">3</i><i style="--i:4">4</i><i style="--i:5">5</i><i style="--i:6">6</i><i style="--i:7">7</i><i style="--i:8">8</i><i style="--i:9">9</i></span></span><span class="drum"><span class="drum-in" data-drum style="--d:2"><i style="--i:0">0</i><i style="--i:1">1</i><i style="--i:2">2</i><i style="--i:3">3</i><i style="--i:4">4</i><i style="--i:5">5</i><i style="--i:6">6</i><i style="--i:7">7</i><i style="--i:8">8</i><i style="--i:9">9</i></span></span><span class="drum"><span class="drum-in" data-drum style="--d:7"><i style="--i:0">0</i><i style="--i:1">1</i><i style="--i:2">2</i><i style="--i:3">3</i><i style="--i:4">4</i><i style="--i:5">5</i><i style="--i:6">6</i><i style="--i:7">7</i><i style="--i:8">8</i><i style="--i:9">9</i></span></span><span class="drum"><span class="drum-in" data-drum style="--d:0"><i style="--i:0">0</i><i style="--i:1">1</i><i style="--i:2">2</i><i style="--i:3">3</i><i style="--i:4">4</i><i style="--i:5">5</i><i style="--i:6">6</i><i style="--i:7">7</i><i style="--i:8">8</i><i style="--i:9">9</i></span></span></div>
-        <div class="calc-read">
-          <p class="calc-say" data-sat-say role="status" aria-live="polite">Total 1270</p>
-          <p class="calc-sum" data-sat-sum>620 plus 650, out of 1600.</p>
-        </div>
+        <p class="calc-g"><span class="calc-n">2</span><span><b data-sat-k>Your total score</b></span></p>
+        <p class="calc-big" data-sat-big aria-hidden="true">1270</p>
+        <p class="visually-hidden" role="status" aria-live="polite" data-sat-say>Your total score is 1270</p>
+        <p class="calc-sum" data-sat-sum>620 in Reading and Writing plus 650 in Math makes 1270 out of 1600.</p>
       </div>
       <noscript><p class="help">The sliders need JavaScript switched on.</p></noscript>
     </form>
@@ -161,7 +168,7 @@
 <section class="sec" aria-labelledby="pace-h">
   <div class="container moment">
     <div class="copy">
-      <h2 id="pace-h">Exam pace, then the answer.</h2>
+      <h2 id="pace-h">Timed like the real test</h2>
       <dl class="facts">
         <div><dt>Time</dt><dd>95 seconds a Math question, real SAT pace.</dd></div>
         <div><dt>Format</dt><dd>Multiple choice, a calculator allowed throughout.</dd></div>
@@ -169,14 +176,14 @@
         <div><dt>Progress</dt><dd>Saves automatically, so you can stop and come back.</dd></div>
       </dl>
     </div>
-    <p class="figure art">95<small>s</small></p>
+    <p class="figure art"><span class="biro" data-biro>95<small>s</small></span></p>
   </div>
 </section>
 
 <section class="sec sec--close" id="get" aria-labelledby="go-h">
   <div class="container get">
-    <h2 id="go-h">Start with one Math test.</h2>
-    <p class="intro">Ten questions, about 16 minutes.</p>
+    <h2 id="go-h">Start with one Math test</h2>
+    <p class="intro">It has ten questions and takes about 16 minutes.</p>
     <ul class="platforms" data-platforms>
       <li data-os="android"><b>Android</b><span>Free on your phone.</span><a class="btn" href="https://play.google.com/store/apps/details?id=com.symetree.testriq">Get it on Google Play</a></li>
       <li data-os="windows"><b>Windows</b><span>Free for Windows 10 and 11, 64-bit. It updates itself.</span><a class="btn" href="https://github.com/adibbhuiyann/testriq/releases/download/windows/Testriq-Setup.exe">Download for Windows</a></li>
@@ -198,7 +205,7 @@
       </nav>
     </div>
     <div class="foot-base">
-      <p>&copy; 2026 SYMETREE. All rights reserved.</p>
+      <p>&copy; 2026 SYMETREE</p>
       <p>Original practice content, not official IELTS, British Council, IDP, Cambridge, College Board or Pearson material. Scores are practice estimates.</p>
     </div>
   </div>

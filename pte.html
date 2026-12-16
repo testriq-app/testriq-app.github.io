@@ -21,7 +21,6 @@
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add('js');</script>
 <script src="js/site.js" defer></script>
-<script type="module" src="js/stage.js"></script>
 <script src="js/read.js" defer></script>
 </head>
 <body>
@@ -79,24 +78,23 @@
 <section class="hero hero--app" data-hero aria-labelledby="hero-h">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <h1 id="hero-h"><span class="visually-hidden">Sound ready for PTE read aloud, repeat sentence, retell lecture and short answers.</span><span aria-hidden="true"><span class="line">Sound ready for PTE</span> <span class="line"><span class="cycle" data-cycle="read aloud.|repeat sentence.|retell lecture.|short answers.">read aloud.</span></span></span></h1>
-      <p class="lede">35 PTE Academic tests across all four skills, with a speaking coach and scores out of 90.</p>
+      <h1 id="hero-h">PTE Academic practice, scored out of 90</h1>
+      <p class="lede">35 tests for the four skills, with a speaking coach.</p>
       <div class="hero-cta">
         <a class="btn" href="https://play.google.com/store/apps/details?id=com.symetree.testriq"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2" width="9" height="16" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.6 15h2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Get it on Google Play</a>
         <a class="btn btn--line" href="https://github.com/adibbhuiyann/testriq/releases/download/windows/Testriq-Setup.exe"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 17h6M10 13.5V17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Download for Windows</a>
       </div>
-      <ul class="hero-facts"><li><b>35</b><span class="ft">PTE Academic tests</span></li><li><b>4</b><span class="ft">skills</span></li><li><b>Free</b><span class="ft">on Android and Windows</span></li></ul>
+      <p class="hero-note">Free on Android phones and Windows PCs.</p>
     </div>
     <div class="hero-visual">
-      <div class="stage" data-stage="pte" aria-hidden="true"><img class="stage-poster" src="img/stage-pte.webp" width="720" height="800" alt=""></div>
-      <figure class="phone" data-stage-spot><img src="img/phone-pte.webp" width="600" height="1298" alt="A PTE Speaking test in Testriq: Sajid Shahriar as the PTE speaking coach, with read aloud, repeat sentence, retell lecture, short answers and respond to a situation" fetchpriority="high"></figure>
+      <figure class="phone"><img src="img/phone-pte.webp" width="600" height="1298" alt="A PTE Speaking test in Testriq: Sajid Shahriar as the PTE speaking coach, with read aloud, repeat sentence, retell lecture, short answers and respond to a situation" fetchpriority="high"></figure>
     </div>
   </div>
 </section>
 
 <section class="sec" aria-labelledby="skills-h">
   <div class="container">
-    <div class="head"><h2 id="skills-h">Every skill, in the official order.</h2></div>
+    <div class="head"><h2 id="skills-h">The PTE course, skill by skill</h2></div>
     <table class="ledger">
       <thead><tr><th scope="col">Skill</th><th scope="col">What you practise</th><th scope="col" class="n">Tests</th></tr></thead>
       <tbody>
@@ -111,10 +109,12 @@
 </section>
 
 <section class="sec" aria-labelledby="coach-h">
-  <div class="container moment moment--flip">
-    <div class="copy">
-      <h2 id="coach-h">Nine tasks. Six minutes. One coach.</h2>
-      <p class="intro">Each speaking test runs about six minutes, with a live coach.</p>
+  <div class="container lay-side">
+    <div class="side">
+      <h2 id="coach-h">What a speaking test covers</h2>
+      <p class="intro">Each speaking test has nine tasks and takes about six minutes, with a live coach.</p>
+    </div>
+    <div class="tasks-main">
       <ol class="tasks" aria-label="The nine tasks of a PTE speaking test, in order">
         <li style="--color-lv: var(--color-easy)">Read aloud</li>
         <li style="--color-lv: var(--color-hard)">Repeat sentence</li>
@@ -127,15 +127,14 @@
         <li style="--color-lv: var(--color-easy)">Respond to a situation</li>
       </ol>
     </div>
-    <figure class="shot" data-slot="pte-speaking" data-kind="product" data-alt="The PTE speaking coach in Testriq, listing read aloud, repeat sentence, retell lecture, short answers and respond to a situation"><img src="img/pte-speaking.webp" width="600" height="750" alt="The PTE speaking coach in Testriq, listing read aloud, repeat sentence, retell lecture, short answers and respond to a situation" loading="lazy"></figure>
   </div>
 </section>
 
 <section class="sec sec--night" id="read" aria-labelledby="read-h">
   <div class="container moment">
     <div class="copy">
-      <h2 id="read-h">Read it aloud. Forty seconds.</h2>
-      <p class="intro">A read aloud sentence from the app. Press start and read: each word lights up as your browser hears it.</p>
+      <h2 id="read-h">Try a read aloud task</h2>
+      <p class="intro">This sentence is from the app. Press start and read it out loud, and each word lights up when your browser hears it.</p>
       <p class="help ra-note" data-ra-note>Your browser’s speech service turns your voice into words. Testriq keeps nothing.</p>
     </div>
     <div class="ra-card" data-ra data-sentences="Urban planners increasingly argue that walkable neighbourhoods improve both public health and community life.|Although renewable energy has become cheaper, many countries still rely heavily on imported fossil fuels.|Sleep researchers have found that irregular schedules can reduce concentration and weaken long-term memory.|The university library offers extended opening hours during the examination period for all enrolled students.|Museums now use digital tools to help visitors understand objects that were once only displayed behind glass.">
@@ -151,18 +150,18 @@
 
 <section class="sec" aria-labelledby="pwrite-h">
   <div class="container">
-    <div class="head"><h2 id="pwrite-h">One sentence. One essay. Thirty minutes.</h2></div>
+    <div class="head"><h2 id="pwrite-h">The two writing tasks</h2></div>
     <div class="duo">
       <div><p class="figure">10<small>min</small></p><h3>Summarize Written Text</h3><p>One sentence, 5 to 75 words.</p></div>
-      <div><p class="figure">20<small>min</small></p><h3>Write Essay</h3><p>Scored out of 90.</p></div>
+      <div><p class="figure"><span class="biro" data-biro>20<small>min</small></span></p><h3>Write Essay</h3><p>Scored out of 90.</p></div>
     </div>
   </div>
 </section>
 
 <section class="sec sec--close" id="get" aria-labelledby="go-h">
   <div class="container get">
-    <h2 id="go-h">Start with read aloud.</h2>
-    <p class="intro">Nine speaking tasks, about six minutes.</p>
+    <h2 id="go-h">Start with read aloud</h2>
+    <p class="intro">A speaking test has nine tasks and takes about six minutes.</p>
     <ul class="platforms" data-platforms>
       <li data-os="android"><b>Android</b><span>Free on your phone.</span><a class="btn" href="https://play.google.com/store/apps/details?id=com.symetree.testriq">Get it on Google Play</a></li>
       <li data-os="windows"><b>Windows</b><span>Free for Windows 10 and 11, 64-bit. It updates itself.</span><a class="btn" href="https://github.com/adibbhuiyann/testriq/releases/download/windows/Testriq-Setup.exe">Download for Windows</a></li>
@@ -184,7 +183,7 @@
       </nav>
     </div>
     <div class="foot-base">
-      <p>&copy; 2026 SYMETREE. All rights reserved.</p>
+      <p>&copy; 2026 SYMETREE</p>
       <p>Original practice content, not official IELTS, British Council, IDP, Cambridge, College Board or Pearson material. Scores are practice estimates.</p>
     </div>
   </div>

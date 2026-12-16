@@ -21,9 +21,9 @@
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add('js');</script>
 <script src="js/site.js" defer></script>
-<script type="module" src="js/stage.js"></script>
 <script src="js/account.js" defer></script>
 <script src="js/tools.js" defer></script>
+<script src="js/steps.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Testriq", "applicationCategory": "EducationalApplication", "operatingSystem": "Android, Windows 10, Windows 11", "description": "Practise IELTS speaking out loud with an AI examiner and see your band after every answer. 755 tests for IELTS, SAT and PTE.", "url": "https://testriq-app.github.io/", "image": "https://testriq-app.github.io/img/og.jpg", "installUrl": "https://play.google.com/store/apps/details?id=com.symetree.testriq", "downloadUrl": ["https://play.google.com/store/apps/details?id=com.symetree.testriq", "https://github.com/adibbhuiyann/testriq/releases/download/windows/Testriq-Setup.exe"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "SYMETREE", "email": "symetree4@gmail.com"}}</script>
 </head>
 <body>
@@ -81,17 +81,16 @@
 <section class="hero hero--app" data-hero aria-labelledby="hero-h">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <h1 id="hero-h"><span class="visually-hidden">IELTS, SAT and PTE practice that talks back.</span><span aria-hidden="true"><span class="line">IELTS, SAT and PTE practice</span> <span class="line"><span class="cycle" data-settle-once>that talks back.</span></span></span></h1>
-      <p class="lede">Speak to an AI examiner who listens, follows up and bands every answer.</p>
+      <h1 id="hero-h">IELTS, SAT and PTE practice that talks back</h1>
+      <p class="lede">755 tests, and an AI speaking examiner who bands every answer.</p>
       <div class="hero-cta">
         <a class="btn" href="https://play.google.com/store/apps/details?id=com.symetree.testriq"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2" width="9" height="16" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.6 15h2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Get it on Google Play</a>
         <a class="btn btn--line" href="https://github.com/adibbhuiyann/testriq/releases/download/windows/Testriq-Setup.exe"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 17h6M10 13.5V17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Download for Windows</a>
       </div>
-      <ul class="hero-facts"><li><b>755</b><span class="ft">tests</span></li><li><b>3</b><span class="ft">exams</span></li><li><b>Free</b><span class="ft">on Android and Windows</span></li></ul>
+      <p class="hero-note">Free on Android phones and Windows PCs.</p>
     </div>
     <div class="hero-visual">
-      <div class="stage" data-stage="home" aria-hidden="true"><img class="stage-poster" src="img/stage-home.webp" width="720" height="800" alt=""></div>
-      <figure class="phone" data-stage-spot><img src="img/phone-home.webp" width="600" height="1298" alt="The Testriq app on a phone: choose your exam, with IELTS Academic, Digital SAT and PTE Academic" fetchpriority="high"></figure>
+      <figure class="phone"><img src="img/phone-home.webp" width="600" height="1298" alt="The Testriq app on a phone: choose your exam, with IELTS Academic, Digital SAT and PTE Academic" fetchpriority="high"></figure>
     </div>
   </div>
 </section>
@@ -99,8 +98,7 @@
 <section class="sec" aria-labelledby="lib-h">
   <div class="container">
     <div class="head">
-      <h2 id="lib-h">755 tests. Three exams.</h2>
-      <p class="intro">Whichever exam stands between you and your plans.</p>
+      <h2 id="lib-h">Three exams, each set out like the real test</h2>
     </div>
     <ol class="rows">
       <li><a href="ielts.html"><b>IELTS Academic</b><span class="n">630<small>tests</small></span><span class="txt"><span class="d">Listening, Reading, Writing and Speaking, with band estimates out of 9.</span><span class="go">See IELTS practice</span></span><img class="thumb" src="img/phone-ielts.webp" width="600" height="1298" alt="" loading="lazy"></a></li>
@@ -110,129 +108,24 @@
   </div>
 </section>
 
-<section class="sec" aria-labelledby="ex-h">
-  <div class="container ex-grid">
-    <div class="ex-copy">
-      <h2 id="ex-h">Say one thing, then another. Sajid notices.</h2>
-      <p class="intro">In Parts 1 and 3, every follow-up comes from your own answers.</p>
-      <ol class="talk" aria-label="A sample exchange" data-talk>
-        <li><span class="who">You, Part 1</span><p>I cook for my family <mark class="hl">every weekend</mark>.</p></li>
-        <li><span class="who">You, later</span><p>Honestly, I <mark class="hl">hardly ever cook</mark>.</p></li>
-        <li class="ex"><span class="who">Sajid Shahriar</span><p>Earlier you told me you cook <mark class="hl">every weekend</mark>. Now you say you <mark class="hl">hardly ever cook</mark>. Has your opinion changed?</p></li>
-      </ol>
-      <p class="caption">A sample exchange. Sajid Shahriar speaks with a male voice, Zara Ahmed with a female one.</p>
-    </div>
-    <figure class="shot" data-slot="examiners" data-kind="product" data-alt="Choosing Sajid Shahriar or Zara Ahmed as the speaking examiner"><img src="img/examiners.webp" width="600" height="750" alt="Choosing Sajid Shahriar or Zara Ahmed as the speaking examiner" loading="lazy"></figure>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="band-h">
+<section class="sec" id="steps" aria-labelledby="steps-h">
   <div class="container">
     <div class="head">
-      <h2 id="band-h">Your band, seconds after you answer.</h2>
-      <p class="intro">No waiting for results day. Every answer is scored on the four IELTS speaking criteria.</p>
+      <h2 id="steps-h">Four steps from today to test day</h2>
+      <p class="intro steps-hint" data-steps-hint hidden>Swipe across a drawing to cut it open, or tap it.</p>
     </div>
-    <div class="band-grid">
-      <figure class="shot" data-slot="live-band" data-kind="product" data-alt="The live band at 7.5 during a speaking test, with fluency, vocabulary, grammar and pronunciation bars"><img src="img/live-band.webp" width="600" height="750" alt="The live band at 7.5 during a speaking test, with fluency, vocabulary, grammar and pronunciation bars" loading="lazy"></figure>
-      <dl class="criteria">
-        <div><dt>Fluency &amp; coherence</dt><dd>Speaking rate, pauses, linking and how far you develop each answer.</dd></div>
-        <div><dt>Lexical resource</dt><dd>Range, less common words and idioms.</dd></div>
-        <div><dt>Grammatical range &amp; accuracy</dt><dd>Your structures, and your slips.</dd></div>
-        <div><dt>Pronunciation</dt><dd>Marked from a recording of your voice.</dd></div>
-      </dl>
+    <div class="steps-wrap" data-steps>
+      <ol class="steps">
+        <li data-obj="calendar"><span class="step-n">1</span><div class="step-cell"><div class="step-art"></div><div class="step-body"><h3>Set your test date</h3><p>The app counts the days and plans each week.</p></div></div><button class="step-cut" type="button" data-step-cut hidden><span class="visually-hidden">Cut open the calendar, step 1</span></button></li><li data-obj="stopwatch"><span class="step-n">2</span><div class="step-cell"><div class="step-art"></div><div class="step-body"><h3>Take one full mock test</h3><p>Four papers in one sitting show your band.</p></div></div><button class="step-cut" type="button" data-step-cut hidden><span class="visually-hidden">Cut open the stopwatch, step 2</span></button></li><li data-obj="microphone"><span class="step-n">3</span><div class="step-cell"><div class="step-art"></div><div class="step-body"><h3>Speak every day</h3><p>Answer Sajid or Zara aloud for a band each time.</p></div></div><button class="step-cut" type="button" data-step-cut hidden><span class="visually-hidden">Cut open the microphone, step 3</span></button></li><li data-obj="notebook"><span class="step-n">4</span><div class="step-cell"><div class="step-art"></div><div class="step-body"><h3>Go back over your mistakes</h3><p>Missed questions return after 1, 2, 4, 8, 16 and 32 days.</p></div></div><button class="step-cut" type="button" data-step-cut hidden><span class="visually-hidden">Cut open the notebook, step 4</span></button></li>
+      </ol>
     </div>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="all-h">
-  <div class="container lay-side">
-    <div class="side">
-      <h2 id="all-h">Everything for test day, in one app.</h2>
-      <a class="text-link" href="features.html">See every feature</a>
+    <div class="steps-foot">
+      <p class="steps-acts"><button class="btn btn--line" type="button" data-steps-all hidden>Show all four</button></p>
     </div>
-    <ul class="feats">
-      <li><h3>A live speaking examiner</h3><p>Sajid or Zara asks follow-ups from your own answers.</p></li>
-      <li><h3>A band after every answer</h3><p>On the four IELTS speaking criteria.</p></li>
-      <li><h3>Full mock tests</h3><p>All four papers, then one overall band.</p></li>
-      <li><h3>A mistake notebook</h3><p>Missed questions come back for a daily review.</p></li>
-      <li><h3>A plan to test day</h3><p>Your exam, your date, a plan for every week.</p></li>
-      <li><h3>Practice on your PC</h3><p>Every test on your computer, and it updates itself.</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="sec sec--night" id="band" aria-labelledby="calc-h">
-  <div class="container calc">
-    <div class="calc-copy">
-      <h2 id="calc-h">IELTS band calculator.</h2>
-      <p class="intro">Finished a practice test? Get each paper&rsquo;s band, your overall band and the next band to aim for.</p>
-      <div class="seg calc-mode" role="group" aria-label="What to work out" data-calc-modes hidden>
-        <button type="button" aria-pressed="true" data-calc-mode="overall">My band now</button>
-        <button type="button" aria-pressed="false" data-calc-mode="need">The band I need</button>
-      </div>
-    </div>
-    <form class="calc-panel" data-calc novalidate>
-      <div class="calc-need" data-calc-need hidden>
-        <div class="field"><label for="c-goal">Overall band I need</label><select id="c-goal" data-calc-goal><option value="5.0">5.0</option><option value="5.5">5.5</option><option value="6.0">6.0</option><option value="6.5">6.5</option><option value="7.0" selected>7.0</option><option value="7.5">7.5</option><option value="8.0">8.0</option><option value="8.5">8.5</option><option value="9.0">9.0</option></select></div>
-        <div class="field"><label for="c-gap">Paper still to sit</label><select id="c-gap" data-calc-gap><option value="l">Listening</option><option value="r">Reading</option><option value="w" selected>Writing</option><option value="s">Speaking</option></select></div>
-      </div>
-      <div class="calc-rows">
-        <div class="crow" data-skill="l">
-          <label for="c-l">Listening</label>
-          <output for="c-l" data-calc-out="l">Band 7.0</output>
-          <span class="step"><button type="button" data-step="-1" aria-label="One fewer correct answer in Listening">&minus;</button><input id="c-l" type="number" inputmode="decimal" min="0" max="40" step="1" value="30" data-calc-in="l" data-kind="raw" aria-describedby="c-l-u"><button type="button" data-step="1" aria-label="One more correct answer in Listening">+</button></span>
-          <small id="c-l-u">of 40 correct</small>
-        </div><div class="crow" data-skill="r">
-          <label for="c-r">Reading</label>
-          <output for="c-r" data-calc-out="r">Band 6.5</output>
-          <span class="step"><button type="button" data-step="-1" aria-label="One fewer correct answer in Reading">&minus;</button><input id="c-r" type="number" inputmode="decimal" min="0" max="40" step="1" value="27" data-calc-in="r" data-kind="raw" aria-describedby="c-r-u"><button type="button" data-step="1" aria-label="One more correct answer in Reading">+</button></span>
-          <small id="c-r-u">of 40 correct</small>
-        </div><div class="crow" data-skill="w">
-          <label for="c-w">Writing</label>
-          <output for="c-w" data-calc-out="w">Band 6.0</output>
-          <span class="step"><button type="button" data-step="-1" aria-label="Lower Writing band">&minus;</button><input id="c-w" type="number" inputmode="decimal" min="1" max="9" step="0.5" value="6.0" data-calc-in="w" data-kind="band" aria-describedby="c-w-u"><button type="button" data-step="1" aria-label="Higher Writing band">+</button></span>
-          <small id="c-w-u">band</small>
-        </div><div class="crow" data-skill="s">
-          <label for="c-s">Speaking</label>
-          <output for="c-s" data-calc-out="s">Band 6.5</output>
-          <span class="step"><button type="button" data-step="-1" aria-label="Lower Speaking band">&minus;</button><input id="c-s" type="number" inputmode="decimal" min="1" max="9" step="0.5" value="6.5" data-calc-in="s" data-kind="band" aria-describedby="c-s-u"><button type="button" data-step="1" aria-label="Higher Speaking band">+</button></span>
-          <small id="c-s-u">band</small>
-        </div>
-      </div>
-      <div class="calc-result">
-        <div class="die-stage" aria-hidden="true"><div class="die-hop" data-die-hop><div class="die" data-die>
-          <span class="f f1"><b data-die-face>6.5</b><small data-die-sub>overall</small></span><span class="f f2"><b>8.5</b></span><span class="f f3"><b>6.0</b></span><span class="f f4"><b>7.5</b></span><span class="f f5"><b>5.5</b></span><span class="f f6"><b>9.0</b></span>
-        </div></div><i class="die-shadow"></i></div>
-        <div class="calc-read">
-          <p class="calc-say" data-calc-say role="status" aria-live="polite">Overall band 6.5</p>
-          <p class="calc-sum" data-calc-sum>Average 6.5, rounded to the nearest half band.</p>
-          <p class="calc-tip" data-calc-tip>Next step: 7.0 in Writing lifts your overall to 7.0.</p>
-          <a class="text-link calc-go" href="#get" data-calc-go>Practise Writing in the app</a>
-        </div>
-      </div>
-      <p class="calc-note">Practice estimates, not official results.</p>
-      <noscript><p class="help">The calculator needs JavaScript switched on.</p></noscript>
-    </form>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="mock-h">
-  <div class="container">
-    <div class="mock-head">
-      <h2 id="mock-h">Rehearse the whole of test day.</h2>
-      <p class="intro">All four papers back to back, a one-minute break between them, then one overall band.</p>
-      <p class="figure">2&nbsp;h&nbsp;45<small>min</small></p>
-    </div>
-    <ol class="run" aria-label="The four papers of a full-length mock test, with their length">
-      <li style="--m:30; --color-lv: var(--color-easy)"><b>Listening</b><i class="len">30 min</i><span class="what">4 parts, 40 questions</span></li>
-      <li style="--m:60; --color-lv: var(--color-hard)"><b>Reading</b><i class="len">60 min</i><span class="what">3 passages, 40 questions</span></li>
-      <li style="--m:60; --color-lv: var(--color-advanced)"><b>Writing</b><i class="len">60 min</i><span class="what">Task 1 and Task 2</span></li>
-      <li style="--m:14; --color-lv: var(--color-accent-hi)"><b>Speaking</b><i class="len">14 min</i><span class="what">Parts 1 to 3</span></li>
-    </ol>
     <div class="count">
       <div class="count-copy">
         <h3 id="count-h">How many days until your test?</h3>
-        <p class="intro">Pick the exam and the date. Get a plan for every week.</p>
+        <p class="intro">Choose the exam and the date, and the study plan counts the days for you.</p>
       </div>
       <form class="count-form" action="plan.html#plan" method="get" aria-labelledby="count-h">
         <div class="field"><label for="c-exam">Exam</label><select id="c-exam" name="exam"><option value="ielts">IELTS Academic</option><option value="sat">Digital SAT</option><option value="pte">PTE Academic</option></select></div>
@@ -243,11 +136,122 @@
   </div>
 </section>
 
+<section class="sec" aria-labelledby="ex-h">
+  <div class="container ex-grid">
+    <div class="ex-copy">
+      <h2 id="ex-h">An examiner who remembers what you said</h2>
+      <p class="intro">Follow-ups in Parts 1 and 3 come from your earlier answers, and every answer gets a band.</p>
+      <ol class="talk" aria-label="A sample exchange" data-talk>
+        <li><span class="who">You, Part 1</span><p>I cook for my family <mark class="hl">every weekend</mark>.</p></li>
+        <li><span class="who">You, later</span><p>Honestly, I <mark class="hl">hardly ever cook</mark>.</p></li>
+        <li class="ex"><span class="who">Sajid Shahriar</span><p>Earlier you told me you cook <mark class="hl">every weekend</mark>. Now you say you <mark class="hl">hardly ever cook</mark>. Has your opinion changed?</p></li>
+      </ol>
+      <p class="caption">A sample exchange. Each answer is banded on fluency, vocabulary, grammar and pronunciation; Zara Ahmed is the other examiner.</p>
+    </div>
+    <figure class="shot" data-slot="live-band" data-kind="product" data-alt="The live band at 7.5 during a speaking test, with fluency, vocabulary, grammar and pronunciation bars"><img src="img/live-band.webp" width="600" height="750" alt="The live band at 7.5 during a speaking test, with fluency, vocabulary, grammar and pronunciation bars" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="all-h">
+  <div class="container lay-side">
+    <div class="side">
+      <h2 id="all-h">What else is in the app</h2>
+      <a class="text-link" href="features.html">See every feature</a>
+    </div>
+    <dl class="criteria">
+      <div><dt>Pronunciation marking</dt><dd>Up to two minutes of your answers go to the examiner with the transcript.</dd></div>
+      <div><dt>A mistake notebook</dt><dd>Corrections and missed questions, brought back for review.</dd></div>
+      <div><dt>Word cards</dt><dd>Less common words for plain ones, each in a sentence.</dd></div>
+      <div><dt>Daily goals</dt><dd>Two to four tasks a day, set by your target band.</dd></div>
+      <div><dt>The test library</dt><dd>Filter by exam and skill; finished tests keep their tick.</dd></div>
+      <div><dt>Practice on your PC</dt><dd>Every test on Windows, and it updates itself.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec sec--night" id="band" aria-labelledby="calc-h">
+  <div class="container calc">
+    <div class="calc-copy">
+      <h2 id="calc-h">IELTS band score calculator</h2>
+      <p class="intro">Work out your overall band from a practice test.</p>
+      <p class="calc-note">These are practice estimates, not official results.</p>
+    </div>
+    <form class="calc-panel" data-calc novalidate>
+      <div class="calc-inputs">
+      <fieldset class="calc-mode" data-calc-modes hidden>
+        <legend>What do you want to work out?</legend>
+        <div class="seg">
+          <button type="button" aria-pressed="true" data-calc-mode="overall">My overall band</button>
+          <button type="button" aria-pressed="false" data-calc-mode="need">The band I still need</button>
+        </div>
+      </fieldset>
+      <div class="calc-need" data-calc-need hidden>
+        <div class="field"><label for="c-goal">Overall band you need</label><select id="c-goal" data-calc-goal><option value="5.0">5.0</option><option value="5.5">5.5</option><option value="6.0">6.0</option><option value="6.5">6.5</option><option value="7.0" selected>7.0</option><option value="7.5">7.5</option><option value="8.0">8.0</option><option value="8.5">8.5</option><option value="9.0">9.0</option></select></div>
+        <div class="field"><label for="c-gap">Paper you haven&rsquo;t taken yet</label><select id="c-gap" data-calc-gap><option value="l">Listening</option><option value="r">Reading</option><option value="w" selected>Writing</option><option value="s">Speaking</option></select></div>
+      </div>
+      <div class="calc-group" data-calc-group>
+        <p class="calc-g"><span class="calc-n">1</span><span><b data-calc-gname>Listening and Reading</b><small>Correct answers, out of 40.</small></span></p>
+        <div class="calc-rows">
+          <div class="crow" data-skill="l">
+          <label for="c-l">Listening</label><output for="c-l" data-calc-out="l">Band 7.0</output>
+          <span class="step"><button type="button" data-step="-1" aria-label="One fewer correct answer in Listening">&minus;</button><input id="c-l" type="number" inputmode="decimal" min="0" max="40" step="1" value="30" data-calc-in="l" data-kind="raw" aria-describedby="c-l-u"><button type="button" data-step="1" aria-label="One more correct answer in Listening">+</button></span>
+          <small id="c-l-u">of 40</small>
+        </div><div class="crow" data-skill="r">
+          <label for="c-r">Reading</label><output for="c-r" data-calc-out="r">Band 6.5</output>
+          <span class="step"><button type="button" data-step="-1" aria-label="One fewer correct answer in Reading">&minus;</button><input id="c-r" type="number" inputmode="decimal" min="0" max="40" step="1" value="27" data-calc-in="r" data-kind="raw" aria-describedby="c-r-u"><button type="button" data-step="1" aria-label="One more correct answer in Reading">+</button></span>
+          <small id="c-r-u">of 40</small>
+        </div>
+        </div>
+      </div>
+      <div class="calc-group" data-calc-group>
+        <p class="calc-g"><span class="calc-n">2</span><span><b data-calc-gname>Writing and Speaking</b><small>Bands from 1 to 9.</small></span></p>
+        <div class="calc-rows">
+          <div class="crow" data-skill="w">
+          <label for="c-w">Writing</label>
+          <span class="step"><button type="button" data-step="-1" aria-label="Lower Writing band">&minus;</button><input id="c-w" type="number" inputmode="decimal" min="1" max="9" step="0.5" value="6.0" data-calc-in="w" data-kind="band" aria-describedby="c-w-u"><button type="button" data-step="1" aria-label="Higher Writing band">+</button></span>
+          <small id="c-w-u">band</small>
+        </div><div class="crow" data-skill="s">
+          <label for="c-s">Speaking</label>
+          <span class="step"><button type="button" data-step="-1" aria-label="Lower Speaking band">&minus;</button><input id="c-s" type="number" inputmode="decimal" min="1" max="9" step="0.5" value="6.5" data-calc-in="s" data-kind="band" aria-describedby="c-s-u"><button type="button" data-step="1" aria-label="Higher Speaking band">+</button></span>
+          <small id="c-s-u">band</small>
+        </div>
+        </div>
+      </div>
+      </div>
+      <div class="calc-result">
+        <p class="calc-g"><span class="calc-n">3</span><span><b data-calc-k>Your overall band</b></span></p>
+        <p class="calc-big" data-calc-big aria-hidden="true">6.5</p>
+        <p class="visually-hidden" role="status" aria-live="polite" data-calc-say>Your overall band is 6.5</p>
+        <p class="calc-sum" data-calc-sum>Your four bands average 6.5, so your overall band is 6.5.</p>
+        <p class="calc-tip" data-calc-tip>To reach 7.0 overall, the smallest change is Writing from 6.0 to 7.0.</p>
+        <a class="text-link calc-go" href="#get" data-calc-go>Practise Writing in the app</a>
+      </div>
+      <noscript><p class="help">The calculator needs JavaScript switched on.</p></noscript>
+    </form>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="mock-h">
+  <div class="container">
+    <div class="mock-head">
+      <h2 id="mock-h">Rehearse the whole of test day</h2>
+      <p class="intro">The longest mocks run the four papers back to back, with a one-minute break between them, and end on one overall band.</p>
+      <p class="figure">2&nbsp;h&nbsp;45<small>min</small></p>
+    </div>
+    <ol class="run" aria-label="The four papers of a full-length mock test, with their length">
+      <li style="--m:30; --color-lv: var(--color-easy)"><b>Listening</b><i class="len">30 min</i><span class="what">4 parts, 40 questions</span></li>
+      <li style="--m:60; --color-lv: var(--color-hard)"><b>Reading</b><i class="len">60 min</i><span class="what">3 passages, 40 questions</span></li>
+      <li style="--m:60; --color-lv: var(--color-advanced)"><b>Writing</b><i class="len">60 min</i><span class="what">Task 1 and Task 2</span></li>
+      <li style="--m:14; --color-lv: var(--color-accent-hi)"><b>Speaking</b><i class="len">14 min</i><span class="what">Parts 1 to 3</span></li>
+    </ol>
+  </div>
+</section>
+
 <section class="sec" id="account" aria-labelledby="acc-h">
   <div class="container acc">
     <div class="acc-copy">
-      <h2 id="acc-h">One account for the app and this site.</h2>
-      <p class="intro">Sign up here, then log in on your phone with the same email and password.</p>
+      <h2 id="acc-h">One account for the app and this site</h2>
+      <p class="intro">It&rsquo;s the same account as the app, so you can sign up here and log in on your phone with the same email and password.</p>
     </div>
     <div class="acc-panel" data-account>
       <div class="seg" role="group" aria-label="Log in or sign up" data-auth-tabs>
@@ -275,7 +279,7 @@
         <div class="acc-actions"><button class="btn" type="submit" data-reset-submit>Send me a code</button><button class="text-link" type="button" data-auth-tab="login">Back to log in</button></div>
       </form>
       <div class="acc-me" data-auth="me" hidden>
-        <h3 data-me-name>Welcome back.</h3>
+        <h3 data-me-name>You&rsquo;re logged in</h3>
         <dl class="me-stats" data-me-stats></dl>
         <p class="acc-note" data-me-note></p>
         <div class="acc-actions"><a class="btn" href="#get">Get the app</a><a class="text-link" href="plan.html" data-me-plan>Make a study plan</a><button class="text-link" type="button" data-auth-logout>Log out</button></div>
@@ -289,7 +293,7 @@
 
 <section class="sec sec--close" id="get" aria-labelledby="get-h">
   <div class="container get">
-    <h2 id="get-h">Speak your first answer today.</h2>
+    <h2 id="get-h">Get Testriq</h2>
     <ul class="platforms" data-platforms>
       <li data-os="android"><b>Android</b><span>Free on your phone.</span><a class="btn" href="https://play.google.com/store/apps/details?id=com.symetree.testriq">Get it on Google Play</a></li>
       <li data-os="windows"><b>Windows</b><span>Free for Windows 10 and 11, 64-bit. It updates itself.</span><a class="btn" href="https://github.com/adibbhuiyann/testriq/releases/download/windows/Testriq-Setup.exe">Download for Windows</a></li>
@@ -311,7 +315,7 @@
       </nav>
     </div>
     <div class="foot-base">
-      <p>&copy; 2026 SYMETREE. All rights reserved.</p>
+      <p>&copy; 2026 SYMETREE</p>
       <p>Original practice content, not official IELTS, British Council, IDP, Cambridge, College Board or Pearson material. Scores are practice estimates.</p>
     </div>
   </div>
