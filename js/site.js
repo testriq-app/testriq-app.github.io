@@ -120,7 +120,7 @@
   }
 
   /* ---------- reveals: blocks rise in over most of a second as they come into view, one after another ---------- */
-  const REVEAL = '.sec h2, .sec .intro, .rows li, .criteria > div, .facts > div, .run li, .platforms li, .stairs li, .duo > div, .qa li, .tasks li, .shot, .art, .cue-card, .acc-panel, .count-form, .weeks > li, .calc-panel, .flips li, .try, .spaced, .scale, .ledger, .direct li, .mail form';
+  const REVEAL = '.sec h2, .sec .intro, .ra-card, .rows li, .criteria > div, .facts > div, .run li, .platforms li, .stairs li, .duo > div, .qa li, .tasks li, .shot, .art, .cue-card, .acc-panel, .count-form, .weeks > li, .calc-panel, .flips li, .try, .spaced, .scale, .ledger, .direct li, .mail form';
   if (!reduced) {
     const els = [...document.querySelectorAll(REVEAL)];
     els.forEach((el) => {
@@ -232,13 +232,8 @@
     sheet.addEventListener('close', () => document.querySelectorAll('[data-menu-open]').forEach((a) => a.setAttribute('aria-expanded', 'false')));
     sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
     sheet.querySelectorAll('[data-menu-close]').forEach((b) => b.addEventListener('click', () => sheet.close()));
-    if (!reduced) sheet.querySelectorAll('.sheet-list b').forEach((b) => {
-      const word = b.textContent;
-      let busy = false;
-      const run = () => { if (busy || motion.paused) return; busy = true; scramble(b, word, word, 420, () => { busy = false; }); };
-      b.closest('a').addEventListener('pointerenter', run);
-      b.closest('a').addEventListener('focus', run);
-    });
+    /* any link closes the menu on its way, so a jump to a part of this page lands with the menu gone */
+    sheet.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => sheet.close()));
   }
 
   /* ---------- try one question (SAT) ---------- */

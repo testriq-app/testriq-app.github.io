@@ -1,4 +1,5 @@
-/* The things to play with: the IELTS band calculator and its die (home page), and the word cards (features page).
+/* The things to play with: the IELTS band calculator and its die (home page), the SAT score on number wheels (SAT page)
+   and the word cards (features page).
    IELTS averages the four section bands and rounds to the nearest half band: an average ending in .25 goes up
    to the next half band, one ending in .75 up to the next whole band. These are practice sums, not official results. */
 (() => {
@@ -111,6 +112,106 @@
         const t = face.textContent; shown = ''; setTimeout(() => roll(t, sub.textContent), 500);
       }, { rootMargin: '0px 0px -25% 0px' });
       io.observe(form);
+    }
+  }
+
+  /* ---------- the SAT score: two sections, 200 to 800 each in steps of 10, added up to a total out of 1600 ---------- */
+  const sat = document.querySelector('[data-sat]');
+  if (sat) {
+    const modes = document.querySelector('[data-sat-modes]');
+    const gap = sat.querySelector('[data-sat-gap]');
+    const goal = sat.querySelector('[data-sat-goal]');
+    const goalBox = sat.querySelector('[data-sat-goalbox]');
+    const say = sat.querySelector('[data-sat-say]');
+    const sum = sat.querySelector('[data-sat-sum]');
+    const wheels = [...sat.querySelectorAll('[data-drum]')];
+    const SEC = { rw: 'Reading and Writing', m: 'Math' };
+    const val = (k) => parseInt(sat.querySelector(`[data-sat-in="${k}"]`).value, 10);
+    /* each wheel keeps a running count of tenths of a turn, so it always rolls the way the number moved */
+    const turns = wheels.map((w) => parseInt(w.style.getPropertyValue('--d'), 10) || 0);
+    let mode = 'total', shownN = val('rw') + val('m'), timer = 0;
+    modes.hidden = false;
+    sat.addEventListener('submit', (e) => e.preventDefault());
+
+    const digits = (n) => String(n).padStart(4, ' ').split('').map((c) => (c === ' ' ? 0 : +c));
+    function spin(n, extra) {
+      const up = n >= shownN;
+      const to = digits(n);
+      wheels.forEach((w, i) => {
+        const from = ((turns[i] % 10) + 10) % 10;
+        let step = up ? (to[i] - from + 10) % 10 : -((from - to[i] + 10) % 10);
+        if (extra && !reduced) step += up ? 10 : -10;
+        turns[i] += step;
+        w.style.setProperty('--d', turns[i]);
+        w.style.transitionDelay = reduced ? '0ms' : `${(wheels.length - 1 - i) * 90}ms`;
+      });
+      shownN = n;
+    }
+
+    const paint = (input) => {
+      const lo = +input.min, hi = +input.max;
+      input.style.setProperty('--fill', `${((+input.value - lo) / (hi - lo)) * 100}%`);
+      const out = sat.querySelector(`[data-sat-out="${input.dataset.satIn || 'goal'}"]`);
+      if (out) out.textContent = input.value;
+    };
+
+    function work(now, extra) {
+      let n;
+      if (mode === 'total') {
+        const rw = val('rw'), m = val('m');
+        n = rw + m;
+        say.textContent = `Total ${n}`;
+        sum.textContent = `${rw} plus ${m}, out of 1600.`;
+      } else {
+        const k = gap.value, other = k === 'm' ? 'rw' : 'm';
+        const have = val(other), want = +goal.value, need = want - have;
+        if (need > 800) {
+          n = 800;
+          say.textContent = `Even an 800 in ${SEC[k]} won't reach ${want}`;
+          sum.textContent = `With ${have} in ${SEC[other]}, the best total is ${have + 800}.`;
+        } else if (need <= 200) {
+          n = 200;
+          say.textContent = `Any score in ${SEC[k]} reaches ${want}`;
+          sum.textContent = `${have} in ${SEC[other]} plus the lowest score, 200, already makes ${have + 200}.`;
+        } else {
+          n = need;
+          say.textContent = `You need ${need} in ${SEC[k]}`;
+          sum.textContent = `${have} in ${SEC[other]} plus ${need} makes ${want}.`;
+        }
+      }
+      clearTimeout(timer);
+      if (now) spin(n, extra);
+      else timer = setTimeout(() => spin(n, false), 200);
+    }
+
+    function setMode(m) {
+      mode = m;
+      modes.querySelectorAll('[data-sat-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.satMode === m)));
+      sat.querySelector('[data-sat-need]').hidden = m !== 'need';
+      goalBox.hidden = m !== 'need';
+      sat.querySelectorAll('.slide[data-sec]').forEach((s) => { s.hidden = m === 'need' && s.dataset.sec === gap.value; });
+      work(true, true);
+    }
+
+    [...sat.querySelectorAll('[data-sat-in]'), goal].forEach((i) => {
+      paint(i);
+      i.addEventListener('input', () => { paint(i); work(false); });
+    });
+    modes.querySelectorAll('[data-sat-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.satMode)));
+    gap.addEventListener('change', () => setMode('need'));
+    /* the wheels roll in from zero the first time the tool comes into view */
+    if (!reduced) {
+      const target = shownN;
+      wheels.forEach((w, i) => { turns[i] = 0; w.style.transition = 'none'; w.style.setProperty('--d', 0); });
+      void sat.offsetWidth;
+      wheels.forEach((w) => { w.style.transition = ''; });
+      shownN = 0;
+      const io = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        setTimeout(() => spin(target, true), 350);
+      }, { rootMargin: '0px 0px -25% 0px' });
+      io.observe(sat);
     }
   }
 

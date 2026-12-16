@@ -22,6 +22,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <script src="js/site.js" defer></script>
 <script type="module" src="js/stage.js"></script>
+<script src="js/read.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,23 +42,33 @@
   </div>
 </header>
 <dialog class="sheet" id="site-menu" aria-label="All pages">
-  <div class="container">
+  <div class="sheet-in">
     <div class="sheet-top">
       <a class="mark" href="./" aria-label="Testriq home"><img src="img/icon-96.png" width="36" height="36" alt="">Testriq</a>
-      <button class="btn btn--quiet" type="button" data-menu-close>Close</button>
+      <button class="sheet-x" type="button" data-menu-close aria-label="Close the menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
-    <ul class="sheet-list">
-      <li><a href="./"><b>Home</b><span>Three exams</span></a></li>
-      <li><a href="ielts.html"><b>IELTS</b><span>630 tests</span></a></li>
-      <li><a href="sat.html"><b>SAT</b><span>90 tests</span></a></li>
-      <li><a href="pte.html" aria-current="page"><b>PTE</b><span>35 tests</span></a></li>
-      <li><a href="plan.html"><b>Study plan</b><span>Count down to test day</span></a></li>
-      <li><a href="features.html"><b>Features</b><span>What the app does</span></a></li>
-      <li><a href="faq.html"><b>Questions</b><span>Scores, devices, data</span></a></li>
-      <li><a href="about.html"><b>About</b><span>Made by SYMETREE</span></a></li>
-      <li><a href="contact.html"><b>Contact</b><span>Write to us</span></a></li>
-      <li><a href="./#account"><b>Log in</b><span>Or sign up</span></a></li>
-    </ul>
+    <nav aria-label="Exams">
+      <p class="sheet-label">Exams</p>
+      <ul class="sheet-exams">
+        <li><a href="ielts.html"><b>IELTS</b><span>630 tests</span></a></li>
+        <li><a href="sat.html"><b>SAT</b><span>90 tests</span></a></li>
+        <li><a href="pte.html" aria-current="page"><b>PTE</b><span>35 tests</span></a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Pages">
+      <ul class="sheet-links">
+        <li><a href="./">Home</a></li>
+        <li><a href="plan.html">Study plan</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="faq.html">Questions</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="sheet-foot">
+      <a class="btn btn--quiet" href="./#account" data-account-link>Log in</a>
+      <a class="btn" href="#get">Get the app</a>
+    </div>
   </div>
 </dialog>
 
@@ -92,7 +103,7 @@
   <div class="container moment moment--flip">
     <div class="copy">
       <h2 id="coach-h">Nine tasks. Six minutes. One coach.</h2>
-      <p class="intro">Each speaking test runs about six minutes, with a live coach.</p>
+      <p class="intro">Each speaking test runs about six minutes, <mark class="hl">with a live coach</mark>.</p>
       <ol class="tasks" aria-label="The nine tasks of a PTE speaking test, in order">
         <li style="--color-lv: var(--color-easy)">Read aloud</li>
         <li style="--color-lv: var(--color-hard)">Repeat sentence</li>
@@ -109,7 +120,25 @@
   </div>
 </section>
 
-<section class="sec sec--night" aria-labelledby="pwrite-h">
+<section class="sec sec--night" id="read" aria-labelledby="read-h">
+  <div class="container moment">
+    <div class="copy">
+      <h2 id="read-h">Read it aloud. Forty seconds.</h2>
+      <p class="intro">A read aloud sentence from the app. Press start and read: <mark class="hl">each word lights up</mark> as your browser hears it.</p>
+      <p class="help ra-note" data-ra-note>Your browser’s speech service turns your voice into words. Testriq keeps nothing.</p>
+    </div>
+    <div class="ra-card" data-ra data-sentences="Urban planners increasingly argue that walkable neighbourhoods improve both public health and community life.|Although renewable energy has become cheaper, many countries still rely heavily on imported fossil fuels.|Sleep researchers have found that irregular schedules can reduce concentration and weaken long-term memory.|The university library offers extended opening hours during the examination period for all enrolled students.|Museums now use digital tools to help visitors understand objects that were once only displayed behind glass.">
+      <div class="ra-top"><span class="ra-phase" data-ra-phase>Ready</span><span class="ra-time" data-ra-time>0:40</span></div>
+      <div class="ra-bar" aria-hidden="true"><i data-ra-bar></i></div>
+      <p class="ra-text" data-ra-text lang="en">Urban planners increasingly argue that walkable neighbourhoods improve both public health and community life.</p>
+      <p class="ra-out" data-ra-out role="status" aria-live="polite"></p>
+      <div class="ra-row" data-ra-row hidden><button class="btn" type="button" data-ra-go>Start reading</button><button class="btn btn--quiet" type="button" data-ra-next>Another sentence</button></div>
+      <noscript><p class="help">The clock and the word check need JavaScript switched on.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="pwrite-h">
   <div class="container">
     <div class="head"><h2 id="pwrite-h">One sentence. One essay. Thirty minutes.</h2></div>
     <div class="duo">

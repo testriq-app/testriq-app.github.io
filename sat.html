@@ -22,6 +22,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <script src="js/site.js" defer></script>
 <script type="module" src="js/stage.js"></script>
+<script src="js/tools.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,23 +42,33 @@
   </div>
 </header>
 <dialog class="sheet" id="site-menu" aria-label="All pages">
-  <div class="container">
+  <div class="sheet-in">
     <div class="sheet-top">
       <a class="mark" href="./" aria-label="Testriq home"><img src="img/icon-96.png" width="36" height="36" alt="">Testriq</a>
-      <button class="btn btn--quiet" type="button" data-menu-close>Close</button>
+      <button class="sheet-x" type="button" data-menu-close aria-label="Close the menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
-    <ul class="sheet-list">
-      <li><a href="./"><b>Home</b><span>Three exams</span></a></li>
-      <li><a href="ielts.html"><b>IELTS</b><span>630 tests</span></a></li>
-      <li><a href="sat.html" aria-current="page"><b>SAT</b><span>90 tests</span></a></li>
-      <li><a href="pte.html"><b>PTE</b><span>35 tests</span></a></li>
-      <li><a href="plan.html"><b>Study plan</b><span>Count down to test day</span></a></li>
-      <li><a href="features.html"><b>Features</b><span>What the app does</span></a></li>
-      <li><a href="faq.html"><b>Questions</b><span>Scores, devices, data</span></a></li>
-      <li><a href="about.html"><b>About</b><span>Made by SYMETREE</span></a></li>
-      <li><a href="contact.html"><b>Contact</b><span>Write to us</span></a></li>
-      <li><a href="./#account"><b>Log in</b><span>Or sign up</span></a></li>
-    </ul>
+    <nav aria-label="Exams">
+      <p class="sheet-label">Exams</p>
+      <ul class="sheet-exams">
+        <li><a href="ielts.html"><b>IELTS</b><span>630 tests</span></a></li>
+        <li><a href="sat.html" aria-current="page"><b>SAT</b><span>90 tests</span></a></li>
+        <li><a href="pte.html"><b>PTE</b><span>35 tests</span></a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Pages">
+      <ul class="sheet-links">
+        <li><a href="./">Home</a></li>
+        <li><a href="plan.html">Study plan</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="faq.html">Questions</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="sheet-foot">
+      <a class="btn btn--quiet" href="./#account" data-account-link>Log in</a>
+      <a class="btn" href="#get">Get the app</a>
+    </div>
   </div>
 </dialog>
 
@@ -90,7 +101,7 @@
   <div class="container moment">
     <div class="copy">
       <h2 id="try-h">You have 95 seconds. Go.</h2>
-      <p class="intro">Question 1 of SAT Math, Test 1, from the app.</p>
+      <p class="intro">Question 1 of SAT Math, Test 1, <mark class="hl">from the app</mark>.</p>
       <form class="try" data-try data-answer="b" data-explain="The two equal angles share 180&deg;&nbsp;&minus;&nbsp;20&deg;&nbsp;=&nbsp;160&deg;, so each one is 80&deg;.">
         <fieldset>
           <legend>In an isosceles triangle, the angle between the two equal sides measures 20&deg;. What is the measure of each of the other two angles?</legend>
@@ -106,7 +117,37 @@
   </div>
 </section>
 
-<section class="sec sec--night" aria-labelledby="pace-h">
+<section class="sec sec--night" id="score" aria-labelledby="score-h">
+  <div class="container calc">
+    <div class="calc-copy">
+      <h2 id="score-h">Two sections in. One score out.</h2>
+      <p class="intro">Each section is scored 200 to 800. <mark class="hl">Your total is the two added up</mark>, out of 1600.</p>
+      <div class="seg calc-mode" role="group" aria-label="What to work out" data-sat-modes hidden>
+        <button type="button" aria-pressed="true" data-sat-mode="total">My total</button>
+        <button type="button" aria-pressed="false" data-sat-mode="need">What I still need</button>
+      </div>
+    </div>
+    <form class="calc-panel" data-sat novalidate>
+      <div class="calc-need" data-sat-need hidden>
+        <div class="field"><label for="s-gap">The section I haven’t sat yet</label><select id="s-gap" data-sat-gap><option value="rw">Reading &amp; Writing</option><option value="m" selected>Math</option></select></div>
+      </div>
+      <div class="calc-sliders">
+        <div class="slide" data-sec="rw"><label for="s-rw">Reading &amp; Writing</label><output for="s-rw" data-sat-out="rw">620</output><input id="s-rw" type="range" min="200" max="800" step="10" value="620" data-sat-in="rw"></div><div class="slide" data-sec="m"><label for="s-m">Math</label><output for="s-m" data-sat-out="m">650</output><input id="s-m" type="range" min="200" max="800" step="10" value="650" data-sat-in="m"></div>
+        <div class="slide slide--goal" data-sat-goalbox hidden><label for="s-goal">The total I want</label><output for="s-goal" data-sat-out="goal">1400</output><input id="s-goal" type="range" min="400" max="1600" step="10" value="1400" data-sat-goal></div>
+      </div>
+      <div class="calc-result">
+        <div class="drums" aria-hidden="true" data-drums><span class="drum"><span class="drum-in" data-drum style="--d:1"><i style="--i:0"></i><i style="--i:1">1</i><i style="--i:2">2</i><i style="--i:3">3</i><i style="--i:4">4</i><i style="--i:5">5</i><i style="--i:6">6</i><i style="--i:7">7</i><i style="--i:8">8</i><i style="--i:9">9</i></span></span><span class="drum"><span class="drum-in" data-drum style="--d:2"><i style="--i:0">0</i><i style="--i:1">1</i><i style="--i:2">2</i><i style="--i:3">3</i><i style="--i:4">4</i><i style="--i:5">5</i><i style="--i:6">6</i><i style="--i:7">7</i><i style="--i:8">8</i><i style="--i:9">9</i></span></span><span class="drum"><span class="drum-in" data-drum style="--d:7"><i style="--i:0">0</i><i style="--i:1">1</i><i style="--i:2">2</i><i style="--i:3">3</i><i style="--i:4">4</i><i style="--i:5">5</i><i style="--i:6">6</i><i style="--i:7">7</i><i style="--i:8">8</i><i style="--i:9">9</i></span></span><span class="drum"><span class="drum-in" data-drum style="--d:0"><i style="--i:0">0</i><i style="--i:1">1</i><i style="--i:2">2</i><i style="--i:3">3</i><i style="--i:4">4</i><i style="--i:5">5</i><i style="--i:6">6</i><i style="--i:7">7</i><i style="--i:8">8</i><i style="--i:9">9</i></span></span></div>
+        <div class="calc-read">
+          <p class="calc-say" data-sat-say role="status" aria-live="polite">Total 1270</p>
+          <p class="calc-sum" data-sat-sum>620 plus 650, out of 1600.</p>
+        </div>
+      </div>
+      <noscript><p class="help">The sliders need JavaScript switched on.</p></noscript>
+    </form>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="pace-h">
   <div class="container moment">
     <div class="copy">
       <h2 id="pace-h">Exam pace, then the answer.</h2>

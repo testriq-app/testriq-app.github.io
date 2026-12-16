@@ -42,23 +42,33 @@
   </div>
 </header>
 <dialog class="sheet" id="site-menu" aria-label="All pages">
-  <div class="container">
+  <div class="sheet-in">
     <div class="sheet-top">
       <a class="mark" href="./" aria-label="Testriq home"><img src="img/icon-96.png" width="36" height="36" alt="">Testriq</a>
-      <button class="btn btn--quiet" type="button" data-menu-close>Close</button>
+      <button class="sheet-x" type="button" data-menu-close aria-label="Close the menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
-    <ul class="sheet-list">
-      <li><a href="./"><b>Home</b><span>Three exams</span></a></li>
-      <li><a href="ielts.html"><b>IELTS</b><span>630 tests</span></a></li>
-      <li><a href="sat.html"><b>SAT</b><span>90 tests</span></a></li>
-      <li><a href="pte.html"><b>PTE</b><span>35 tests</span></a></li>
-      <li><a href="plan.html"><b>Study plan</b><span>Count down to test day</span></a></li>
-      <li><a href="features.html" aria-current="page"><b>Features</b><span>What the app does</span></a></li>
-      <li><a href="faq.html"><b>Questions</b><span>Scores, devices, data</span></a></li>
-      <li><a href="about.html"><b>About</b><span>Made by SYMETREE</span></a></li>
-      <li><a href="contact.html"><b>Contact</b><span>Write to us</span></a></li>
-      <li><a href="./#account"><b>Log in</b><span>Or sign up</span></a></li>
-    </ul>
+    <nav aria-label="Exams">
+      <p class="sheet-label">Exams</p>
+      <ul class="sheet-exams">
+        <li><a href="ielts.html"><b>IELTS</b><span>630 tests</span></a></li>
+        <li><a href="sat.html"><b>SAT</b><span>90 tests</span></a></li>
+        <li><a href="pte.html"><b>PTE</b><span>35 tests</span></a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Pages">
+      <ul class="sheet-links">
+        <li><a href="./">Home</a></li>
+        <li><a href="plan.html">Study plan</a></li>
+        <li><a href="features.html" aria-current="page">Features</a></li>
+        <li><a href="faq.html">Questions</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="sheet-foot">
+      <a class="btn btn--quiet" href="./#account" data-account-link>Log in</a>
+      <a class="btn" href="#get">Get the app</a>
+    </div>
   </div>
 </dialog>
 

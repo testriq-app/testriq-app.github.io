@@ -40,23 +40,33 @@
   </div>
 </header>
 <dialog class="sheet" id="site-menu" aria-label="All pages">
-  <div class="container">
+  <div class="sheet-in">
     <div class="sheet-top">
       <a class="mark" href="./" aria-label="Testriq home"><img src="img/icon-96.png" width="36" height="36" alt="">Testriq</a>
-      <button class="btn btn--quiet" type="button" data-menu-close>Close</button>
+      <button class="sheet-x" type="button" data-menu-close aria-label="Close the menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
-    <ul class="sheet-list">
-      <li><a href="./"><b>Home</b><span>Three exams</span></a></li>
-      <li><a href="ielts.html"><b>IELTS</b><span>630 tests</span></a></li>
-      <li><a href="sat.html"><b>SAT</b><span>90 tests</span></a></li>
-      <li><a href="pte.html"><b>PTE</b><span>35 tests</span></a></li>
-      <li><a href="plan.html"><b>Study plan</b><span>Count down to test day</span></a></li>
-      <li><a href="features.html"><b>Features</b><span>What the app does</span></a></li>
-      <li><a href="faq.html" aria-current="page"><b>Questions</b><span>Scores, devices, data</span></a></li>
-      <li><a href="about.html"><b>About</b><span>Made by SYMETREE</span></a></li>
-      <li><a href="contact.html"><b>Contact</b><span>Write to us</span></a></li>
-      <li><a href="./#account"><b>Log in</b><span>Or sign up</span></a></li>
-    </ul>
+    <nav aria-label="Exams">
+      <p class="sheet-label">Exams</p>
+      <ul class="sheet-exams">
+        <li><a href="ielts.html"><b>IELTS</b><span>630 tests</span></a></li>
+        <li><a href="sat.html"><b>SAT</b><span>90 tests</span></a></li>
+        <li><a href="pte.html"><b>PTE</b><span>35 tests</span></a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Pages">
+      <ul class="sheet-links">
+        <li><a href="./">Home</a></li>
+        <li><a href="plan.html">Study plan</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="faq.html" aria-current="page">Questions</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="sheet-foot">
+      <a class="btn btn--quiet" href="./#account" data-account-link>Log in</a>
+      <a class="btn" href="#get">Get the app</a>
+    </div>
   </div>
 </dialog>
 
@@ -76,14 +86,14 @@
       <p class="intro">Something else? <a class="text-link" href="contact.html">Write to us</a>.</p>
     </div>
     <ul class="qa">
-      <li><details><summary>Is this official material?</summary><div class="a"><p>No. All practice content is original. It is not official IELTS, British Council, IDP, Cambridge, College Board or Pearson material.</p></div></details></li>
-      <li><details><summary>Are the bands real scores?</summary><div class="a"><p>They are practice estimates, not official results. IELTS speaking and writing get a band for each criterion and one overall; PTE writing is scored out of 90.</p></div></details></li>
+      <li><details><summary>Is this official material?</summary><div class="a"><p>No. <mark class="hl">All practice content is original.</mark> It is not official IELTS, British Council, IDP, Cambridge, College Board or Pearson material.</p></div></details></li>
+      <li><details><summary>Are the bands real scores?</summary><div class="a"><p>They are <mark class="hl">practice estimates</mark>, not official results. IELTS speaking and writing get a band for each criterion and one overall; PTE writing is scored out of 90.</p></div></details></li>
       <li><details><summary>Do I need an account?</summary><div class="a"><p>No. Continue as a guest to explore. Create an account any time, in the app or <a href="./#account">on this website</a>, to keep your progress; it survives reinstalling the app.</p></div></details></li>
-      <li><details><summary>Which devices?</summary><div class="a"><p>Android phones: <a href="https://play.google.com/store/apps/details?id=com.symetree.testriq">get Testriq on Google Play</a>. Windows 10 and 11 PCs: <a href="https://github.com/adibbhuiyann/testriq/releases/download/windows/Testriq-Setup.exe">download the Windows app</a>. Both are free. The Windows app updates itself and runs the speaking examiner on your computer&rsquo;s microphone.</p></div></details></li>
-      <li><details><summary>Is my voice recorded?</summary><div class="a"><p>In IELTS speaking tests your answers are recorded on Android 13 and newer, on the website on a computer and in the Windows app. Up to two minutes go to the AI examiner with the transcript, so pronunciation is marked from how you sound. Switch it off in Settings.</p></div></details></li>
+      <li><details><summary>Which devices?</summary><div class="a"><p>Android phones: <a href="https://play.google.com/store/apps/details?id=com.symetree.testriq">get Testriq on Google Play</a>. Windows 10 and 11 PCs: <a href="https://github.com/adibbhuiyann/testriq/releases/download/windows/Testriq-Setup.exe">download the Windows app</a>. <mark class="hl">Both are free.</mark> The Windows app updates itself and runs the speaking examiner on your computer&rsquo;s microphone.</p></div></details></li>
+      <li><details><summary>Is my voice recorded?</summary><div class="a"><p>In IELTS speaking tests your answers are recorded on Android 13 and newer, on the website on a computer and in the Windows app. Up to two minutes go to the AI examiner with the transcript, so pronunciation is marked from how you sound. <mark class="hl">Switch it off in Settings.</mark></p></div></details></li>
       <li><details><summary>And without internet?</summary><div class="a"><p>The AI examiner needs a connection. Without one, the live judge on your device marks your speaking and gives you its full report.</p></div></details></li>
       <li><details><summary>Is AI marking limited?</summary><div class="a"><p>Yes, a fair daily limit for each phone so the AI is shared fairly: 30 speaking marks, 15 voice marks, 25 writing marks and 12 weekly reports. Past a limit, you see the band from the live judge on your device.</p></div></details></li>
-      <li><details><summary>Can I stop and come back?</summary><div class="a"><p>Yes. Opening a test you left part-way asks whether to resume with your saved answers or start over.</p></div></details></li>
+      <li><details><summary>Can I stop and come back?</summary><div class="a"><p>Yes. Opening a test you left part-way asks whether to <mark class="hl">resume with your saved answers</mark> or start over.</p></div></details></li>
       <li><details><summary>How do I delete my account?</summary><div class="a"><p>Follow the steps on the <a href="https://adibbhuiyann.github.io/testriq/privacy.html#delete-account">privacy page</a>, or write to <a href="mailto:symetree4@gmail.com">symetree4@gmail.com</a>.</p></div></details></li>
     </ul>
   </div>
