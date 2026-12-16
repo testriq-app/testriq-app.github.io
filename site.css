@@ -10,8 +10,8 @@
 /* Hallmark · answered kept · "2020" is still on the Features page, in the sentence on the back of the "big" word card; it shows when the card turns */
 /* Hallmark · waive 77 · the questions and the writing criteria are Rows with the head held on columns 1 to 4 beside the list on 5 to 12, the layout.md § 5 composition for an FAQ or an index; the row as a whole spans all twelve · a list of questions reads best at a measure, not stretched */
 /* Hallmark · waive 39b · each word card on the Features page is one button the size of the card: you turn the card, so its face is the target · the user asked for tools to play with */
-@import url("./tokens.css");
-@import url("./base.css");
+@import url("./tokens.css?v=9d5a8469");
+@import url("./base.css?v=38df95ed");
 
 h1 { font-family: var(--font-display); font-weight: 400; letter-spacing: var(--tracking-display); }
 h2, h3 { font-family: var(--font-body); font-weight: 600; letter-spacing: -0.015em; }
