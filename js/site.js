@@ -30,9 +30,13 @@
         return '#' + [...g.getImageData(0, 0, 1, 1).data.slice(0, 3)].map((v) => v.toString(16).padStart(2, '0')).join('');
       } catch { return null; }
     };
+    /* app screens carry a dark capture for the system setting; a choice made with the switch wins */
+    const darkShots = document.querySelectorAll('source[data-dark]');
     const sync = (announce) => {
       const dark = isDark();
       switches.forEach((b) => b.setAttribute('aria-pressed', String(dark)));
+      const media = root.dataset.mode ? (root.dataset.mode === 'dark' ? 'all' : 'not all') : '(prefers-color-scheme: dark)';
+      darkShots.forEach((s) => { if (s.media !== media) s.media = media; });
       if (root.dataset.mode) {
         const hex = paperHex();
         if (hex) document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', hex));

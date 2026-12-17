@@ -1,5 +1,16 @@
 [
  {
+  "prompt": "Make my website according to my app version 1.0.3.5",
+  "entry": "app 1.0.3.5: every phone and screen capture retaken from the app (light and dark, the dark ones follow the switch), a countdown section on features, the plan tool named like the app road map, version 1.0.3.5 on the downloads, a new share preview",
+  "imagery": "product: app 1.0.3.5 captures, light and dark",
+  "sections": [
+   "features: Test day, counted down"
+  ],
+  "waived": [],
+  "date": "2026-12-17",
+  "mode": "build"
+ },
+ {
   "shape": "printed exam guide (unchanged)",
   "theme": "custom (brand kept)",
   "modes": "light+dark",

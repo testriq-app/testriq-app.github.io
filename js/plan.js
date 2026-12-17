@@ -47,7 +47,7 @@
       last: 'Light practice: a few read-aloud and repeat-sentence tasks, then rest.',
     },
   };
-  const TITLES = { level: 'Find your level', skill: 'Build each skill', mix: 'Mix the skills', mock: 'Mock tests', last: 'Test week' };
+  const TITLES = { level: 'Find your level', skill: 'Build your skills', mix: 'Practise under time', mock: 'Full mock tests', last: 'Final week' }; // the app's road map names (1.0.3.5)
 
   const msg = form.querySelector('[data-plan-msg]');
   const date = form.querySelector('[name="date"]');
@@ -67,7 +67,7 @@
   }
   form.querySelectorAll('[name="exam"]').forEach((r) => r.addEventListener('change', () => fillTargets(exam())));
 
-  /* the weeks: find your level, build skills, mix, mocks, then a calm last week */
+  /* the weeks, named as in the app's road map: find your level, build your skills, practise under time, full mock tests, then a calm final week */
   function phases(weeks) {
     if (weeks <= 1) return [['last', 1]];
     if (weeks === 2) return [['level', 1], ['last', 1]];

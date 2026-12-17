@@ -129,6 +129,10 @@ button.text-link { padding: 0; border: 0; background: none; color: inherit; font
 .hero-visual { --phone-w: min(clamp(14rem, 22vw, 21rem), calc((100svh - var(--bar-h) - 9rem) * 0.462)); grid-column: 7 / 13; display: grid; place-items: center; min-height: calc(var(--phone-w) * 2.163 + var(--space-2xl)); }
 .phone { width: var(--phone-w); margin: 0; padding: var(--space-xs); border-radius: 46px; background: var(--color-night); box-shadow: var(--shadow-phone); }
 .phone img { display: block; width: 100%; height: auto; border-radius: 38px; }
+/* an app screen comes as a picture: the light capture, and the dark one in dark mode; the wrapper takes no box of its own */
+picture { display: contents; }
+picture > source { display: none; }
+[data-slot] > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
 
 /* inner pages open on a banner: the head on eight columns, its line on the last four */
 .hero--type { padding-block: var(--space-3xl) var(--space-xl); border-bottom: 1px solid var(--color-rule); }
