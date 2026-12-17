@@ -10,8 +10,8 @@ The app itself lives in the `adibbhuiyann/testriq` repository and is served at h
 
 ## Files
 
-- `tokens.css` holds every colour, font and size; `base.css` the resets; `site.css` the page styles.
-- `js/site.js` runs the menu, the reveals, the sample exchange, the SAT question, the contact form and the ballpoint ring round one figure on the IELTS, SAT, PTE and Features pages.
+- `tokens.css` holds every colour, font and size, in light and dark; `base.css` the resets; `site.css` the page styles.
+- `js/site.js` runs the light and dark switch, the menu, the reveals, the sample exchange, the SAT question, the contact form and the ballpoint ring round one figure on the IELTS, SAT, PTE and Features pages.
 - `js/tools.js` runs the IELTS band calculator, the SAT score calculator and the word cards.
 - `js/steps.js` draws the four ballpoint drawings on the home page and cuts them open to show the four steps.
 - `js/account.js`, `js/cue.js`, `js/plan.js` and `js/read.js` run log in, the Part 2 cue card, the study plan and PTE read aloud.

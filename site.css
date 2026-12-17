@@ -1,4 +1,4 @@
-/* Hallmark · shape: a product site set like a printed exam guide: one ash page in hairline-ruled sections, each exam page opening on its name beside the app on a phone, the working tools laid on a navy desk · genre: editorial · theme: custom (the brand kept, redesign full) · job: download the app, Android or Windows; the action in the hero and in the close · idea: "a well-made exam guide: ruled pages, real counts, the real app, and a blue ballpoint in the margin" · vibe: "ash paper, navy ink, blue biro, ruled, plain"
+/* Hallmark · shape: a product site set like a printed exam guide: one ash page in hairline-ruled sections, each exam page opening on its name beside the app on a phone, the working tools laid on a navy desk · genre: editorial · theme: custom (the brand kept, redesign full) · job: download the app, Android or Windows; the action in the hero and in the close · idea: "a well-made exam guide: ruled pages, real counts, the real app, and a blue ballpoint in the margin" · vibe: "ash paper, navy ink, blue biro, ruled, plain" · modes: light+dark (the phone's setting, or the switch in the bar and the menu; dark is the same system re-derived: dark ash page, deeper navy bands, ash-white type, a lifted blue, a light-blue gel pen, hairlines for shadows)
  * paper: oklch(97% 0.004 255) ash · ink: oklch(20.9% 0.041 268) navy (the app's #10172b) · accent: oklch(52% 0.21 266), the app's signal blue, held to actions, links and the active state · biro: oklch(37.5% 0.16 268), only for the drawings · display: Gloock, for the page title, the figures and the close · body: Hanken Grotesk, for every other head · outlier: Newsreader, for the questions · hero: Split, a head naming the exam with its one fact (practice that talks back, at exam pace, scored out of 90), one sentence, both downloads and a one-line note on six columns, the app on a phone on six; inner pages open on a Banner · nav: edge-aligned, wordmark, six page links, Log in and Get the app; a menu under 72rem · footer: a colophon on the navy close: the wordmark, four labelled rows of links, the legal line · imagery: the product, 9 captures; four drawings made in code in one blue ballpoint (js/steps.js), and the same pen ringing one figure on the IELTS, SAT, PTE and Features pages (js/site.js) · signature: on the home page, four ballpoint drawings of exam things you cut open with a swipe, each one hiding a step from today to test day
  * axes: light/high-contrast-serif/cool · posture: restrained (one ash field parted by hairlines; navy only for the page's tool and the close; blue only for actions and the ink) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E5 S5 R5 V4 · weakest: H, the hero is the common split; kept because the owner asked for each exam page to open on its name beside the real app on a phone, and the heads now carry the page's own fact */
@@ -10,7 +10,7 @@
 /* Hallmark · answered kept · "2020" is still on the Features page, in the sentence on the back of the "big" word card; it shows when the card turns */
 /* Hallmark · waive 77 · the questions and the writing criteria are Rows with the head held on columns 1 to 4 beside the list on 5 to 12, the layout.md § 5 composition for an FAQ or an index; the row as a whole spans all twelve · a list of questions reads best at a measure, not stretched */
 /* Hallmark · waive 39b · each word card on the Features page is one button the size of the card: you turn the card, so its face is the target · the user asked for tools to play with */
-@import url("./tokens.css?v=9d5a8469");
+@import url("./tokens.css?v=0f166c6b");
 @import url("./base.css?v=38df95ed");
 
 h1 { font-family: var(--font-display); font-weight: 400; letter-spacing: var(--tracking-display); }
@@ -51,6 +51,21 @@ h2, h3 { font-family: var(--font-body); font-weight: 600; letter-spacing: -0.015
 .menu-btn svg { width: 20px; height: 20px; }
 .menu-btn:hover { border-color: var(--color-ink); }
 .menu-btn:active { transform: scale(0.95); }
+/* light and dark: one switch in the bar, a second in the menu; it needs scripting, so it shows only with it. The icon names what a press does: a moon on light, a sun on dark */
+.mode-btn { display: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--color-rule); border-radius: var(--radius-tile); background: transparent; color: var(--color-ink); cursor: pointer; transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.js .mode-btn { display: grid; }
+.mode-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .mode-btn:hover { border-color: var(--color-ink); } }
+.mode-btn:active { transform: scale(0.95); }
+.mode-btn .i-sun, [data-mode="dark"] .mode-btn .i-moon { display: none; }
+[data-mode="dark"] .mode-btn .i-sun { display: inline; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) .mode-btn .i-moon { display: none; }
+  :root:not([data-mode]) .mode-btn .i-sun { display: inline; }
+}
+.sheet-acts { display: flex; align-items: center; gap: var(--space-sm); }
+/* on a phone the bar has room for the logo, Get the app and the menu: the switch waits in the menu */
+@media (max-width: 30rem) { .bar .mode-btn { display: none; } }
 
 /* ---------- controls: one filled button, one line button, one text link ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: 1px solid var(--color-accent); border-radius: var(--radius-tile); background: var(--color-accent); color: var(--color-accent-ink); font: 600 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
@@ -305,7 +320,7 @@ mark.hl.is-swept { transition: background-size 900ms var(--ease-out); }
 .sec--night .seg { border-color: var(--color-rule-night); }
 .sec--night .seg button { color: var(--color-on-night); }
 .sec--night .seg button:hover { background: var(--color-night-2); }
-.sec--night .seg button[aria-pressed="true"] { background: var(--color-on-night); color: var(--color-ink); }
+.sec--night .seg button[aria-pressed="true"] { background: var(--color-on-night); color: var(--color-night); }
 
 /* ---------- one account: log in and sign up, set on the page (home; js/account.js) ---------- */
 .acc { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); align-items: start; }
@@ -605,7 +620,7 @@ mark.hl.is-swept { transition: background-size 900ms var(--ease-out); }
 
 /* ---------- motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .sheet[open], .sheet[open] .sheet-in > *, .cue-face.is-dealt,   .btn, .nav a, .nav a::after, .nav-login, .menu-btn, .text-link, .rows b, .rows .thumb, .opt, .opt b, .qa summary, .qa summary::after, .sheet-x, .sheet-exams a, .sheet-links a, .foot-cols a, .seg button, .pick span, .field input, .field select, .field textarea, .step button, .calc-big, .step-body, .flip-in, .flip-front, .flip-back, .ra-text .w, .biro-ink path, mark.hl.is-swept, .slide input::-webkit-slider-thumb { transition: none; }
+  .sheet[open], .sheet[open] .sheet-in > *, .cue-face.is-dealt,   .btn, .nav a, .nav a::after, .nav-login, .menu-btn, .mode-btn, .text-link, .rows b, .rows .thumb, .opt, .opt b, .qa summary, .qa summary::after, .sheet-x, .sheet-exams a, .sheet-links a, .foot-cols a, .seg button, .pick span, .field input, .field select, .field textarea, .step button, .calc-big, .step-body, .flip-in, .flip-front, .flip-back, .ra-text .w, .biro-ink path, mark.hl.is-swept, .slide input::-webkit-slider-thumb { transition: none; }
   .rows a:hover .thumb { transform: none; }
 }
 
@@ -701,6 +716,12 @@ mark.hl.is-swept { transition: background-size 900ms var(--ease-out); }
   .flip-back b { font-size: var(--text-xl); }
   .foot-cols > div { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: var(--space-sm); }
   .acc-actions .text-link { white-space: normal; }
+}
+/* the narrowest phones: the logo, Get the app and the menu sit closer so all three fit */
+@media (max-width: 21.25rem) {
+  .bar-in { gap: var(--space-sm); }
+  .bar-end { gap: var(--space-xs); }
+  .bar .mark { gap: var(--space-xs); }
 }
 @media (max-width: 24rem) {
   .bar-end [data-account-link] { display: none; }

@@ -1,5 +1,19 @@
 [
  {
+  "shape": "printed exam guide (unchanged)",
+  "theme": "custom (brand kept)",
+  "modes": "light+dark",
+  "prompt": "Implement a dark mode",
+  "signature": "the blue ballpoint drawings, inked again in a light-blue gel on dark",
+  "waived": [],
+  "sections": [
+   "unchanged"
+  ],
+  "note": "dark tokens re-derived per dark-mode.md; switch in the bar (wider than 30rem) and in the menu; kept pick in localStorage, applied before first paint; shadows become hairlines",
+  "date": "2026-12-17",
+  "mode": "build"
+ },
+ {
   "shape": "product site set like a printed exam guide (de-templated, the pen added)",
   "theme": "custom (brand kept)",
   "axes": "light/high-contrast-serif/cool",

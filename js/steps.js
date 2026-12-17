@@ -25,9 +25,12 @@
   const TAU = Math.PI * 2;
 
   /* ---------- the ink: the page's ballpoint token, read through the canvas so any colour syntax resolves ---------- */
-  ctx.fillStyle = getComputedStyle(wrap).color;
-  ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--color-biro').trim() || ctx.fillStyle;
-  const INK = ctx.fillStyle;
+  const readInk = () => {
+    ctx.fillStyle = getComputedStyle(wrap).color;
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--color-biro').trim() || ctx.fillStyle;
+    return ctx.fillStyle;
+  };
+  let INK = readInk();
 
   /* ---------- a seeded hand ---------- */
   const rngOf = (seed) => () => {
@@ -608,6 +611,15 @@
     kick();
   }, { rootMargin: '0px 0px -20% 0px' }).observe(list);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
+  /* dark mode changes the pen: every drawing, and the small copy beside an opened step, is inked again in the new colour */
+  document.addEventListener('testriq:mode', () => {
+    INK = readInk();
+    objs.forEach((o) => {
+      o.bake = null;
+      if (o.mark && o.S) { ensureBake(o); ink(o, o.art.total); o.mark.src = o.bake.toDataURL(); }
+    });
+    draw(performance.now()); kick();
+  });
   progress();
   layout();
 })();

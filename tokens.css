@@ -46,3 +46,32 @@
   --bar-h: 72px;
 }
 @media (max-width: 60rem) { :root { --bar-h: 64px; } }
+
+/* dark: the same system re-derived, never inverted. The page is a dark ash on the same hue, the navy bands sit a step deeper,
+   type is ash white, the blue lifts and softens so links and buttons stay clear, the pen turns to a light blue gel,
+   and shadows give way to a hairline ring. data-mode, set by the switch in the header, wins over the phone's setting. */
+:root { color-scheme: light; }
+[data-mode="dark"] {
+  color-scheme: dark;
+  --color-paper: oklch(19% 0.013 255); --color-paper-2: oklch(22.5% 0.015 255); --color-paper-3: oklch(26% 0.017 255);
+  --color-ink: oklch(94% 0.012 268); --color-ink-2: oklch(83% 0.02 268); --color-muted: oklch(72% 0.025 268);
+  --color-rule: oklch(34% 0.018 258);
+  --color-night: oklch(13.5% 0.032 268); --color-night-2: oklch(18% 0.045 266); --color-rule-night: oklch(27% 0.04 266);
+  --color-accent: oklch(74% 0.12 266); --color-accent-ink: oklch(17% 0.04 268); --color-focus: oklch(74% 0.12 266);
+  --color-marker: oklch(38% 0.09 232); --color-biro: oklch(76% 0.1 268);
+  --color-error: oklch(70% 0.16 25); --color-success: oklch(74% 0.13 158);
+  --shadow-card: 0 0 0 1px var(--color-rule); --shadow-lift: 0 0 0 1px var(--color-rule); --shadow-night: inset 0 0 0 1px var(--color-rule); --shadow-phone: 0 0 0 1px var(--color-rule);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) {
+    color-scheme: dark;
+    --color-paper: oklch(19% 0.013 255); --color-paper-2: oklch(22.5% 0.015 255); --color-paper-3: oklch(26% 0.017 255);
+    --color-ink: oklch(94% 0.012 268); --color-ink-2: oklch(83% 0.02 268); --color-muted: oklch(72% 0.025 268);
+    --color-rule: oklch(34% 0.018 258);
+    --color-night: oklch(13.5% 0.032 268); --color-night-2: oklch(18% 0.045 266); --color-rule-night: oklch(27% 0.04 266);
+    --color-accent: oklch(74% 0.12 266); --color-accent-ink: oklch(17% 0.04 268); --color-focus: oklch(74% 0.12 266);
+    --color-marker: oklch(38% 0.09 232); --color-biro: oklch(76% 0.1 268);
+    --color-error: oklch(70% 0.16 25); --color-success: oklch(74% 0.13 158);
+    --shadow-card: 0 0 0 1px var(--color-rule); --shadow-lift: 0 0 0 1px var(--color-rule); --shadow-night: inset 0 0 0 1px var(--color-rule); --shadow-phone: 0 0 0 1px var(--color-rule);
+  }
+}

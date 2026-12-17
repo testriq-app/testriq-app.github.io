@@ -1,4 +1,4 @@
-/* Testriq site: the motion settings, the reveals, the menu, the account link, the forms and the ballpoint ring.
+/* Testriq site: the motion settings, light and dark, the reveals, the menu, the account link, the forms and the ballpoint ring.
    Everything here is an extra: with scripting off, every word is already on the page. */
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11,6 +11,43 @@
     on(fn) { listeners.push(fn); },
     set(p) { this.paused = p; listeners.forEach((fn) => fn(p)); },
   };
+
+  /* ---------- light and dark: the phone's setting decides until the visitor picks; the pick is kept in this browser.
+     The inline script in the head applies a kept pick before the first paint, so the page never flashes the other mode. ---------- */
+  {
+    const root = document.documentElement;
+    const switches = document.querySelectorAll('[data-mode-toggle]');
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    const isDark = () => (root.dataset.mode ? root.dataset.mode === 'dark' : system.matches);
+    /* the browser bar takes the page colour; the token is read through a canvas so any colour syntax resolves */
+    const paperHex = () => {
+      try {
+        const c = document.createElement('canvas'); c.width = c.height = 1;
+        const g = c.getContext('2d', { willReadFrequently: true });
+        g.fillStyle = '#010203'; g.fillStyle = getComputedStyle(root).getPropertyValue('--color-paper').trim();
+        if (g.fillStyle === '#010203') return null;
+        g.fillRect(0, 0, 1, 1);
+        return '#' + [...g.getImageData(0, 0, 1, 1).data.slice(0, 3)].map((v) => v.toString(16).padStart(2, '0')).join('');
+      } catch { return null; }
+    };
+    const sync = (announce) => {
+      const dark = isDark();
+      switches.forEach((b) => b.setAttribute('aria-pressed', String(dark)));
+      if (root.dataset.mode) {
+        const hex = paperHex();
+        if (hex) document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', hex));
+      }
+      if (announce) document.dispatchEvent(new CustomEvent('testriq:mode', { detail: { dark } }));
+    };
+    switches.forEach((b) => b.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      root.dataset.mode = next;
+      try { localStorage.setItem('testriq-mode', next); } catch {}
+      sync(true);
+    }));
+    system.addEventListener('change', () => { if (!root.dataset.mode) sync(true); });
+    sync(false);
+  }
 
   /* ---------- reveals: blocks rise a little as they come into view, neighbours a beat apart ---------- */
   const REVEAL = '.sec h2, .sec .intro, .ra-card, .rows li, .criteria > div, .facts > div, .run li, .platforms li, .stairs li, .duo > div, .qa li, .tasks li, .shot, .art, .cue-card, .acc-panel, .count-form, .weeks > li, .calc-panel, .flips li, .try, .spaced, .scale, .ledger, .direct li, .mail form';
