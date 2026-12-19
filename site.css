@@ -126,6 +126,9 @@ button.text-link { padding: 0; border: 0; background: none; color: inherit; font
 .lede { max-width: 34ch; margin-top: var(--space-lg); font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); }
 .hero-cta { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
 .hero-note { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+.hero-note a { color: var(--color-ink); font-weight: 600; text-underline-offset: 0.22em; }
+@media (hover: hover) { .hero-note a:hover { text-decoration-thickness: 2px; } }
+.hero-note a:active { opacity: 0.7; }
 .hero-visual { --phone-w: min(clamp(14rem, 22vw, 21rem), calc((100svh - var(--bar-h) - 9rem) * 0.462)); grid-column: 7 / 13; display: grid; place-items: center; min-height: calc(var(--phone-w) * 2.163 + var(--space-2xl)); }
 .phone { width: var(--phone-w); margin: 0; padding: var(--space-xs); border-radius: 46px; background: var(--color-night); box-shadow: var(--shadow-phone); }
 .phone img { display: block; width: 100%; height: auto; border-radius: 38px; }
@@ -601,6 +604,8 @@ mark.hl.is-swept { transition: background-size 900ms var(--ease-out); }
 .get-help summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--color-on-night); cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 .get-help summary:hover { text-decoration-thickness: 2px; }
 .get-help p { max-width: 60ch; }
+.platforms span a { color: var(--color-on-night); font-weight: 600; text-underline-offset: 0.22em; }
+@media (hover: hover) { .platforms span a:hover { text-decoration-thickness: 2px; } }
 .foot { padding-block: 0 var(--space-xl); background: var(--color-night); color: var(--color-on-night); }
 .foot-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); align-items: start; padding-top: var(--space-xl); }
 .foot-top > .mark { grid-column: 1 / 5; }
