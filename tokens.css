@@ -10,29 +10,29 @@
   --container: 1360px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
 
-  /* paper: ash, a cool grey-white page, a deeper ash for wells, a third step for rules and fills */
-  --color-paper: oklch(97% 0.004 255); --color-paper-2: oklch(91.8% 0.008 255); --color-paper-3: oklch(86% 0.012 255);
-  /* ink: the app's navy, #10172b */
-  --color-ink: oklch(20.9% 0.041 268); --color-ink-2: oklch(33% 0.045 268); --color-muted: oklch(45% 0.035 268);
-  --color-rule: oklch(82.5% 0.014 258);
-  /* night: the navy as a field, its type in ash white and its accents in sky */
-  --color-night: oklch(21% 0.055 268); --color-night-2: oklch(27% 0.07 266); --color-on-night: oklch(96.5% 0.005 255); --color-on-night-2: oklch(82% 0.022 258); --color-rule-night: oklch(36% 0.055 266);
-  /* signal: the app's own blue, #3968f5, a step darker so cream type clears 4.5:1 */
-  --color-accent: oklch(52% 0.21 266); --color-accent-ink: oklch(98.5% 0.004 255); --color-focus: oklch(52% 0.21 266); --color-accent-hi: oklch(80% 0.1 262);
-  /* sky: the light partner to navy and blue, for accents on night, glows and hard shadows; marker: the highlighter */
-  --color-sky: oklch(84% 0.095 232); --color-sky-deep: oklch(60% 0.14 236); --color-marker: oklch(85.5% 0.095 232);
-  /* the five Grammar & Vocabulary levels, Easy to Expert: one family of soft brights, navy type on every one */
+  /* paper: off-white, a deeper cream for wells, a third step for rules and fills */
+  --color-paper: oklch(97.2% 0.014 98); --color-paper-2: oklch(93% 0.026 102); --color-paper-3: oklch(87% 0.036 106);
+  /* ink: near-black olive */
+  --color-ink: oklch(26% 0.045 120); --color-ink-2: oklch(35% 0.05 120); --color-muted: oklch(45.5% 0.045 118);
+  --color-rule: oklch(83% 0.032 106);
+  /* night: olive as a field, its type and its buttons in cream */
+  --color-night: oklch(36% 0.075 121); --color-night-2: oklch(41% 0.082 121); --color-on-night: oklch(97% 0.016 98); --color-on-night-2: oklch(88% 0.034 104); --color-rule-night: oklch(49% 0.075 120);
+  /* signal: olive for actions on off-white; accent-hi is the cream button on an olive band */
+  --color-accent: oklch(44% 0.1 122); --color-accent-ink: oklch(98.5% 0.012 98); --color-focus: oklch(44% 0.1 122); --color-accent-hi: oklch(96.5% 0.026 95);
+  /* sky: the pale cream partner to olive, for accents on night; marker: the highlighter */
+  --color-sky: oklch(90% 0.06 100); --color-sky-deep: oklch(58% 0.12 118); --color-marker: oklch(88% 0.1 110);
+  /* the five Grammar & Vocabulary levels, Easy to Expert: one family of soft brights, ink type on every one */
   --color-easy: oklch(83% 0.1 165); --color-medium: oklch(80% 0.085 225); --color-hard: oklch(83% 0.075 290);
   --color-advanced: oklch(74% 0.07 255); --color-expert: oklch(74% 0.12 355);
-  /* one blue ballpoint, #23379f, for the drawings in js/steps.js: the pen a student sits the exam with */
-  --color-biro: oklch(37.5% 0.16 268);
+  /* one olive pen for the drawings in js/steps.js */
+  --color-biro: oklch(42% 0.1 123);
 
   --font-display: "Gloock", ui-serif, Georgia, serif;
   --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; --font-outlier: "Newsreader", ui-serif, Georgia, serif;
   /* questions are read, not glanced at: a serif with optical sizes, clear at this size */
   --text-question: clamp(1.375rem, 0.8vw + 1.1rem, 1.875rem);
   --radius-card: 10px; --radius-tile: 6px; --radius-input: 6px; --radius-pill: 999px; --rule-hair: 1px;
-  /* depth: kept for the two objects that sit on something, the phone and the paper sheets on the navy desk */
+  /* depth: kept for the two objects that sit on something, the phone and the paper sheets on the olive desk */
   --shadow-card: 0 1px 2px color-mix(in oklab, var(--color-ink) 7%, transparent), 0 14px 34px -16px color-mix(in oklab, var(--color-ink) 24%, transparent);
   --shadow-lift: 0 2px 4px color-mix(in oklab, var(--color-ink) 8%, transparent), 0 26px 50px -20px color-mix(in oklab, var(--color-ink) 32%, transparent);
   --shadow-night: 0 30px 70px -30px color-mix(in oklab, var(--color-ink) 90%, transparent);
@@ -47,31 +47,30 @@
 }
 @media (max-width: 60rem) { :root { --bar-h: 64px; } }
 
-/* dark: the same system re-derived, never inverted. The page is a dark ash on the same hue, the navy bands sit a step deeper,
-   type is ash white, the blue lifts and softens so links and buttons stay clear, the pen turns to a light blue gel,
-   and shadows give way to a hairline ring. data-mode, set by the switch in the header, wins over the phone's setting. */
+/* dark: the same system re-derived, never inverted. The page is a rich olive, the bands sit a step deeper, type and buttons are cream,
+   and shadows give way to a hairline ring. Every page starts light (data-mode="light" on the html element); the switch in the header sets it. */
 :root { color-scheme: light; }
 [data-mode="dark"] {
   color-scheme: dark;
-  --color-paper: oklch(19% 0.013 255); --color-paper-2: oklch(22.5% 0.015 255); --color-paper-3: oklch(26% 0.017 255);
-  --color-ink: oklch(94% 0.012 268); --color-ink-2: oklch(83% 0.02 268); --color-muted: oklch(72% 0.025 268);
-  --color-rule: oklch(34% 0.018 258);
-  --color-night: oklch(13.5% 0.032 268); --color-night-2: oklch(18% 0.045 266); --color-rule-night: oklch(27% 0.04 266);
-  --color-accent: oklch(74% 0.12 266); --color-accent-ink: oklch(17% 0.04 268); --color-focus: oklch(74% 0.12 266);
-  --color-marker: oklch(38% 0.09 232); --color-biro: oklch(76% 0.1 268);
-  --color-error: oklch(70% 0.16 25); --color-success: oklch(74% 0.13 158);
+  --color-paper: oklch(34% 0.07 121); --color-paper-2: oklch(38% 0.074 121); --color-paper-3: oklch(43% 0.078 121);
+  --color-ink: oklch(97% 0.016 98); --color-ink-2: oklch(91% 0.028 102); --color-muted: oklch(84% 0.04 106);
+  --color-rule: oklch(48% 0.072 120);
+  --color-night: oklch(27.5% 0.058 121); --color-night-2: oklch(32% 0.064 121); --color-rule-night: oklch(42% 0.066 120);
+  --color-accent: oklch(96.5% 0.026 95); --color-accent-ink: oklch(27% 0.055 121); --color-focus: oklch(96.5% 0.026 95);
+  --color-marker: oklch(52% 0.095 116); --color-biro: oklch(92% 0.05 100);
+  --color-error: oklch(82% 0.1 32); --color-success: oklch(86% 0.12 150);
   --shadow-card: 0 0 0 1px var(--color-rule); --shadow-lift: 0 0 0 1px var(--color-rule); --shadow-night: inset 0 0 0 1px var(--color-rule); --shadow-phone: 0 0 0 1px var(--color-rule);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-mode]) {
     color-scheme: dark;
-    --color-paper: oklch(19% 0.013 255); --color-paper-2: oklch(22.5% 0.015 255); --color-paper-3: oklch(26% 0.017 255);
-    --color-ink: oklch(94% 0.012 268); --color-ink-2: oklch(83% 0.02 268); --color-muted: oklch(72% 0.025 268);
-    --color-rule: oklch(34% 0.018 258);
-    --color-night: oklch(13.5% 0.032 268); --color-night-2: oklch(18% 0.045 266); --color-rule-night: oklch(27% 0.04 266);
-    --color-accent: oklch(74% 0.12 266); --color-accent-ink: oklch(17% 0.04 268); --color-focus: oklch(74% 0.12 266);
-    --color-marker: oklch(38% 0.09 232); --color-biro: oklch(76% 0.1 268);
-    --color-error: oklch(70% 0.16 25); --color-success: oklch(74% 0.13 158);
+    --color-paper: oklch(34% 0.07 121); --color-paper-2: oklch(38% 0.074 121); --color-paper-3: oklch(43% 0.078 121);
+    --color-ink: oklch(97% 0.016 98); --color-ink-2: oklch(91% 0.028 102); --color-muted: oklch(84% 0.04 106);
+    --color-rule: oklch(48% 0.072 120);
+    --color-night: oklch(27.5% 0.058 121); --color-night-2: oklch(32% 0.064 121); --color-rule-night: oklch(42% 0.066 120);
+    --color-accent: oklch(96.5% 0.026 95); --color-accent-ink: oklch(27% 0.055 121); --color-focus: oklch(96.5% 0.026 95);
+    --color-marker: oklch(52% 0.095 116); --color-biro: oklch(92% 0.05 100);
+    --color-error: oklch(82% 0.1 32); --color-success: oklch(86% 0.12 150);
     --shadow-card: 0 0 0 1px var(--color-rule); --shadow-lift: 0 0 0 1px var(--color-rule); --shadow-night: inset 0 0 0 1px var(--color-rule); --shadow-phone: 0 0 0 1px var(--color-rule);
   }
 }
