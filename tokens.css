@@ -14,9 +14,9 @@
   --color-paper: oklch(97.2% 0.014 98); --color-paper-2: oklch(93% 0.026 102); --color-paper-3: oklch(87% 0.036 106);
   /* ink: near-black olive */
   --color-ink: oklch(26% 0.045 120); --color-ink-2: oklch(35% 0.05 120); --color-muted: oklch(45.5% 0.045 118);
-  --color-rule: oklch(83% 0.032 106);
+  --color-rule: oklch(70% 0.055 110);
   /* night: olive as a field, its type and its buttons in cream */
-  --color-night: oklch(36% 0.075 121); --color-night-2: oklch(41% 0.082 121); --color-on-night: oklch(97% 0.016 98); --color-on-night-2: oklch(88% 0.034 104); --color-rule-night: oklch(49% 0.075 120);
+  --color-night: oklch(36% 0.075 121); --color-night-2: oklch(41% 0.082 121); --color-on-night: oklch(97% 0.016 98); --color-on-night-2: oklch(88% 0.034 104); --color-rule-night: oklch(62% 0.08 118);
   /* signal: olive for actions on off-white; accent-hi is the cream button on an olive band */
   --color-accent: oklch(44% 0.1 122); --color-accent-ink: oklch(98.5% 0.012 98); --color-focus: oklch(44% 0.1 122); --color-accent-hi: oklch(96.5% 0.026 95);
   /* sky: the pale cream partner to olive, for accents on night; marker: the highlighter */
@@ -24,6 +24,8 @@
   /* the five Grammar & Vocabulary levels, Easy to Expert: one family of soft brights, ink type on every one */
   --color-easy: oklch(83% 0.1 165); --color-medium: oklch(80% 0.085 225); --color-hard: oklch(83% 0.075 290);
   --color-advanced: oklch(74% 0.07 255); --color-expert: oklch(74% 0.12 355);
+  /* the marked phrase: a marker band behind the words on off-white, a bright line under them on olive */
+  --color-hl: oklch(84% 0.16 112); --hl-h: 42%; --hl-y: 82%;
   /* one olive pen for the drawings in js/steps.js */
   --color-biro: oklch(42% 0.1 123);
 
@@ -54,10 +56,10 @@
   color-scheme: dark;
   --color-paper: oklch(34% 0.07 121); --color-paper-2: oklch(38% 0.074 121); --color-paper-3: oklch(43% 0.078 121);
   --color-ink: oklch(97% 0.016 98); --color-ink-2: oklch(91% 0.028 102); --color-muted: oklch(84% 0.04 106);
-  --color-rule: oklch(48% 0.072 120);
-  --color-night: oklch(27.5% 0.058 121); --color-night-2: oklch(32% 0.064 121); --color-rule-night: oklch(42% 0.066 120);
+  --color-rule: oklch(61% 0.08 118);
+  --color-night: oklch(27.5% 0.058 121); --color-night-2: oklch(32% 0.064 121); --color-rule-night: oklch(55% 0.075 118);
   --color-accent: oklch(96.5% 0.026 95); --color-accent-ink: oklch(27% 0.055 121); --color-focus: oklch(96.5% 0.026 95);
-  --color-marker: oklch(52% 0.095 116); --color-biro: oklch(92% 0.05 100);
+  --color-marker: oklch(52% 0.095 116); --color-biro: oklch(92% 0.05 100); --color-hl: oklch(82% 0.15 116); --hl-h: 9%; --hl-y: 97%;
   --color-error: oklch(82% 0.1 32); --color-success: oklch(86% 0.12 150);
   --shadow-card: 0 0 0 1px var(--color-rule); --shadow-lift: 0 0 0 1px var(--color-rule); --shadow-night: inset 0 0 0 1px var(--color-rule); --shadow-phone: 0 0 0 1px var(--color-rule);
 }
@@ -66,10 +68,10 @@
     color-scheme: dark;
     --color-paper: oklch(34% 0.07 121); --color-paper-2: oklch(38% 0.074 121); --color-paper-3: oklch(43% 0.078 121);
     --color-ink: oklch(97% 0.016 98); --color-ink-2: oklch(91% 0.028 102); --color-muted: oklch(84% 0.04 106);
-    --color-rule: oklch(48% 0.072 120);
-    --color-night: oklch(27.5% 0.058 121); --color-night-2: oklch(32% 0.064 121); --color-rule-night: oklch(42% 0.066 120);
+    --color-rule: oklch(61% 0.08 118);
+    --color-night: oklch(27.5% 0.058 121); --color-night-2: oklch(32% 0.064 121); --color-rule-night: oklch(55% 0.075 118);
     --color-accent: oklch(96.5% 0.026 95); --color-accent-ink: oklch(27% 0.055 121); --color-focus: oklch(96.5% 0.026 95);
-    --color-marker: oklch(52% 0.095 116); --color-biro: oklch(92% 0.05 100);
+    --color-marker: oklch(52% 0.095 116); --color-biro: oklch(92% 0.05 100); --color-hl: oklch(82% 0.15 116); --hl-h: 9%; --hl-y: 97%;
     --color-error: oklch(82% 0.1 32); --color-success: oklch(86% 0.12 150);
     --shadow-card: 0 0 0 1px var(--color-rule); --shadow-lift: 0 0 0 1px var(--color-rule); --shadow-night: inset 0 0 0 1px var(--color-rule); --shadow-phone: 0 0 0 1px var(--color-rule);
   }

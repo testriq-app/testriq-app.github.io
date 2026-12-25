@@ -10,7 +10,7 @@
 /* Hallmark · answered kept · "2020" is still on the Features page, in the sentence on the back of the "big" word card; it shows when the card turns */
 /* Hallmark · waive 77 · the questions and the writing criteria are Rows with the head held on columns 1 to 4 beside the list on 5 to 12, the layout.md § 5 composition for an FAQ or an index; the row as a whole spans all twelve · a list of questions reads best at a measure, not stretched */
 /* Hallmark · waive 39b · each word card on the Features page is one button the size of the card: you turn the card, so its face is the target · the user asked for tools to play with */
-@import url("./tokens.css?v=955e10c6");
+@import url("./tokens.css?v=797a5cc9");
 @import url("./base.css?v=38df95ed");
 
 h1 { font-family: var(--font-display); font-weight: 400; letter-spacing: var(--tracking-display); }
@@ -179,8 +179,8 @@ picture > source { display: none; }
 .shot::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-ink) 12%, transparent); pointer-events: none; }
 
 /* marked phrases: a band of marker behind the x-height, swept on once (js/site.js) */
-mark.hl { color: inherit; background: linear-gradient(var(--color-marker), var(--color-marker)) no-repeat 0 82% / 100% 42%; padding: 0 0.06em; margin: 0 -0.06em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.js mark.hl.is-pending { background-size: 0% 42%; }
+mark.hl { color: inherit; background: linear-gradient(var(--color-hl), var(--color-hl)) no-repeat 0 var(--hl-y) / 100% var(--hl-h); padding: 0 0.06em; margin: 0 -0.06em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.js mark.hl.is-pending { background-size: 0% var(--hl-h); }
 mark.hl.is-swept { transition: background-size 900ms var(--ease-out); }
 
 /* ---------- the exams, as an index ---------- */
